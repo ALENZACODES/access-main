@@ -1,4 +1,4 @@
-import { Component, useEffect, useRef, type ReactNode } from "react";
+import { Component, Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { SHELL_CONTRACT_VERSION } from "@access/shared";
@@ -26,6 +26,10 @@ const LINKS = [
   ["/data-status", "nav.data", false],
   ["/about", "nav.about", false],
 ] as const;
+
+/** On a phone these stay on screen; the rest sit behind the "All sections" button. Wider screens show every link. */
+const ALWAYS_SHOWN = new Set<string>(["/", "/places", "/map", "/journey", "/finders"]);
+const FIRST_EXTRA = LINKS.findIndex(([to]) => !ALWAYS_SHOWN.has(to));
 
 function ShellError({ reset }: { reset: () => void }) {
   const { t } = useTranslation();
@@ -64,7 +68,11 @@ export function AppShell() {
   const location = useLocation();
   const language = i18n.language.startsWith("fr") ? "fr" : "en";
   const skipRouteFocus = useRef(true);
+  const [sectionsOpen, setSectionsOpen] = useState(false);
   useApplyPreferences(profile, language);
+
+  // Choosing a section closes the phone list again.
+  useEffect(() => { setSectionsOpen(false); }, [location.pathname]);
 
   useEffect(() => {
     if (skipRouteFocus.current) {
@@ -110,11 +118,20 @@ export function AppShell() {
           </div>
         </div>
         <nav aria-label={t("nav.primary")}>
-          <ul className="nav-list">
-            {LINKS.map(([to, key, end]) => (
-              <li key={to}>
-                <NavLink to={to} end={end} className="nav-link" onFocus={() => preloadRoute(to)} onPointerEnter={() => preloadRoute(to)}>{t(key)}</NavLink>
-              </li>
+          <ul className="nav-list" id="nav-sections" data-open={sectionsOpen ? "true" : "false"}>
+            {LINKS.map(([to, key, end], index) => (
+              <Fragment key={to}>
+                {index === FIRST_EXTRA ? (
+                  <li className="nav-toggle-item">
+                    <button type="button" className="nav-link nav-toggle" aria-expanded={sectionsOpen} aria-controls="nav-sections" onClick={() => setSectionsOpen((open) => !open)}>
+                      {t("nav.allSections")}
+                    </button>
+                  </li>
+                ) : null}
+                <li className={ALWAYS_SHOWN.has(to) ? undefined : "nav-extra"}>
+                  <NavLink to={to} end={end} className="nav-link" onFocus={() => preloadRoute(to)} onPointerEnter={() => preloadRoute(to)}>{t(key)}</NavLink>
+                </li>
+              </Fragment>
             ))}
           </ul>
         </nav>

@@ -21,6 +21,7 @@ export const fr: Messages = {
   },
   nav: {
     primary: "Navigation principale",
+    allSections: "Toutes les sections",
     home: "Accueil",
     places: "Lieux",
     map: "Carte",

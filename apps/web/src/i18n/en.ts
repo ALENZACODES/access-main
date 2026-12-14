@@ -18,6 +18,7 @@ export const en = {
   },
   nav: {
     primary: "Primary",
+    allSections: "All sections",
     home: "Home",
     places: "Places",
     map: "Map",
