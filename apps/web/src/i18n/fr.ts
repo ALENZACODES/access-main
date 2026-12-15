@@ -21,6 +21,7 @@ export const fr: Messages = {
   },
   nav: {
     primary: "Navigation principale",
+    allSections: "Toutes les sections",
     home: "Accueil",
     places: "Lieux",
     map: "Carte",
@@ -44,6 +45,8 @@ export const fr: Messages = {
     persisted: "La langue est enregistrée dans ce navigateur.",
   },
   home: {
+    heroAlt:
+      "Illustration : trois personnes traversent une rue vers un arrêt de tramway. L’une se déplace en fauteuil motorisé, une autre marche avec une canne blanche et la troisième pousse une poussette. Derrière elles, l’entrée d’un immeuble a une rampe et des portes automatiques.",
     lead: "Prototype d'accessibilité pour l'Ontario, pensé d'abord pour les personnes ayant une lésion médullaire. Projet indépendant.",
     setupTitle: "Préférences sur cet appareil",
     setupBody:
@@ -59,7 +62,7 @@ export const fr: Messages = {
     places: "Cherchez des lieux en Ontario et voyez comment y entrer\u00a0: entrées, toilettes et transport accessible à proximité.",
     map: "Voyez les toilettes, les lieux et les arrêts sur une carte, selon l’accès en fauteuil enregistré.",
     journey: "Planifiez un parcours en fauteuil entre deux lieux, avec seulement les chemins enregistrés.",
-    finders: "Trouvez des toilettes, du stationnement accessible, de la recharge et de la réparation, avec la source de chaque fiche.",
+    finders: "Trouvez des toilettes, du stationnement accessible, de la recharge, de la réparation, des bancs, des abris et de l’eau potable, avec la source de chaque fiche.",
     navigator: "Programmes et services, avec un lien vers chaque page officielle. Il ne décide pas de l’admissibilité.",
     games: "De courts jeux pour le plaisir. Ni thérapie ni test.",
     help: "Contacts d’aide, vie privée, langue, et ce que «\u202fnon vérifié\u202f» veut dire.",
@@ -199,6 +202,7 @@ export const fr: Messages = {
     kindCharging: "Recharge",
     kindRepair: "Réparation et fournitures",
     kindChange: "Table à langer pour adulte",
+    kindRest: "Bancs, abris et eau potable",
     resultCount_one: "{{count}} résultat",
     resultCount_other: "{{count}} résultats",
     placesTitle: "Lieux",
@@ -209,7 +213,7 @@ export const fr: Messages = {
       "Planifie un parcours en fauteuil entre deux lieux du jeu de données de cet appareil, à partir des seuls chemins qu'il contient. Les préférences d'itinéraire des réglages restent sur cet appareil et ne sont envoyées nulle part. L'état des ascenseurs en direct n'est pas disponible. Un plan indique sa source, sa date et ce qui est inconnu.",
     findersTitle: "Recherche",
     findersBody:
-      "Trouvez des toilettes, du stationnement accessible, de la recharge, de la réparation et des tables à langer pour adultes dans un secteur. Chaque résultat indique sa source, sa licence, sa date et son niveau. Un indicateur municipal d'accessibilité n'est pas une mesure de l'espace de rotation, du côté de transfert ou d'un lève-personne.",
+      "Trouvez des toilettes, du stationnement accessible, de la recharge, de la réparation, des tables à langer pour adultes, ainsi que des bancs, des abris et de l’eau potable dans un secteur. Chaque résultat indique sa source, sa licence, sa date et son niveau. Un indicateur municipal d'accessibilité n'est pas une mesure de l'espace de rotation, du côté de transfert ou d'un lève-personne. Un abri est un toit, ce n’est pas une promesse d’ombre.",
     navigatorTitle: "Répertoire de services",
     navigatorBody:
       "Le répertoire présente les programmes par nom, avec la source, la date de lecture de la page officielle et le niveau de chaque entrée. Il ne tranche pas l'admissibilité. Rien n'est copié ici depuis un site de prestations.",
