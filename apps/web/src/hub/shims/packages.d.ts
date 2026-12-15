@@ -14,6 +14,8 @@ declare module "@access-tools/safety" {
   export const SafetyPanel: ComponentType<{
     language: "en" | "fr";
     onLanguage: (language: "en" | "fr") => void;
+    /** Inside the shell: no second language switch, and the shell keeps <html lang>. */
+    embedded?: boolean;
   }>;
 }
 
