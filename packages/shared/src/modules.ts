@@ -142,7 +142,7 @@ export interface JourneyModule {
   plan(request: JourneyRequest, ctx: ModuleContext): Promise<ModuleResult<JourneyPlan>>;
 }
 
-export const FINDER_KINDS = ["washroom", "parking", "charging", "repair", "adult-change"] as const;
+export const FINDER_KINDS = ["washroom", "parking", "charging", "repair", "adult-change", "rest"] as const;
 export type FinderKind = (typeof FINDER_KINDS)[number];
 
 export interface FinderHit {

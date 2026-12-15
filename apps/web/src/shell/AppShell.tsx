@@ -1,4 +1,4 @@
-import { Component, useEffect, useRef, type ReactNode } from "react";
+import { Component, Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { SHELL_CONTRACT_VERSION } from "@access/shared";
@@ -10,6 +10,7 @@ import { ErrorActions } from "./ErrorActions.tsx";
 import { UpdatePrompt } from "./UpdatePrompt.tsx";
 import { useApplyPreferences } from "./useApplyPreferences.ts";
 import { useOnline } from "./useOnline.ts";
+import { useCompactNav } from "./useCompactNav.ts";
 
 const LINKS = [
   ["/", "nav.home", true],
@@ -26,6 +27,16 @@ const LINKS = [
   ["/data-status", "nav.data", false],
   ["/about", "nav.about", false],
 ] as const;
+
+/** On a phone these stay on screen; the rest sit behind the "All sections" button. Wider screens show every link. */
+const ALWAYS_SHOWN = new Set<string>(["/", "/places", "/map", "/journey", "/finders"]);
+const FIRST_EXTRA = LINKS.findIndex(([to]) => !ALWAYS_SHOWN.has(to));
+
+/** Same rule NavLink uses for aria-current, so the section you are on is never collapsed away. */
+function isCurrent(pathname: string, to: string, end: boolean): boolean {
+  if (pathname === to) return true;
+  return !end && pathname.startsWith(to.endsWith("/") ? to : `${to}/`);
+}
 
 function ShellError({ reset }: { reset: () => void }) {
   const { t } = useTranslation();
@@ -64,7 +75,29 @@ export function AppShell() {
   const location = useLocation();
   const language = i18n.language.startsWith("fr") ? "fr" : "en";
   const skipRouteFocus = useRef(true);
+  const [sectionsOpen, setSectionsOpen] = useState(false);
+  const compactNav = useCompactNav();
+  const toggleRef = useRef<HTMLButtonElement>(null);
   useApplyPreferences(profile, language);
+
+  // Choosing a section, or widening the window, closes the phone list again.
+  useEffect(() => { setSectionsOpen(false); }, [location.pathname, compactNav]);
+
+  // While the phone list is open, Escape inside the navigation closes it and
+  // returns focus to the button that opened it.
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!compactNav || !sectionsOpen) return;
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (!(event.target instanceof Node) || !navRef.current?.contains(event.target)) return;
+      event.preventDefault();
+      setSectionsOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [compactNav, sectionsOpen]);
 
   useEffect(() => {
     if (skipRouteFocus.current) {
@@ -109,13 +142,31 @@ export function AppShell() {
             </button>
           </div>
         </div>
-        <nav aria-label={t("nav.primary")}>
-          <ul className="nav-list">
-            {LINKS.map(([to, key, end]) => (
-              <li key={to}>
-                <NavLink to={to} end={end} className="nav-link" onFocus={() => preloadRoute(to)} onPointerEnter={() => preloadRoute(to)}>{t(key)}</NavLink>
-              </li>
-            ))}
+        <nav ref={navRef} aria-label={t("nav.primary")}>
+          {/* Wide screens list every section and have no toggle. On a phone the
+              toggle follows the five main sections, and the other sections are
+              added to the list only while it is open (the current one always
+              stays), so keyboard order matches what is on screen. */}
+          <ul className="nav-list" id="nav-sections">
+            {LINKS.map(([to, key, end], index) => {
+              const shown = !compactNav || sectionsOpen || ALWAYS_SHOWN.has(to) || isCurrent(location.pathname, to, end);
+              return (
+                <Fragment key={to}>
+                  {compactNav && index === FIRST_EXTRA ? (
+                    <li className="nav-toggle-item">
+                      <button ref={toggleRef} type="button" className="nav-link nav-toggle" aria-expanded={sectionsOpen} aria-controls="nav-sections" onClick={() => setSectionsOpen((open) => !open)}>
+                        {t("nav.allSections")}
+                      </button>
+                    </li>
+                  ) : null}
+                  {shown ? (
+                    <li>
+                      <NavLink to={to} end={end} className="nav-link" onFocus={() => preloadRoute(to)} onPointerEnter={() => preloadRoute(to)}>{t(key)}</NavLink>
+                    </li>
+                  ) : null}
+                </Fragment>
+              );
+            })}
           </ul>
         </nav>
       </header>
