@@ -56,7 +56,7 @@ export const en = {
     places: "Search Ontario places and see how you get in: entrances, washrooms and nearby accessible transit.",
     map: "See washrooms, venues and transit stops on a map, coloured by recorded wheelchair access.",
     journey: "Plan a rolling route between two places, using only paths the data records.",
-    finders: "Find washrooms, accessible parking, charging and repair, with the source of every record.",
+    finders: "Find washrooms, accessible parking, charging, repair, benches, shelters and water, with the source of every record.",
     navigator: "Programs and services, with links to each official page. It does not decide eligibility.",
     games: "Short games for fun. Not therapy and not a test.",
     help: "Help contacts, privacy, language, and what unverified means.",
@@ -191,6 +191,7 @@ export const en = {
     kindCharging: "Charging",
     kindRepair: "Repair and supplies",
     kindChange: "Adult change table",
+    kindRest: "Benches, shelters and water",
     resultCount_one: "{{count}} result",
     resultCount_other: "{{count}} results",
     placesTitle: "Places",
@@ -201,7 +202,7 @@ export const en = {
       "Plans a rolling route between two places in the data pack on this device, using only the paths that pack records. Route preferences in settings stay on this device and are not sent anywhere. Live elevator status is unavailable. A plan shows its source, its date and what is Unknown.",
     findersTitle: "Finders",
     findersBody:
-      "Find washrooms, accessible parking, charging, repair, and adult change tables in one area. Every result shows its source, licence, date and tier. A municipal accessible flag is not a measurement of turning space, transfer side, or a hoist.",
+      "Find washrooms, accessible parking, charging, repair, adult change tables, and benches, shelters and drinking water in one area. Every result shows its source, licence, date and tier. A municipal accessible flag is not a measurement of turning space, transfer side, or a hoist. A shelter is a roof, not a promise of shade.",
     navigatorTitle: "Services directory",
     navigatorBody:
       "The directory lists programs by name, with the source, the date the official page was read, and the tier of each entry. It does not decide eligibility. Nothing from a benefits site is copied here.",

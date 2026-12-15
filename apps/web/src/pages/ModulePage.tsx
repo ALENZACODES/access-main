@@ -54,6 +54,7 @@ const KIND_KEY: Record<FinderKind, string> = {
   charging: "modules.kindCharging",
   repair: "modules.kindRepair",
   "adult-change": "modules.kindChange",
+  rest: "modules.kindRest",
 };
 
 
