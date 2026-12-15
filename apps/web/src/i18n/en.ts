@@ -18,6 +18,7 @@ export const en = {
   },
   nav: {
     primary: "Primary",
+    allSections: "All sections",
     home: "Home",
     places: "Places",
     map: "Map",
@@ -41,6 +42,8 @@ export const en = {
     persisted: "Language is saved in this browser.",
   },
   home: {
+    heroAlt:
+      "Illustration: three people cross a street towards a streetcar stop. One uses a power mobility chair, one walks with a white cane and one pushes a stroller. Behind them, a building entrance has a ramp and automatic doors.",
     lead: "An Ontario accessibility prototype, spinal-cord-injury first. It is an independent project.",
     setupTitle: "Preferences on this device",
     setupBody:

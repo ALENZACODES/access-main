@@ -21,6 +21,7 @@ export const fr: Messages = {
   },
   nav: {
     primary: "Navigation principale",
+    allSections: "Toutes les sections",
     home: "Accueil",
     places: "Lieux",
     map: "Carte",
@@ -44,6 +45,8 @@ export const fr: Messages = {
     persisted: "La langue est enregistrée dans ce navigateur.",
   },
   home: {
+    heroAlt:
+      "Illustration : trois personnes traversent une rue vers un arrêt de tramway. L’une se déplace en fauteuil motorisé, une autre marche avec une canne blanche et la troisième pousse une poussette. Derrière elles, l’entrée d’un immeuble a une rampe et des portes automatiques.",
     lead: "Prototype d'accessibilité pour l'Ontario, pensé d'abord pour les personnes ayant une lésion médullaire. Projet indépendant.",
     setupTitle: "Préférences sur cet appareil",
     setupBody:
