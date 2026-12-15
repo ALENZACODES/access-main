@@ -53,6 +53,7 @@ export async function getPlaceDetail(source: PackSource, id: string, hint?: Plac
 const FINDER_TRANCHES: Record<string, readonly string[]> = {
   washroom: ["washroom"],
   "adult-change": ["washroom"],
+  rest: ["venue"],
   parking: ["venue"],
   charging: ["venue"],
   repair: ["venue"],

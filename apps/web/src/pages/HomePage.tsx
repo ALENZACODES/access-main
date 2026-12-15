@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useProfileState } from "../profile/ProfileProvider.tsx";
 import { useDocumentTitle } from "../shell/useDocumentTitle.ts";
+import heroImage from "../assets/home-hero.png";
 
 /** Simple line icons, drawn here so no image or icon font is loaded. Decorative only. */
 function Icon({ children }: { children: ReactNode }) {
@@ -50,6 +51,8 @@ export function HomePage() {
   return (
     <div className="stack">
       <section className="home-hero" aria-labelledby="home-title">
+        {/* The street scene shows who the app is for, so it has a text alternative in both languages. */}
+        <img className="hero-image" src={heroImage} alt={t("home.heroAlt")} width={960} height={540} decoding="async" />
         <h1 id="home-title">{t("appName")}</h1>
         <p className="lead">{t("home.lead")}</p>
         <p className="hero-notes">{t("noEndorsement")} {t("noMedical")}</p>

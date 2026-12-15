@@ -628,3 +628,49 @@ html[data-contrast="more"] .check-option[data-selected] { outline: 2px solid #ff
 .link-card:hover > a.card-title { color: var(--accent); text-decoration: underline; }
 .link-card > p { margin: 0; color: var(--muted); }
 .tile-grid.hub-grid .link-card > * { grid-column: 1; }
+
+/* ---------- Phone navigation ----------
+   Wide screens show every section. On a phone the five most-used sections stay
+   on screen and the rest open from the "All sections" button, so the page
+   content starts near the top. The shell renders the button and the extra
+   sections only when they apply, so nothing here hides a focusable control. */
+.nav-toggle-item { display: block; }
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  gap: 0.4rem;
+}
+.nav-toggle::after {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+@media (max-width: 40rem) {
+  .nav-toggle { font-size: 0.92rem; padding: 0.3rem 0.8rem; }
+}
+@media print { .nav-toggle-item { display: none; } }
+
+/* Home illustration: sits at the top of the hero card and never crops the people out. */
+.home-hero .hero-image {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  max-block-size: 22rem;
+  object-fit: cover;
+  object-position: 50% 62%;
+  border-radius: var(--radius);
+  background: #eef3fb;
+}
+html[data-contrast="more"] .home-hero .hero-image { border: 2px solid #ffffff; }
+@media print { .home-hero .hero-image { display: none; } }
