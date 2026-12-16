@@ -94,7 +94,7 @@ export function PackSpotCheck({ places, locale, today, onSave = (file) => saveTe
               }}
             />
             <CheckField
-              label={t(locale, "Take places in turn from each wheelchair tag", "Prendre des lieux à tour de rôle selon chaque étiquette de fauteuil roulant")}
+              label={t(locale, "Take places in turn from each accessibility tag", "Prendre des lieux à tour de rôle selon chaque étiquette d’accessibilité")}
               description={t(locale, "So a rare tag is not crowded out. Turn off for a plain random draw.", "Pour qu’une étiquette rare ne soit pas écartée. Désactivez pour un tirage au hasard simple.")}
               isSelected={balanced}
               onChange={setBalanced}

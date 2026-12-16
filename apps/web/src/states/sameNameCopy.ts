@@ -48,7 +48,7 @@ export function sameNameSizeLabel(n: SameNameSize, locale: Locale): string {
 }
 
 export function sameNameFilterLabel(f: SameNameFilter, locale: Locale): string {
-  return f === "all" ? t(locale, "All names", "Tous les noms") : t(locale, "Only where the wheelchair tags differ", "Seulement si les indications pour fauteuil roulant diffèrent");
+  return f === "all" ? t(locale, "All names", "Tous les noms") : t(locale, "Only where the accessibility tags differ", "Seulement si les indications d’accessibilité diffèrent");
 }
 
 /** What a group is, and what it is not. */
@@ -93,14 +93,14 @@ export function sameNameHeading(g: SameNameGroup, locale: Locale): string {
 export function sameNameTagsLine(g: SameNameGroup, locale: Locale): string {
   const mix = sameNameTagMix(g, locale);
   return g.tagsDiffer
-    ? t(locale, `The wheelchair tags differ: ${mix}.`, `Les indications pour fauteuil roulant diffèrent\u00a0: ${mix}.`)
-    : t(locale, `All carry the same wheelchair tag: ${mix}.`, `Tous portent la même indication pour fauteuil roulant\u00a0: ${mix}.`);
+    ? t(locale, `The accessibility tags differ: ${mix}.`, `Les indications d’accessibilité diffèrent\u00a0: ${mix}.`)
+    : t(locale, `All carry the same accessibility tag: ${mix}.`, `Tous portent la même indication d’accessibilité\u00a0: ${mix}.`);
 }
 
 /** One member on screen: address, tag and, when a point is typed, a straight-line distance. */
 export function sameNameMemberText(m: SameNameMember, locale: Locale, withDistance: boolean): string {
   const addr = m.address ?? UNKNOWN;
-  const tag = t(locale, `wheelchair tag ${tagValue(m.tag, locale)}`, `indication pour fauteuil roulant ${tagValue(m.tag, locale)}`);
+  const tag = t(locale, `accessibility tag ${tagValue(m.tag, locale)}`, `indication d’accessibilité ${tagValue(m.tag, locale)}`);
   const dist = withDistance && m.metres !== null ? t(locale, `, ${formatPackDistance(m.metres, locale)} from the point typed`, `, à ${formatPackDistance(m.metres, locale)} du point saisi`) : "";
   return `${addr}${locale === "fr" ? "\u202f; " : "; "}${tag}${dist}`;
 }
@@ -119,7 +119,7 @@ export function sameNameToText(result: SameNameResult, groups: readonly SameName
 
 /** One row per member of each group listed. No distance column: where the person is stays on screen. */
 export function sameNameToCsv(groups: readonly SameNameGroup[], locale: Locale): string {
-  const header = [t(locale, "Name", "Nom"), t(locale, "Places with this name", "Lieux de ce nom"), t(locale, "Tags differ", "Indications différentes"), t(locale, "Place", "Lieu"), t(locale, "Id", "Identifiant"), t(locale, "Address", "Adresse"), t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")].map(csvCell).join(",");
+  const header = [t(locale, "Name", "Nom"), t(locale, "Places with this name", "Lieux de ce nom"), t(locale, "Tags differ", "Indications différentes"), t(locale, "Place", "Lieu"), t(locale, "Id", "Identifiant"), t(locale, "Address", "Adresse"), t(locale, "Accessibility tag", "Indication d’accessibilité")].map(csvCell).join(",");
   const yes = t(locale, "yes", "oui");
   const no = t(locale, "no", "non");
   const rows = groups.flatMap((g) => g.members.map((m) => [g.label, String(g.members.length), g.tagsDiffer ? yes : no, m.name, m.id, m.address ?? UNKNOWN, m.tag === "unknown" ? UNKNOWN : tagValue(m.tag, locale)].map(csvCell).join(",")));

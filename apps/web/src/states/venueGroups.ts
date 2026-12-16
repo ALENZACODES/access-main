@@ -168,7 +168,7 @@ export function buildVenueGroups(places: readonly PackPlaceRecord[]): VenueData 
   return { groups, apart, unplacedIds: unplaced.sort(), placeCount: places.length, grouped: groups.reduce((n, g) => n + g.members.length, 0) };
 }
 
-/** Only the venues whose parts do not all carry the same wheelchair tag. */
+/** Only the venues whose parts do not all carry the same accessibility tag. */
 export function onlyDiffering(groups: readonly VenueGroup[]): VenueGroup[] {
   return groups.filter((g) => g.tagsDiffer);
 }
@@ -181,7 +181,7 @@ export function venueSummary(d: VenueData, locale: Locale): string[] {
   } else {
     out.push(t(locale, `${d.grouped} of ${d.placeCount} places fall into ${n} ${n === 1 ? "venue" : "venues"} by name.`, `${d.grouped} lieux sur ${d.placeCount} forment ${n} ${n === 1 ? "lieu" : "lieux"} d’après le nom.`));
     const differ = d.groups.filter((g) => g.tagsDiffer).length;
-    if (differ > 0) out.push(t(locale, `${differ} ${differ === 1 ? "venue has" : "venues have"} parts with different wheelchair tags in the pack.`, `${differ} ${differ === 1 ? "lieu a" : "lieux ont"} des parties dont l’étiquette fauteuil roulant diffère dans le pack.`));
+    if (differ > 0) out.push(t(locale, `${differ} ${differ === 1 ? "venue has" : "venues have"} parts with different accessibility tags in the pack.`, `${differ} ${differ === 1 ? "lieu a" : "lieux ont"} des parties dont l’étiquette d’accessibilité diffère dans le pack.`));
   }
   for (const a of d.apart) {
     out.push(t(locale, `${a.label}: ${a.places} places have this name, at least ${formatPackDistance(a.nearestMetres, "en")} apart, so they are not grouped.`, `${a.label}\u00a0: ${a.places} lieux portent ce nom, à au moins ${formatPackDistance(a.nearestMetres, "fr")} l’un de l’autre, donc ils ne sont pas regroupés.`));
@@ -279,13 +279,13 @@ export const TAG_COLUMNS: readonly WheelchairTag[] = ["yes", "limited", "no", "d
 
 export interface KindTagRow {
   readonly kind: PartKind;
-  /** Parts of this kind, counted by the wheelchair tag the pack gives each part. */
+  /** Parts of this kind, counted by the accessibility tag the pack gives each part. */
   readonly counts: Readonly<Record<WheelchairTag, number>>;
   readonly total: number;
 }
 
 /**
- * For each kind of part that appears in the venues, how many parts carry each wheelchair tag. A table of
+ * For each kind of part that appears in the venues, how many parts carry each accessibility tag. A table of
  * what the pack states for parts named that way. It does not say what a kind of part usually has.
  */
 export function kindTagRows(groups: readonly VenueGroup[]): KindTagRow[] {
@@ -324,8 +324,8 @@ export function venueNoteText(n: VenueNote, locale: Locale): string {
   const count = n.others.length;
   return t(
     locale,
-    `In the pack with ${count} other ${count === 1 ? "part" : "parts"} of ${n.label} (${kinds.join(", ")}). Each part has its own wheelchair tag.`,
-    `Dans le pack avec ${count} ${count === 1 ? "autre partie" : "autres parties"} de ${n.label} (${kinds.join(", ")}). Chaque partie a sa propre étiquette fauteuil roulant.`,
+    `In the pack with ${count} other ${count === 1 ? "part" : "parts"} of ${n.label} (${kinds.join(", ")}). Each part has its own accessibility tag.`,
+    `Dans le pack avec ${count} ${count === 1 ? "autre partie" : "autres parties"} de ${n.label} (${kinds.join(", ")}). Chaque partie a sa propre étiquette d’accessibilité.`,
   );
 }
 

@@ -59,9 +59,9 @@ describe("sentences", () => {
   it("counts the tags in a fixed order", () => {
     const tim = listed.find((g) => g.key === "tim hortons")!;
     expect(sameNameTagMix(tim, "en")).toBe("Yes 1, No 2");
-    expect(sameNameTagsLine(tim, "en")).toBe("The wheelchair tags differ: Yes 1, No 2.");
+    expect(sameNameTagsLine(tim, "en")).toBe("The accessibility tags differ: Yes 1, No 2.");
     const lea = listed.find((g) => g.key === "cafe lea")!;
-    expect(sameNameTagsLine(lea, "en")).toMatch(/^All carry the same wheelchair tag: Yes 2\.$/);
+    expect(sameNameTagsLine(lea, "en")).toMatch(/^All carry the same accessibility tag: Yes 2\.$/);
   });
   it("heads a group with its label and size", () => {
     expect(sameNameHeading(listed[0]!, "en")).toBe(`${listed[0]!.label}: 3 places`);
@@ -69,9 +69,9 @@ describe("sentences", () => {
   });
   it("writes a member with UNKNOWN for no address, and a distance only on request", () => {
     const m = listed[0]!.members.find((x) => x.id === "t2")!;
-    expect(sameNameMemberText(m, "en", false)).toBe("UNKNOWN; wheelchair tag No");
-    expect(sameNameMemberText(m, "en", true)).toMatch(/^UNKNOWN; wheelchair tag No, .* from the point typed$/);
-    expect(sameNameMemberText({ ...m, metres: null }, "en", true)).toBe("UNKNOWN; wheelchair tag No");
+    expect(sameNameMemberText(m, "en", false)).toBe("UNKNOWN; accessibility tag No");
+    expect(sameNameMemberText(m, "en", true)).toMatch(/^UNKNOWN; accessibility tag No, .* from the point typed$/);
+    expect(sameNameMemberText({ ...m, metres: null }, "en", true)).toBe("UNKNOWN; accessibility tag No");
     expect(sameNameMemberText(m, "fr", true)).toMatch(/à .* du point saisi/);
   });
 });
@@ -104,7 +104,7 @@ describe("csv file", () => {
     expect(csv.startsWith("\uFEFF")).toBe(true);
     const lines = csv.slice(1).split("\r\n").filter(Boolean);
     expect(lines).toHaveLength(1 + 5);
-    expect(lines[0]).toBe("Name,Places with this name,Tags differ,Place,Id,Address,Wheelchair tag");
+    expect(lines[0]).toBe("Name,Places with this name,Tags differ,Place,Id,Address,Accessibility tag");
     for (const l of lines) expect(l.replace(/"(?:[^"]|"")*"/g, "x").split(",")).toHaveLength(7);
   });
   it("has no distance column and no number from the point typed", () => {

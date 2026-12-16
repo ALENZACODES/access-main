@@ -23,11 +23,11 @@ describe("SameName keeps its choices while the page is open", () => {
     open();
     fireEvent.click(screen.getByRole("radio", { name: "By name" }));
     fireEvent.click(screen.getByRole("radio", { name: "3 or more places" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Only where the wheelchair tags differ" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Only where the accessibility tags differ" }));
     fireEvent.click(screen.getByRole("radio", { name: "5" }));
     close();
     open();
-    for (const [name, on] of [["By name", true], ["3 or more places", true], ["Only where the wheelchair tags differ", true], ["5", true], ["Most places first", false]] as const) expect((screen.getByRole("radio", { name }) as HTMLInputElement).checked, name).toBe(on);
+    for (const [name, on] of [["By name", true], ["3 or more places", true], ["Only where the accessibility tags differ", true], ["5", true], ["Most places first", false]] as const) expect((screen.getByRole("radio", { name }) as HTMLInputElement).checked, name).toBe(on);
   });
   it("does no grouping while closed", () => {
     const { container } = mount();

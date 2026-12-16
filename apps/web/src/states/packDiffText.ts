@@ -27,7 +27,7 @@ export function placesWord(n: number, locale: Locale): string {
 export function fieldLabel(field: ChangeField, locale: Locale): string {
   switch (field) {
     case "tag":
-      return t(locale, "Wheelchair tag", "Indication pour fauteuil roulant");
+      return t(locale, "Accessibility tag", "Indication d’accessibilité");
     case "name":
       return t(locale, "Name", "Nom");
     case "kind":
@@ -63,7 +63,7 @@ export function diffSummaryLine(diff: PackDiff, locale: Locale): string {
   return `${parts.join(locale === "fr" ? "\u202f; " : "; ")}.`;
 }
 
-/** "Wheelchair tag: 2, Address: 1": how many places changed in each field, fields with none left out. */
+/** "Accessibility tag: 2, Address: 1": how many places changed in each field, fields with none left out. */
 export function fieldCountsLine(diff: PackDiff, locale: Locale): string | null {
   const parts = CHANGE_FIELDS.filter((f) => diff.byField[f] > 0).map((f) => `${fieldLabel(f, locale)}${locale === "fr" ? "\u00a0:" : ":"} ${diff.byField[f]}`);
   return parts.length === 0 ? null : parts.join(", ");

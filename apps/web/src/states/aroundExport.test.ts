@@ -112,7 +112,7 @@ describe("aroundListToText", () => {
     const text = texts("en");
     expect(text).toContain("1. North Cafe");
     expect(text).toMatch(/Distance and direction: 80.m to the north \(N\)/);
-    expect(text).toContain("Wheelchair tag: No");
+    expect(text).toContain("Accessibility tag: No");
     expect(text).toContain("Kind: cafe");
     expect(text).toContain("Address: 1 Main Street");
   });
@@ -123,7 +123,7 @@ describe("aroundListToText", () => {
     expect(text.indexOf("4. North Cafe")).toBeGreaterThan(text.indexOf("1. West Bar"));
   });
   it("writes UNKNOWN for a tag the pack does not give", () => {
-    expect(texts("en")).toContain("Wheelchair tag: UNKNOWN");
+    expect(texts("en")).toContain("Accessibility tag: UNKNOWN");
   });
   it("leaves out a kind or address the pack does not give instead of printing a blank", () => {
     const r = ok(250, [at("c", 0, 0), at("x", 20, 0, { category: null, address: null })], "c");
@@ -156,7 +156,7 @@ describe("aroundListToText", () => {
     const text = texts("fr");
     expect(text).toContain("Lieux autour de Centre Hall");
     expect(text).toMatch(/Distance et direction\u00a0: 80\u00a0m au nord \(N\)/);
-    expect(text).toMatch(/Indication pour fauteuil roulant\u00a0: Non/);
+    expect(text).toMatch(/Indication d’accessibilité\u00a0: Non/);
     expect(text).toMatch(/Genre\u00a0: cafe/);
   });
   it("passes the copy rules line by line in both languages", () => {

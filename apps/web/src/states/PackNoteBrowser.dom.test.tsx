@@ -58,7 +58,7 @@ describe("reading the notes", () => {
     open();
     expect(titles()).toEqual(["Alpha Cafe", "Beta Library", "Epsilon Bar", "Fleur d’Été", "Gamma Museum", "Hotel Hall"]);
     const alpha = items()[0]!;
-    expect(alpha.textContent).toContain("Wheelchair tag: Limited");
+    expect(alpha.textContent).toContain("Accessibility tag: Limited");
     expect(within(alpha).getByRole("blockquote", { name: "Note, as written in the pack, Alpha Cafe" }).textContent).toBe("Step at the door");
   });
   it("keeps the exact text of a note, accents and punctuation included", () => {
@@ -124,7 +124,7 @@ describe("searching", () => {
   it("narrows by tag and by length", () => {
     show();
     open();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Wheelchair tag: Yes" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Accessibility tag: Yes" }));
     expect(titles()).toEqual(["Beta Library", "Gamma Museum"]);
     fireEvent.click(screen.getByRole("checkbox", { name: "Long (over 200 characters)" }));
     expect(titles()).toEqual(["Gamma Museum"]);
@@ -148,7 +148,7 @@ describe("searching", () => {
     expect(titles()[0]).toBe("Gamma Museum");
     fireEvent.click(screen.getByRole("radio", { name: "Shortest note first" }));
     expect(titles().slice(0, 2)).toEqual(["Alpha Cafe", "Epsilon Bar"]);
-    fireEvent.click(screen.getByRole("radio", { name: "By wheelchair tag" }));
+    fireEvent.click(screen.getByRole("radio", { name: "By accessibility tag" }));
     expect(titles()).toEqual(["Beta Library", "Gamma Museum", "Alpha Cafe", "Epsilon Bar", "Fleur d’Été", "Hotel Hall"]);
   });
 });

@@ -9,7 +9,7 @@ It now also reads:
 | `-bar` | leave out places that match |
 | `cafe OR bar` (`OU`) | either one; capitals only |
 | `kind:cafe` `name:` `address:` `street:` `note:` | one detail only (`genre`, `nom`, `adresse`, `rue` in French) |
-| `tag:yes` | a wheelchair tag value (`indication:oui`) |
+| `tag:yes` | an accessibility tag value (`indication:oui`) |
 | `has:note` `no:address` | the place has / has not that detail (`avec:` `sans:`) |
 
 An unknown field word is searched as plain text, and a value that cannot be read is left out; both are listed

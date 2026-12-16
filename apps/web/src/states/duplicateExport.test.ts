@@ -70,7 +70,7 @@ describe("duplicatesToText", () => {
     expect(t).toContain("Tag: yes");
   });
   it("says when members report different tags", () => {
-    expect(duplicatesToText(report, places, "en")).toContain("report different wheelchair tags");
+    expect(duplicatesToText(report, places, "en")).toContain("report different accessibility tags");
   });
   it("writes UNKNOWN for a missing address or kind, never the French word", () => {
     const p2 = [twin("a", { address: null, category: null, lat: 43.65 }), twin("b", { address: null, category: null })];

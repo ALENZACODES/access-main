@@ -26,7 +26,7 @@ export interface KindRow {
   readonly spelling: string | null;
   readonly total: number;
   readonly byTag: Readonly<Record<WheelchairTag, number>>;
-  /** Places whose wheelchair tag is reported with a source. */
+  /** Places whose accessibility tag is reported with a source. */
   readonly reported: number;
   readonly withLocation: number;
   readonly withName: number;
@@ -135,7 +135,7 @@ export function formatKindShare(value: number | null, locale: Locale): string {
   return locale === "fr" ? `${value}${NNBSP}%` : `${value}%`;
 }
 
-/** Share of a kind's places whose wheelchair tag is reported with a source. */
+/** Share of a kind's places whose accessibility tag is reported with a source. */
 export function reportedShare(row: KindRow): number | null {
   return kindPercent(row.reported, row.total);
 }

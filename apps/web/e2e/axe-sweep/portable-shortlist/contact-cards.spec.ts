@@ -29,7 +29,7 @@ test.describe("contact downloads in a contacts reader", () => {
     ]);
     expect(cards[1]?.url).toBe(PROV.source_url);
     expect(cards[1]?.category).toBe("cafe");
-    expect(cards[1]?.note).toBe("Wheelchair tag: Yes. Source: OpenStreetMap, Geofabrik Ontario extract. Licence: ODbL 1.0. This is what the pack reports and not a check of the place.");
+    expect(cards[1]?.note).toBe("Accessibility tag: Yes. Source: OpenStreetMap, Geofabrik Ontario extract. Licence: ODbL 1.0. This is what the pack reports and not a check of the place.");
   });
 
   test("returns explicit unknowns and absent properties independently for each place", () => {
@@ -40,10 +40,10 @@ test.describe("contact downloads in a contacts reader", () => {
     expect(cards[1]).toEqual({
       uid: "pack-place-middle",
       name: "UNKNOWN", category: "UNKNOWN", address: null, coordinate: null, url: null,
-      note: "Indication pour fauteuil roulant\u00a0: UNKNOWN. Source\u00a0: UNKNOWN. Licence\u00a0: UNKNOWN. Ceci est ce que le pack indique, pas un contrôle du lieu.",
+      note: "Indication d’accessibilité\u00a0: UNKNOWN. Source\u00a0: UNKNOWN. Licence\u00a0: UNKNOWN. Ceci est ce que le pack indique, pas un contrôle du lieu.",
     });
     expect(cards[2]).toMatchObject({ uid: "pack-place-south", address: null, url: PROV.source_url });
-    expect(cards[2]?.note).toContain("Indication pour fauteuil roulant\u00a0: Oui.");
+    expect(cards[2]?.note).toContain("Indication d’accessibilité\u00a0: Oui.");
     expect(readContactCards(placesToVcards([], "en"))).toEqual([]);
   });
 

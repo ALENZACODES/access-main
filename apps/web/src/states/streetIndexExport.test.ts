@@ -25,7 +25,7 @@ describe("streetIndexToText", () => {
     expect(text).toContain("does not tell you which side of the street");
   });
   it("has a block for each street with each place by number", () => {
-    expect(text).toContain("\nYonge Street: 3 places, 1 with the wheelchair tag UNKNOWN\n- 279 (odd): Place a — ");
+    expect(text).toContain("\nYonge Street: 3 places, 1 with the accessibility tag UNKNOWN\n- 279 (odd): Place a — ");
     expect(text).toContain("- 281 (odd): Place b — UNKNOWN\n");
   });
   it("writes a unit when there is one and even for an even number", () => {
@@ -57,7 +57,7 @@ describe("streetIndexToText", () => {
   it("is French with spaced colons and the token UNKNOWN", () => {
     const fr = streetIndexToText(d, "fr");
     expect(fr.split("\n")[0]).toBe("Lieux par rue");
-    expect(fr).toContain("\nYonge Street\u00a0: 3 lieux, 1 avec l’étiquette fauteuil roulant UNKNOWN\n- 279 (impair)\u00a0: Place a — ");
+    expect(fr).toContain("\nYonge Street\u00a0: 3 lieux, 1 avec l’étiquette d’accessibilité UNKNOWN\n- 279 (impair)\u00a0: Place a — ");
     expect(fr).toContain("Aucune adresse (UNKNOWN)\u00a0: h");
     expect(fr).toContain("Case postale\u00a0: f");
     expect(fr).not.toMatch(/INCONN/i);
@@ -77,7 +77,7 @@ describe("streetIndexToCsv", () => {
   const csv = streetIndexToCsv(d, "en");
   it("begins with a byte order mark and a header, and ends with CRLF", () => {
     expect(csv.charCodeAt(0)).toBe(0xfeff);
-    expect(rows(csv)[0]).toBe("Street,Number,Odd or even,Unit,Place,Place id,Wheelchair tag,Address as given");
+    expect(rows(csv)[0]).toBe("Street,Number,Odd or even,Unit,Place,Place id,Accessibility tag,Address as given");
     expect(csv.endsWith("\r\n")).toBe(true);
   });
   it("has one row for each place on a street, and none for the set-aside ones", () => {
@@ -95,7 +95,7 @@ describe("streetIndexToCsv", () => {
   });
   it("is French with the French header and words", () => {
     const fr = streetIndexToCsv(d, "fr");
-    expect(rows(fr)[0]).toBe("Rue,Numéro,Pair ou impair,Unité,Lieu,Identifiant du lieu,Étiquette fauteuil roulant,Adresse telle que donnée");
+    expect(rows(fr)[0]).toBe("Rue,Numéro,Pair ou impair,Unité,Lieu,Identifiant du lieu,Étiquette d’accessibilité,Adresse telle que donnée");
     expect(fr).toContain(",impair,");
     expect(fr).toContain(",pair,");
     expect(fr).not.toMatch(/INCONN/i);

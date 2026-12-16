@@ -26,7 +26,7 @@ interface Props {
 }
 
 /**
- * Places whose wheelchair tag and note may point different ways, from the words of the note alone. It does
+ * Places whose accessibility tag and note may point different ways, from the words of the note alone. It does
  * not say which of the two is right and changes neither. The note is shown as written, with the words it
  * reads set apart and named. Closed until asked for; files are made on this device.
  */

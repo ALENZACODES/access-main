@@ -23,7 +23,7 @@ describe("a place with a reported tag", () => {
     const q = questionsFor(place(), "en", TODAY)[0]!;
     expect(q.text).toContain("The pack says Yes.");
     expect(q.text).toMatch(/entrance, the main area and the washroom/);
-    expect(q.basis).toBe("The pack reports the wheelchair tag Yes.");
+    expect(q.basis).toBe("The pack reports the accessibility tag Yes.");
   });
   it("names the tag in French with guillemets and thin spaces", () => {
     const q = questionsFor(place(), "fr", TODAY)[0]!;
@@ -54,7 +54,7 @@ describe("a place whose tag is UNKNOWN", () => {
     expect(topics(place({ wheelchair: undefined }))).toEqual(["entrance", "inside", "contact"]);
   });
   it("says why the tag is UNKNOWN: not recorded, not recognised, or no source", () => {
-    expect(tagBasis(place({ wheelchair: undefined }), "en")).toMatch(/records no wheelchair tag/);
+    expect(tagBasis(place({ wheelchair: undefined }), "en")).toMatch(/records no accessibility tag/);
     expect(tagBasis(place({ wheelchair: "maybe" }), "en")).toMatch(/does not recognise/);
     expect(tagBasis(place({ provenance: undefined }), "en")).toMatch(/no source for it/);
   });

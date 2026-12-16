@@ -99,8 +99,8 @@ describe("checkIntegrity: records", () => {
     expect(codes(manifest({ counts: { places: 2, help_numbers: 0, elevator_status: 0, journeys: 0 } }), content({ places: [row, row] }))).toEqual(["pk-id-duplicate"]);
     expect(codes(manifest({ counts: { places: 1, help_numbers: 1, elevator_status: 0, journeys: 0 } }), content({ help_numbers: [{ id: "p1", provenance: prov("S1", "ODbL-1.0") }] }))).toEqual([]);
   });
-  it.each(["unknown", "Yes", "", "true", "partial", null, 1])("finds the wheelchair value %j", (v) => expect(codes(manifest(), content({ places: [{ id: "p1", wheelchair: v, provenance: prov("S1", "ODbL-1.0") }] }))).toEqual(["pk-wheelchair-value"]));
-  it.each(["yes", "no", "limited", "designated", "UNKNOWN"])("accepts the wheelchair value %s", (v) => expect(codes(manifest(), content({ places: [{ id: "p1", wheelchair: v, provenance: prov("S1", "ODbL-1.0") }] }))).toEqual([]));
+  it.each(["unknown", "Yes", "", "true", "partial", null, 1])("finds the accessibility value %j", (v) => expect(codes(manifest(), content({ places: [{ id: "p1", wheelchair: v, provenance: prov("S1", "ODbL-1.0") }] }))).toEqual(["pk-wheelchair-value"]));
+  it.each(["yes", "no", "limited", "designated", "UNKNOWN"])("accepts the accessibility value %s", (v) => expect(codes(manifest(), content({ places: [{ id: "p1", wheelchair: v, provenance: prov("S1", "ODbL-1.0") }] }))).toEqual([]));
   it("does not judge wheelchair values outside the places", () => expect(codes(manifest({ counts: { places: 1, help_numbers: 1, elevator_status: 0, journeys: 0 } }), content({ help_numbers: [{ id: "h", wheelchair: "x", provenance: prov("S1", "ODbL-1.0") }] }))).toEqual([]));
   it("names where a record is", () => expect(checkIntegrity(manifest(), content({ places: [{ id: "p1", wheelchair: "x", provenance: prov("S1", "ODbL-1.0") }] }), M)[0]?.path).toBe("places[0].wheelchair"));
 });

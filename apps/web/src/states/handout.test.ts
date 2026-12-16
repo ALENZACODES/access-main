@@ -54,11 +54,11 @@ describe("buildHandout", () => {
     expect(h.entries.map((e) => e.id)).toEqual(["a", "b"]);
   });
   it("gives the tag, kind, address, map point and source lines, in that order", () => {
-    expect(entry(h).lines.map((l) => l.label)).toEqual(["Wheelchair tag", "Kind", "Address", "Map point", "Where it comes from"]);
+    expect(entry(h).lines.map((l) => l.label)).toEqual(["Accessibility tag", "Kind", "Address", "Map point", "Where it comes from"]);
   });
   it("writes the values as the sheet does", () => {
-    expect(line(h, "Wheelchair tag")!.value).toBe("Yes");
-    expect(line(h, "Wheelchair tag", 1)!.value).toBe("No");
+    expect(line(h, "Accessibility tag")!.value).toBe("Yes");
+    expect(line(h, "Accessibility tag", 1)!.value).toBe("No");
     expect(line(h, "Map point")!.value).toBe("43.65000, -79.38000");
     expect(line(h, "Where it comes from")!.value).toBe("OpenStreetMap, Geofabrik Ontario extract; ODbL 1.0; 10 November 2026 (Retrieved 9 days ago)");
   });
@@ -99,7 +99,7 @@ describe("buildHandout", () => {
 describe("options change the lines and nothing else", () => {
   it("map points off drops that line", () => {
     const h = buildHandout([A], "en", TODAY, { ...DEFAULT_HANDOUT, mapPoints: false });
-    expect(entry(h).lines.map((l) => l.label)).toEqual(["Wheelchair tag", "Kind", "Address", "Where it comes from"]);
+    expect(entry(h).lines.map((l) => l.label)).toEqual(["Accessibility tag", "Kind", "Address", "Where it comes from"]);
   });
   it("sources off drops the source line", () => {
     const h = buildHandout([A], "en", TODAY, { ...DEFAULT_HANDOUT, sources: false });
@@ -110,7 +110,7 @@ describe("options change the lines and nothing else", () => {
   });
   it("all three off leaves tag, kind and address", () => {
     const h = buildHandout([A], "en", TODAY, { size: "standard", notes: false, mapPoints: false, sources: false, questions: false });
-    expect(entry(h).lines.map((l) => l.label)).toEqual(["Wheelchair tag", "Kind", "Address"]);
+    expect(entry(h).lines.map((l) => l.label)).toEqual(["Accessibility tag", "Kind", "Address"]);
   });
   it("the size does not change the content", () => {
     const strip = (s: (typeof HANDOUT_SIZES)[number]) => JSON.stringify({ ...buildHandout([A], "en", TODAY, { ...DEFAULT_HANDOUT, size: s }), size: 0 });
@@ -140,8 +140,8 @@ describe("what the pack does not give", () => {
 describe("handoutToText", () => {
   const text = handoutToText(buildHandout([A, bare("z")], "en", TODAY));
   it("numbers the places and gives label then value", () => {
-    expect(text).toContain("\n1. Place a\nWheelchair tag: Yes\n");
-    expect(text).toContain("\n2. Name UNKNOWN\nWheelchair tag: UNKNOWN\n");
+    expect(text).toContain("\n1. Place a\nAccessibility tag: Yes\n");
+    expect(text).toContain("\n2. Name UNKNOWN\nAccessibility tag: UNKNOWN\n");
   });
   it("gives the note, and the footer last, ending in one LF", () => {
     expect(text).toContain("Note: Side door at the back\n");
@@ -150,7 +150,7 @@ describe("handoutToText", () => {
   });
   it("spaces the colon in French", () => {
     const fr = handoutToText(buildHandout([A], "fr", TODAY));
-    expect(fr).toContain("Indication pour fauteuil roulant\u00a0: Oui");
+    expect(fr).toContain("Indication d’accessibilité\u00a0: Oui");
     expect(fr).toContain("Note\u00a0: Side door at the back");
   });
 });

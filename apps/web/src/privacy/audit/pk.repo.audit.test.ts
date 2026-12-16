@@ -62,7 +62,7 @@ describe("a change to the real files is found", () => {
     expect(changed).toContain("pk-url-host-not-listed");
   });
   it("finds a record whose point is moved out of the box", () => expect(run(contentText.replace('"lat": 43.656157', '"lat": 12.5'))).toContain("pk-geo-outside"));
-  it("finds a wheelchair value that is changed from UNKNOWN to lower case", () => expect(run(contentText.replace(/"wheelchair": "UNKNOWN"/, '"wheelchair": "unknown"'))).toContain("pk-wheelchair-value"));
+  it("finds an accessibility value that is changed from UNKNOWN to lower case", () => expect(run(contentText.replace(/"wheelchair": "UNKNOWN"/, '"wheelchair": "unknown"'))).toContain("pk-wheelchair-value"));
   it("finds a record that is added without the manifest counting it", () => {
     const parsed = parseJson(contentText) as { places: unknown[] };
     parsed.places.push(parsed.places[0]);
@@ -83,7 +83,7 @@ describe("what the shipped Toronto pack leaves unknown", () => {
     expect(s.helpNumbers).toBe(manifest.counts["help_numbers"]);
     expect(s.elevators).toBe(manifest.counts["elevator_status"]);
   });
-  it("still has places whose wheelchair access is UNKNOWN, and none written in another way", () => {
+  it("still has places whose accessibility is UNKNOWN, and none written in another way", () => {
     expect(s.wheelchairUnknown).toBeGreaterThan(0);
     expect(s.wheelchairOther).toBe(0);
   });

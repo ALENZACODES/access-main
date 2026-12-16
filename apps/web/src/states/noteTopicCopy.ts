@@ -56,7 +56,7 @@ export function topicCheckLabel(id: TopicId, places: number, locale: Locale): st
 }
 
 export function topicTagFilterLabel(tag: WheelchairTag, locale: Locale): string {
-  return t(locale, `Wheelchair tag: ${nearestTagLabel(tag, "en")}`, `Indication pour fauteuil roulant\u00a0: ${nearestTagLabel(tag, "fr")}`);
+  return t(locale, `Accessibility tag: ${nearestTagLabel(tag, "en")}`, `Indication d’accessibilité\u00a0: ${nearestTagLabel(tag, "fr")}`);
 }
 
 export function topicModeLabel(mode: TopicMode, locale: Locale): string {
@@ -84,7 +84,7 @@ export function topicOrderLabel(order: TopicOrder, locale: Locale): string {
     case "topics":
       return t(locale, "Most different words first", "Le plus de mots différents d’abord");
     case "tag":
-      return t(locale, "By wheelchair tag", "Par indication pour fauteuil roulant");
+      return t(locale, "By accessibility tag", "Par indication d’accessibilité");
   }
 }
 
@@ -120,11 +120,11 @@ export function topicNoName(locale: Locale): string {
 }
 
 export function topicTagLine(tag: WheelchairTag, locale: Locale): string {
-  return `${t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")}${topicColon(locale)}${nearestTagLabel(tag, locale)}`;
+  return `${t(locale, "Accessibility tag", "Indication d’accessibilité")}${topicColon(locale)}${nearestTagLabel(tag, locale)}`;
 }
 
 export function topicTableCaption(locale: Locale): string {
-  return t(locale, "Places by word and wheelchair tag", "Lieux par mot et par indication pour fauteuil roulant");
+  return t(locale, "Places by word and accessibility tag", "Lieux par mot et par indication d’accessibilité");
 }
 
 export function topicTableWordHeader(locale: Locale): string {

@@ -50,7 +50,7 @@ export function sortKeyHeading(sort: PackSort, locale: Locale): string {
     case "street":
       return t(locale, "Street and number", "Rue et numéro");
     case "tag":
-      return t(locale, "Wheelchair tag", "Étiquette fauteuil roulant");
+      return t(locale, "Accessibility tag", "Étiquette d’accessibilité");
     case "oldest":
     case "newest":
       return t(locale, "Retrieved", "Consulté");

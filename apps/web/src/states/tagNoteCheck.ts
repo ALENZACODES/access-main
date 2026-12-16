@@ -1,5 +1,5 @@
 /**
- * Places whose wheelchair tag and note may point opposite ways. The tag is one OpenStreetMap value; the
+ * Places whose accessibility tag and note may point opposite ways. The tag is one OpenStreetMap value; the
  * note is free text. When they seem to disagree, either may be out of date, over-simple or about a
  * different part of the place. This only points at the pair of them, as written. It never says which is
  * right, never changes either, and says nothing about a place whose tag is limited or unknown, because a

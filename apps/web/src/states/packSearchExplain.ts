@@ -28,10 +28,10 @@ function subject(term: Extract<SearchTerm, { type: "text" }>, locale: Locale): s
 }
 
 const HAS_EN: Readonly<Record<SearchHasKey, string>> = {
-  note: "a note", address: "an address", name: "a name", kind: "a kind", tag: "a wheelchair tag other than UNKNOWN", source: "a source", location: "a map point",
+  note: "a note", address: "an address", name: "a name", kind: "a kind", tag: "an accessibility tag other than UNKNOWN", source: "a source", location: "a map point",
 };
 const HAS_FR: Readonly<Record<SearchHasKey, string>> = {
-  note: "une note", address: "une adresse", name: "un nom", kind: "un genre", tag: "une indication pour fauteuil roulant autre que UNKNOWN", source: "une source", location: "un point sur la carte",
+  note: "une note", address: "une adresse", name: "un nom", kind: "un genre", tag: "une indication d’accessibilité autre que UNKNOWN", source: "une source", location: "un point sur la carte",
 };
 
 /**
@@ -42,8 +42,8 @@ export function describeSearchTerm(term: SearchTerm, locale: Locale): string {
   if (term.type === "tag") {
     const word = nearestTagLabel(term.value, locale);
     return term.negated
-      ? `${t(locale, "wheelchair tag is not", "l’indication pour fauteuil roulant n’est pas")} ${word}`
-      : `${t(locale, "wheelchair tag is", "l’indication pour fauteuil roulant est")} ${word}`;
+      ? `${t(locale, "accessibility tag is not", "l’indication d’accessibilité n’est pas")} ${word}`
+      : `${t(locale, "accessibility tag is", "l’indication d’accessibilité est")} ${word}`;
   }
   if (term.type === "has") {
     return term.negated ? t(locale, `has no ${HAS_EN[term.key].replace(/^an? /, "")}`, `n’a pas ${HAS_FR[term.key]}`) : t(locale, `has ${HAS_EN[term.key]}`, `a ${HAS_FR[term.key]}`);
@@ -75,7 +75,7 @@ export function describeSearchProblem(p: SearchProblem, locale: Locale): string 
     case "unknown-field":
       return `${typed} ${t(locale, "is not a search word here, so it was searched for as plain text.", "n’est pas un mot de recherche ici\u00a0: il a été cherché comme du texte.")}${maybe} ${t(locale, FIELD_HINT_EN, FIELD_HINT_FR)}`;
     case "bad-tag-value":
-      return `${typed} ${t(locale, "was left out: that is not a wheelchair tag. Use yes, limited, no, designated or unknown.", "a été ignoré\u00a0: ce n’est pas une indication pour fauteuil roulant. Utilisez oui, limite, non, designe ou unknown.")}${maybe}`;
+      return `${typed} ${t(locale, "was left out: that is not an accessibility tag. Use yes, limited, no, designated or unknown.", "a été ignoré\u00a0: ce n’est pas une indication d’accessibilité. Utilisez oui, limite, non, designe ou unknown.")}${maybe}`;
     case "bad-has-value":
       return `${typed} ${t(locale, "was left out: it does not name a detail. Use note, address, name, kind, tag, source or location.", "a été ignoré\u00a0: il ne désigne aucun détail. Utilisez note, adresse, nom, genre, indication, source ou position.")}${maybe}`;
     case "empty-value":

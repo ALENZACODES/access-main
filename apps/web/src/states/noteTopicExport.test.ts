@@ -127,7 +127,7 @@ describe("topicsToText", () => {
     expect(text("en")).toContain("Words used together in the same note\n   Steps and stairs and Doors and entrances: 2 notes");
   });
   it("lists each note with the words it uses, then the note as written and indented", () => {
-    expect(text("en")).toContain("2. Beta Library\n   Wheelchair tag: Limited\n   Kind: cafe\n   Address: 1 Main Street\n   Words used: Steps and stairs; Ramps and slopes; Doors and entrances\n   Only right after “no”, “not” or “without”: Ramps and slopes\n   Note, as written in the pack:\n     Two steps at the front door; no ramp.\n");
+    expect(text("en")).toContain("2. Beta Library\n   Accessibility tag: Limited\n   Kind: cafe\n   Address: 1 Main Street\n   Words used: Steps and stairs; Ramps and slopes; Doors and entrances\n   Only right after “no”, “not” or “without”: Ramps and slopes\n   Note, as written in the pack:\n     Two steps at the front door; no ramp.\n");
   });
   it("says so for a note that uses none of the words", () => {
     expect(text("en")).toContain("None of the listed words.");
@@ -146,7 +146,7 @@ describe("topicsToText", () => {
     const i = buildTopicIndex([withNote("a", "door", { name: null, wheelchair: null })]);
     const t = topicsToText(i, i.entries, "en");
     expect(t).toContain("1. Place with no name (UNKNOWN)");
-    expect(t).toContain("Wheelchair tag: UNKNOWN");
+    expect(t).toContain("Accessibility tag: UNKNOWN");
   });
   it("says there is nothing to list when nothing is shown, in both languages", () => {
     expect(text("en", [])).toContain("No notes to list.");
@@ -172,7 +172,7 @@ describe("topicsToText", () => {
   it("uses French spacing in the French file", () => {
     const t = text("fr");
     expect(t).toContain("Mots dans les notes");
-    expect(t).toMatch(/Indication pour fauteuil roulant\u00a0: Limité/);
+    expect(t).toMatch(/Indication d’accessibilité\u00a0: Limité/);
     expect(t).toMatch(/Genre\u00a0: cafe/);
     expect(t).toMatch(/Mots employés\u00a0: Marches et escaliers\u202f; Rampes et pentes\u202f; Portes et entrées/);
     expect(t).toMatch(/Note, telle qu’écrite dans le pack\u00a0:/);

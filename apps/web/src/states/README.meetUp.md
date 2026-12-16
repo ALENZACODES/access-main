@@ -10,6 +10,6 @@ Shown on the places list, closed to begin with, when two or more places are on s
 - **Pace** (optional, one for each person, typed, never stored) adds the least number of minutes a straight line would take, rounded up, in two more columns. Times say nothing about streets, crossings, slopes or waiting.
 - **Saved files** (made on this device): text, CSV and GeoJSON (the two points, halfway and each placed place, with the OpenStreetMap credit). The CSV keeps numbers as numbers and has the columns position, place, id, metres from each point, longer distance, total, difference and nearer.
 - **Not kept.** The points and choices live in memory and are gone when the page closes: nothing is written to storage or sent.
-- **Not a recommendation.** No sentence says a place is good, open, reachable, safe or accessible, and a short distance says nothing about a step-free way there. The wheelchair tag is not used here at all.
+- **Not a recommendation.** No sentence says a place is good, open, reachable, safe or accessible, and a short distance says nothing about a step-free way there. The accessibility tag is not used here at all.
 
 Files: `meetUp.ts` (distances and orders), `meetUpCopy.ts` (words, text and CSV), `meetUpTime.ts` (paces and minimum minutes), `meetUpGeo.ts` (GeoJSON), `MeetUp.tsx`; mounted from `PackPlaces.tsx`.

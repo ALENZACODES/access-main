@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * The closest place for each wheelchair tag, as a table. Shown on screen only; nothing here can be
+ * The closest place for each accessibility tag, as a table. Shown on screen only; nothing here can be
  * saved or copied by the page, because a distance to a named place says roughly where it was typed from.
  */
 export function PackNearest({ places, from, locale }: Props) {
@@ -27,10 +27,10 @@ export function PackNearest({ places, from, locale }: Props) {
       </p>
       <p>{nearestNote(locale)}</p>
       <table>
-        <caption>{t(locale, "Closest place by wheelchair tag", "Lieu le plus proche par indication pour fauteuil roulant")}</caption>
+        <caption>{t(locale, "Closest place by accessibility tag", "Lieu le plus proche par indication d’accessibilité")}</caption>
         <thead>
           <tr>
-            <th scope="col">{t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")}</th>
+            <th scope="col">{t(locale, "Accessibility tag", "Indication d’accessibilité")}</th>
             <th scope="col">{t(locale, "Places", "Lieux")}</th>
             <th scope="col">{t(locale, "Closest place", "Lieu le plus proche")}</th>
             <th scope="col">{t(locale, "Distance", "Distance")}</th>

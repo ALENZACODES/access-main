@@ -24,7 +24,7 @@ describe("orders", () => {
     for (const bad of ["", "random", null, undefined, 3, "Distance"]) expect(isAroundOrder(bad)).toBe(false);
   });
   it("labels them in both languages, in clean French", () => {
-    expect(AROUND_ORDERS.map((o) => aroundOrderLabel(o, "en"))).toEqual(["Nearest first", "By name", "By wheelchair tag"]);
+    expect(AROUND_ORDERS.map((o) => aroundOrderLabel(o, "en"))).toEqual(["Nearest first", "By name", "By accessibility tag"]);
     for (const o of AROUND_ORDERS) expect(lintFrench(aroundOrderLabel(o, "fr"))).toEqual([]);
   });
 });

@@ -36,8 +36,8 @@ describe("PackPlaces", () => {
     show(small);
     expect(titles()).toEqual(["Alpha Hall", "Beta Court", "Gamma Gate"]);
     expect(screen.getByRole("status").textContent).toBe("3 places shown.");
-    expect(screen.getAllByText("OpenStreetMap wheelchair tag: Yes (reported)")).toHaveLength(1);
-    expect(screen.getAllByText("OpenStreetMap wheelchair tag: UNKNOWN")).toHaveLength(1);
+    expect(screen.getAllByText("OpenStreetMap accessibility tag: Yes (reported)")).toHaveLength(1);
+    expect(screen.getAllByText("OpenStreetMap accessibility tag: UNKNOWN")).toHaveLength(1);
     expect(screen.getAllByText(/Licence: ODbL 1\.0/)).toHaveLength(3);
     expect(screen.getByText("© OpenStreetMap contributors")).toBeTruthy();
   });
@@ -51,7 +51,7 @@ describe("PackPlaces", () => {
     show(small);
     fireEvent.click(screen.getByRole("radio", { name: "Yes (1)" }));
     expect(titles()).toEqual(["Alpha Hall"]);
-    expect(screen.getByText("1 more place has an UNKNOWN wheelchair tag and is not shown. Choose UNKNOWN to see it.")).toBeTruthy();
+    expect(screen.getByText("1 more place has an UNKNOWN accessibility tag and is not shown. Choose UNKNOWN to see it.")).toBeTruthy();
     fireEvent.click(screen.getByRole("radio", { name: "UNKNOWN (1)" }));
     expect(titles()).toEqual(["Gamma Gate"]);
   });
@@ -132,14 +132,14 @@ describe("PackPlaces accessibility", () => {
     for (const control of container.querySelectorAll("input")) {
       expect(control.labels?.length ?? 0, control.outerHTML).toBeGreaterThan(0);
     }
-    // The wheelchair tag, the four filters (source, licence, tier, retrieved) and the two choices of the kinds table (order, minimum).
+    // The accessibility tag, the four filters (source, licence, tier, retrieved) and the two choices of the kinds table (order, minimum).
     expect(within(container).getAllByRole("radiogroup")).toHaveLength(7);
     expect(within(container).getAllByRole("radio").length).toBeGreaterThan(6);
   });
   it("never uses colour alone: the tag is written out on every card", () => {
     const { container } = show(realPlaces);
     for (const card of container.querySelectorAll("li.pack-place")) {
-      expect(card.textContent).toMatch(/wheelchair tag: (Yes|No|Limited|Designated|UNKNOWN)/i);
+      expect(card.textContent).toMatch(/accessibility tag: (Yes|No|Limited|Designated|UNKNOWN)/i);
     }
   });
 });

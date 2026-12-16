@@ -41,9 +41,9 @@ export function streetIndexToText(d: StreetIndexData, locale: Locale, only?: rea
   return `${out.join("\n").trimEnd()}\n`;
 }
 
-/** One row for each place on a street: street, number, odd or even, unit, place, id, wheelchair tag, and the address as the pack gives it. */
+/** One row for each place on a street: street, number, odd or even, unit, place, id, accessibility tag, and the address as the pack gives it. */
 export function streetIndexToCsv(d: StreetIndexData, locale: Locale): string {
-  const header = [t(locale, "Street", "Rue"), t(locale, "Number", "Numéro"), t(locale, "Odd or even", "Pair ou impair"), t(locale, "Unit", "Unité"), t(locale, "Place", "Lieu"), t(locale, "Place id", "Identifiant du lieu"), t(locale, "Wheelchair tag", "Étiquette fauteuil roulant"), t(locale, "Address as given", "Adresse telle que donnée")].map(csvCell).join(",");
+  const header = [t(locale, "Street", "Rue"), t(locale, "Number", "Numéro"), t(locale, "Odd or even", "Pair ou impair"), t(locale, "Unit", "Unité"), t(locale, "Place", "Lieu"), t(locale, "Place id", "Identifiant du lieu"), t(locale, "Accessibility tag", "Étiquette d’accessibilité"), t(locale, "Address as given", "Adresse telle que donnée")].map(csvCell).join(",");
   const rows: string[] = [];
   for (const g of d.groups) {
     for (const e of g.entries) {

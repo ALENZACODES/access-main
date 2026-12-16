@@ -169,7 +169,7 @@ export function glanceFacts(record: PackRecord, sources: readonly PackSourceEntr
   return section(record, sources, facts);
 }
 
-/** Wheelchair access, entrance, doors, ramps, steps, curbs and slopes. Only known facts are listed. */
+/** Accessibility, entrance, doors, ramps, steps, curbs and slopes. Only known facts are listed. */
 export function gettingInFacts(record: PackRecord, sources: readonly PackSourceEntry[], locale: Locale): SummarySection {
   return section(record, sources, GETTING_IN.flatMap((spec) => factFor(record, spec, locale) ?? []));
 }

@@ -12,7 +12,7 @@ describe("buildGapMatrix", () => {
   it("has the nine columns in the sheet's order, with labels", () => {
     const m = buildGapMatrix([full("a")], "en", TODAY);
     expect(m.columns.map((c) => c.field)).toEqual([...SHEET_FIELDS]);
-    expect(m.columns.map((c) => c.label)).toEqual(["Name", "Wheelchair tag", "Kind", "Address", "Map point", "Source", "Licence", "Retrieved", "Tier"]);
+    expect(m.columns.map((c) => c.label)).toEqual(["Name", "Accessibility tag", "Kind", "Address", "Map point", "Source", "Licence", "Retrieved", "Tier"]);
   });
   it("has one row per place, in the order given, with the place's own title", () => {
     const m = buildGapMatrix([full("b"), full("a")], "en", TODAY);

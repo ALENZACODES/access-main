@@ -161,7 +161,7 @@ describe("WalkGroups inside a group", () => {
     open();
     const items = [...container.querySelectorAll("[data-walk-groups-list] > li")];
     expect(items[0]!.textContent).not.toContain("UNKNOWN)");
-    expect(items[1]!.textContent).toContain("2 places here have no wheelchair tag (UNKNOWN).");
+    expect(items[1]!.textContent).toContain("2 places here have no accessibility tag (UNKNOWN).");
   });
   it("offers a filter for two or more UNKNOWN tags", () => {
     const { container } = show();

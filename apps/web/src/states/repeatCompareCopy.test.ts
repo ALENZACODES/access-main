@@ -32,7 +32,7 @@ describe("repeat comparison copy", () => {
     }
   });
   it("names the differing fields in the table's wording", () => {
-    expect(c.repeatCompareDiffering(["name", "tag"], "en")).toBe("They differ on: Name, Wheelchair tag.");
+    expect(c.repeatCompareDiffering(["name", "tag"], "en")).toBe("They differ on: Name, Accessibility tag.");
     expect(c.repeatCompareDiffering([], "en")).toContain("agree on every field");
   });
   it("says nothing about a spread that is not known", () => {

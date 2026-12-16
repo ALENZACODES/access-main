@@ -76,7 +76,7 @@ export function PackNoteBrowser({ places, locale, onSave = saveTextFile }: Props
             {TAGS.map((tag) => (
               <CheckField
                 key={tag}
-                label={t(locale, `Wheelchair tag: ${nearestTagLabel(tag, "en")}`, `Indication pour fauteuil roulant\u00a0: ${nearestTagLabel(tag, "fr")}`)}
+                label={t(locale, `Accessibility tag: ${nearestTagLabel(tag, "en")}`, `Indication d’accessibilité\u00a0: ${nearestTagLabel(tag, "fr")}`)}
                 isSelected={filter.tags.includes(tag)}
                 onChange={() => setFilter((f) => ({ ...f, tags: toggleIn(f.tags, tag) }))}
               />

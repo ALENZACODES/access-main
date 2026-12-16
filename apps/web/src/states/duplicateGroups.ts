@@ -25,7 +25,7 @@ export interface DuplicatePlaceGroup {
   readonly pairs: readonly RepeatPair[];
   /** The best pair score in the group. */
   readonly top: number;
-  /** True when two members report different wheelchair tags (unknown does not count as different). */
+  /** True when two members report different accessibility tags (unknown does not count as different). */
   readonly tagsDiffer: boolean;
   /** The tags the members report, each once, in the order of the members. */
   readonly tags: readonly WheelchairTag[];

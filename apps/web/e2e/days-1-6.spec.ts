@@ -14,7 +14,7 @@ async function press(page: Page, name: string, role: "radio" | "checkbox" = "rad
 
 async function saveManualChair(page: Page) {
   await page.goto("/profile");
-  await press(page, "Manual wheelchair");
+  await press(page, "Manual chair");
   await press(page, "Store these preferences on this device only", "checkbox");
   await page.getByRole("button", { name: "Save on this device" }).click();
   await expect(page.getByText("Saved on this device. Nothing was uploaded.")).toBeVisible();
@@ -23,7 +23,7 @@ async function saveManualChair(page: Page) {
 test("D06-1 a manual chair profile loads after reload and the privacy notice is visible", async ({ page }) => {
   await saveManualChair(page);
   await page.reload();
-  await expect(page.getByRole("radiogroup", { name: "Equipment" }).getByRole("radio", { name: "Manual wheelchair" })).toBeChecked();
+  await expect(page.getByRole("radiogroup", { name: "Equipment" }).getByRole("radio", { name: "Manual chair" })).toBeChecked();
   await expect(page.getByText("These preferences stay on this device. They are optional.")).toBeVisible();
   await expect(page.getByText(/does not store a diagnosis, an injury level, or a location history/)).toBeVisible();
 });
@@ -38,7 +38,7 @@ test("D06-4 the plain-text export downloads only the entered fields", async ({ p
   const { readFile } = await import("node:fs/promises");
   const lines = (await readFile(path, "utf8")).trimEnd().split("\n");
   expect(lines[0]).toBe("the App — preferences entered on this device");
-  expect(lines).toContain("Equipment: Manual wheelchair");
+  expect(lines).toContain("Equipment: Manual chair");
   expect(lines.some((line) => line.startsWith("Consent to store on this device: "))).toBe(true);
   expect(lines.join("\n")).not.toMatch(/Not set|null|undefined|width|Transfer/i);
 });
@@ -51,7 +51,7 @@ test("D06-5 deleting the profile asks for confirmation, removes stored data, and
   await dialog.getByRole("button", { name: "Delete preferences" }).click();
   await expect(page.getByText("Preferences were deleted from this device.")).toBeFocused();
   await page.reload();
-  await expect(page.getByRole("radio", { name: "Manual wheelchair" })).not.toBeChecked();
+  await expect(page.getByRole("radio", { name: "Manual chair" })).not.toBeChecked();
   await expect(page.getByRole("checkbox", { name: "Store these preferences on this device only" })).not.toBeChecked();
   await expect(page.getByRole("button", { name: "Delete preferences" })).toBeDisabled();
   const stored = await page.evaluate(
@@ -96,7 +96,7 @@ test("D06-6 the profile flow works by keyboard with visible focus", async ({ pag
   expect(seen).toContain("Save on this device");
 
   // Choose and save using only the keyboard.
-  await press(page, "Power wheelchair");
+  await press(page, "Power chair");
   await press(page, "Store these preferences on this device only", "checkbox");
   await page.getByRole("button", { name: "Save on this device" }).focus();
   await page.keyboard.press("Enter");

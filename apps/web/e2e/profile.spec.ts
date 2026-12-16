@@ -37,7 +37,7 @@ test("invalid width is refused and higher contrast persists", { annotation: { ty
   await width.fill("");
   await expect(width).toHaveValue("");
   await grantConsent(page);
-  const manual = page.getByRole("radio", { name: "Manual wheelchair" });
+  const manual = page.getByRole("radio", { name: "Manual chair" });
   await manual.focus();
   await page.keyboard.press("Space");
   await expect(manual).toBeChecked();
@@ -51,7 +51,7 @@ test("invalid width is refused and higher contrast persists", { annotation: { ty
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-contrast", "more");
-  await expect(page.getByRole("radiogroup", { name: "Equipment" }).getByRole("radio", { name: "Manual wheelchair" })).toBeChecked();
+  await expect(page.getByRole("radiogroup", { name: "Equipment" }).getByRole("radio", { name: "Manual chair" })).toBeChecked();
 
   await page.goto("/data-status");
   await expect(page.getByText("Last upload: none.")).toBeVisible();

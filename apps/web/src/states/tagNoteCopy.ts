@@ -18,8 +18,8 @@ export const tagNotesToggle = (open: boolean, locale: Locale): string =>
 export const tagNotesIntro = (locale: Locale): string =>
   t(
     locale,
-    "These are places whose wheelchair tag and note can be read in different directions at first sight. It is a list of places to read, not a list of mistakes: a note may well explain its tag. Each note is shown as the pack wrote it, with the words that put it on the list marked. Three readings are used, and no others.",
-    "Voici des lieux dont l’indication pour fauteuil roulant et la note peuvent se lire dans des sens différents à première vue. C’est une liste de lieux à lire, pas une liste d’erreurs\u00a0: une note peut très bien expliquer son indication. Chaque note est affichée telle que le pack l’a écrite, avec les mots qui l’ont mise sur la liste en évidence. Trois lectures sont utilisées, et aucune autre.",
+    "These are places whose accessibility tag and note can be read in different directions at first sight. It is a list of places to read, not a list of mistakes: a note may well explain its tag. Each note is shown as the pack wrote it, with the words that put it on the list marked. Three readings are used, and no others.",
+    "Voici des lieux dont l’indication d’accessibilité et la note peuvent se lire dans des sens différents à première vue. C’est une liste de lieux à lire, pas une liste d’erreurs\u00a0: une note peut très bien expliquer son indication. Chaque note est affichée telle que le pack l’a écrite, avec les mots qui l’ont mise sur la liste en évidence. Trois lectures sont utilisées, et aucune autre.",
   );
 
 function tagList(tags: readonly WheelchairTag[], locale: Locale): string {

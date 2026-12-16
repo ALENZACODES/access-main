@@ -58,7 +58,7 @@ describe("handoutToHtml", () => {
   });
   it("puts each place's details in a description list inside an article", () => {
     const first = d.querySelectorAll("article")[0]!;
-    expect([...first.querySelectorAll("dt")].map((x) => x.textContent)).toEqual(["Wheelchair tag", "Kind", "Address", "Map point", "Where it comes from", "Note"]);
+    expect([...first.querySelectorAll("dt")].map((x) => x.textContent)).toEqual(["Accessibility tag", "Kind", "Address", "Map point", "Where it comes from", "Note"]);
     expect(first.querySelectorAll("dt")).toHaveLength(first.querySelectorAll("dd").length);
   });
   it("has no script, no link, no image, no form and no external reference", () => {

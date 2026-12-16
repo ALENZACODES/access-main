@@ -63,7 +63,7 @@ describe("skipText", () => {
   }
   it("names the id rule and the tag rule", () => {
     expect(skipText("bad-id", "en")).toContain("spaces or control characters");
-    expect(skipText("bad-tag", "en")).toContain("wheelchair tag");
+    expect(skipText("bad-tag", "en")).toContain("accessibility tag");
     expect(skipText("bad-position", "en")).toContain("coordinates");
   });
 });

@@ -67,7 +67,7 @@ describe("PackNoteBrowser by keyboard", () => {
   it("toggles a filter with the keyboard and keeps focus on it", () => {
     mount();
     press(toggle(), "Enter");
-    const box = screen.getByRole("checkbox", { name: "Wheelchair tag: No" });
+    const box = screen.getByRole("checkbox", { name: "Accessibility tag: No" });
     box.focus();
     fireEvent.click(box);
     expect((box as HTMLInputElement).checked).toBe(true);

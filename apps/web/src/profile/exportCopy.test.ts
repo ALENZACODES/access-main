@@ -35,7 +35,7 @@ describe("plain-text export language", () => {
     const text = exportProfileInLanguage(filled("fr"), "fr");
     expect(text.startsWith("the App — préférences saisies sur cet appareil\n")).toBe(true);
     expect(text).toContain("Langue\u00a0: Français");
-    expect(text).toContain("Équipement\u00a0: Fauteuil roulant manuel");
+    expect(text).toContain("Équipement\u00a0: Fauteuil manuel");
     expect(text).toContain("Côté du transfert\u00a0: Gauche");
     expect(text).toContain("Préférence d'itinéraire\u00a0: Préférer des pentes plus douces");
     expect(text).toContain("Taille du texte\u00a0: Très grande");
@@ -55,7 +55,7 @@ describe("plain-text export language", () => {
   it("keeps English labels when the UI language is English", () => {
     const text = exportProfileInLanguage(filled("en"), "en");
     expect(text).toContain("Language: English");
-    expect(text).toContain("Equipment: Manual wheelchair");
+    expect(text).toContain("Equipment: Manual chair");
     expect(text).toContain("Route preference: Prefer gentler slopes");
     expect(text).not.toContain("Fauteuil");
     expect(text).not.toContain("manual_chair");

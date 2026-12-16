@@ -65,8 +65,8 @@ describe("opened", () => {
   it("shows the reason for each question next to it", () => {
     show();
     open();
-    expect(screen.getAllByText("The pack reports the wheelchair tag Limited.").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("The pack records no wheelchair tag for this place: UNKNOWN.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("The pack reports the accessibility tag Limited.").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("The pack records no accessibility tag for this place: UNKNOWN.").length).toBeGreaterThan(0);
   });
   it("says how many questions there are and that none are asked yet", () => {
     show();

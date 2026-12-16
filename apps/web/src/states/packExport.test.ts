@@ -147,7 +147,7 @@ describe("packPlaceToText", () => {
   it("states the report, source, licence, date, tier and credit in English", () => {
     const text = packPlaceToText(first(), "en", TODAY);
     expect(text).toContain("Hall\n====");
-    expect(text).toContain("Wheelchair tag as reported: yes");
+    expect(text).toContain("Accessibility tag as reported: yes");
     expect(text).toContain("Tier: 0");
     expect(text).toContain("Note from contributors: Ramp at the side door.");
     expect(text).toContain("Source: OpenStreetMap, Geofabrik Ontario extract. Licence: ODbL 1.0. Retrieved 13 November 2026.");
@@ -166,7 +166,7 @@ describe("packPlaceToText", () => {
   it("keeps Unknown unknown and says there is no source", () => {
     const text = packPlaceToText(first({ name: null, wheelchair: "UNKNOWN", provenance: null, lat: undefined }), "en", TODAY);
     expect(text).toContain("Name UNKNOWN");
-    expect(text).toContain("Wheelchair tag as reported: UNKNOWN");
+    expect(text).toContain("Accessibility tag as reported: UNKNOWN");
     expect(text).toContain("Position: UNKNOWN");
     expect(text).toContain("Tier: UNKNOWN");
     expect(text).toContain("No usable source is recorded");

@@ -85,7 +85,7 @@ describe("bandsToText", () => {
   it("has one block per band with the tag counts spelled out", () => {
     const text = bandsToText(rows(), "en", TODAY);
     expect(text).toContain("Under 250\u00a0m — 2 places");
-    expect(text).toContain("  Wheelchair tag: yes 1, limited 0, no 1, designated 0, UNKNOWN 0");
+    expect(text).toContain("  Accessibility tag: yes 1, limited 0, no 1, designated 0, UNKNOWN 0");
     expect(text).toContain("250\u00a0m to 500\u00a0m — 1 place\n");
     expect(text).toContain("No map point (UNKNOWN distance) — 1 place");
   });
@@ -108,7 +108,7 @@ describe("bandsToText", () => {
   it("sets French typography: no-break space before the colon, thin space before the percent sign", () => {
     const text = bandsToText(rows(), "fr", TODAY);
     expect(text).toContain("Date\u00a0: 2026-11-19");
-    expect(text).toContain("Indication pour fauteuil roulant\u00a0: oui 1, limité 0, non 1, réservé 0, UNKNOWN 0");
+    expect(text).toContain("Indication d’accessibilité\u00a0: oui 1, limité 0, non 1, réservé 0, UNKNOWN 0");
     expect(text).toContain("Indication fournie avec une source\u00a0: 100\u202f%");
     expect(text).not.toMatch(/ [:;!?]/);
   });

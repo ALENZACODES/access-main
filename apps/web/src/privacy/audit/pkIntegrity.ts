@@ -34,7 +34,7 @@ export interface PkMeasured {
   sha256: string;
 }
 
-/** What the file may say about wheelchair access. Anything else, including "unknown" in lower case, is a finding. */
+/** What the file may say about accessibility. Anything else, including "unknown" in lower case, is a finding. */
 export const WHEELCHAIR_VALUES: readonly string[] = ["yes", "no", "limited", "designated", "UNKNOWN"];
 
 /** A licence written by someone who did not know it. The pack says UNKNOWN, never a guess. */

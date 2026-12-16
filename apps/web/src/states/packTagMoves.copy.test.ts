@@ -42,11 +42,11 @@ describe("every pair of sides has words in both languages", () => {
 
 describe("plural and singular agreement", () => {
   const cases: Array<[number, string, string]> = [
-    [1, "1 place changed its wheelchair tag", "1 lieu a changé d’indication"],
-    [2, "2 places changed their wheelchair tag", "2 lieux ont changé d’indication"],
-    [5, "5 places changed their wheelchair tag", "5 lieux ont changé d’indication"],
-    [11, "11 places changed their wheelchair tag", "11 lieux ont changé d’indication"],
-    [101, "101 places changed their wheelchair tag", "101 lieux ont changé d’indication"],
+    [1, "1 place changed its accessibility tag", "1 lieu a changé d’indication"],
+    [2, "2 places changed their accessibility tag", "2 lieux ont changé d’indication"],
+    [5, "5 places changed their accessibility tag", "5 lieux ont changé d’indication"],
+    [11, "11 places changed their accessibility tag", "11 lieux ont changé d’indication"],
+    [101, "101 places changed their accessibility tag", "101 lieux ont changé d’indication"],
   ];
   for (const [n, en, fr] of cases) {
     it(`starts "${en}" for ${n}`, () => {

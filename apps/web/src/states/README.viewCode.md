@@ -1,6 +1,6 @@
 # View codes
 
-A view code is plain text for the pack places page: the search words, the wheelchair tag, the kind
+A view code is plain text for the pack places page: the search words, the accessibility tag, the kind
 and the source, licence, tier and age filters. The page shows the code for the current view in a
 read-only box (select it to copy), and a pasted code is read back with a button.
 

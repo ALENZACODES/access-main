@@ -1,5 +1,5 @@
 /**
- * Share a view of the pack places page as text: the search words, the wheelchair tag, the kind and the
+ * Share a view of the pack places page as text: the search words, the accessibility tag, the kind and the
  * source filters become a short "view code" that can be pasted into a message and read back on another
  * device. The code holds nothing about the person. It leaves out the starting point a person typed, and
  * the distance band that depends on it. A line that cannot be read is left out and listed, never guessed

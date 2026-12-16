@@ -47,7 +47,7 @@ export function sheetFieldLabel(field: SheetField | "note", locale: Locale): str
     case "name":
       return t(locale, "Name", "Nom");
     case "tag":
-      return t(locale, "Wheelchair tag", "Indication pour fauteuil roulant");
+      return t(locale, "Accessibility tag", "Indication d’accessibilité");
     case "kind":
       return t(locale, "Kind", "Type");
     case "address":
@@ -74,13 +74,13 @@ function tagReason(reason: TagUnknownReason | null, locale: Locale): string {
     case "missing-provenance":
       return t(locale, "The tag has no usable source, so it is not shown as known.", "L’indication n’a pas de source utilisable\u00a0: elle n’est donc pas présentée comme connue.");
     default:
-      return t(locale, "The pack gives no wheelchair tag for this place.", "Le pack ne donne aucune indication pour fauteuil roulant pour ce lieu.");
+      return t(locale, "The pack gives no accessibility tag for this place.", "Le pack ne donne aucune indication d’accessibilité pour ce lieu.");
   }
 }
 
 const GAP_PHRASES: Record<SheetField, { en: string; fr: string }> = {
   name: { en: "a name", fr: "aucun nom" },
-  tag: { en: "a wheelchair tag", fr: "aucune indication pour fauteuil roulant" },
+  tag: { en: "an accessibility tag", fr: "aucune indication d’accessibilité" },
   kind: { en: "a kind of place", fr: "aucun type de lieu" },
   address: { en: "an address", fr: "aucune adresse" },
   position: { en: "a map point", fr: "aucun point de carte" },

@@ -83,7 +83,7 @@ describe("CSV file", () => {
   const lines = csv.replace(/^\ufeff/, "").trimEnd().split("\r\n");
   it("starts with a byte order mark, then a header", () => {
     expect(csv.startsWith("\ufeff")).toBe(true);
-    expect(lines[0]).toBe("Position,Place,Id,Kind,Address,Wheelchair tag,Retrieved");
+    expect(lines[0]).toBe("Position,Place,Id,Kind,Address,Accessibility tag,Retrieved");
   });
   it("has a row per place with the position first", () => {
     expect(lines).toHaveLength(4);
@@ -95,7 +95,7 @@ describe("CSV file", () => {
   it("the date is ISO so a spreadsheet can sort it", () => {
     for (const l of lines.slice(1)) expect(l.split(",").at(-1)).toMatch(/^(\d{4}-\d{2}-\d{2}|UNKNOWN)$/);
   });
-  it("French header", () => expect(orderedToCsv(ps, "fr")).toContain("Position,Lieu,Identifiant,Type,Adresse,Étiquette fauteuil roulant,Consulté"));
+  it("French header", () => expect(orderedToCsv(ps, "fr")).toContain("Position,Lieu,Identifiant,Type,Adresse,Étiquette d’accessibilité,Consulté"));
   it("defuses a name that a spreadsheet would read as a formula", () => {
     const evil = [place("e", { name: "=HYPERLINK(1)" })];
     expect(orderedToCsv(evil, "en")).toContain("'=HYPERLINK(1)");

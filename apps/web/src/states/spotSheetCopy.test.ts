@@ -54,7 +54,7 @@ describe("the spot-check copy", () => {
   });
   it("names the seed and how the places were chosen", () => {
     expect(copy.sheetIntro("abc", true, "en")).toContain("seed “abc”");
-    expect(copy.sheetIntro("abc", true, "en")).toContain("taken in turn from each wheelchair tag");
+    expect(copy.sheetIntro("abc", true, "en")).toContain("taken in turn from each accessibility tag");
     expect(copy.sheetIntro("abc", false, "en")).toContain("drawn at random");
     expect(copy.sheetIntro("abc", false, "fr")).toContain("tirées au hasard");
   });

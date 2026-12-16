@@ -74,13 +74,13 @@ describe("PackCompare with files", () => {
     show([place("a", { wheelchair: "no" }), place("b"), place("new", { name: "New Cafe" })], { read: stubRead(earlier) });
     choose(earlier);
     await waitFor(() => expect(status()).toBe("1 added; 1 no longer listed; 1 changed; 1 unchanged."));
-    expect(screen.getByText("Wheelchair tag: 1")).toBeTruthy();
+    expect(screen.getByText("Accessibility tag: 1")).toBeTruthy();
     const summaries = [...document.querySelectorAll("summary")].map((s) => s.textContent);
     expect(summaries).toEqual(["Added (1)", "No longer listed (1)", "Changed (1)"]);
     const text = document.body.textContent ?? "";
     expect(text).toContain("New Cafe");
     expect(text).toContain("Old Cafe");
-    expect(text).toContain("Wheelchair tag: yes → no");
+    expect(text).toContain("Accessibility tag: yes → no");
   });
   it("says a removed place may still exist", async () => {
     const earlier = savedCsv([place("gone")]);

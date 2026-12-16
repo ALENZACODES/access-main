@@ -30,7 +30,7 @@ interface Props {
 export const MAX_LISTED_MOVED = 50;
 
 /**
- * A table of how wheelchair tags moved between the earlier file and the pack now: rows are the tag
+ * A table of how accessibility tags moved between the earlier file and the pack now: rows are the tag
  * in the earlier file, columns the tag now. A cell can be pressed to list its places. It counts
  * differences between two lists and says nothing about whether a place got better or worse.
  */
@@ -57,13 +57,13 @@ export function PackTagMoves({ diff, locale, today, onSave }: Props) {
     <section className="stack" aria-labelledby={headingId} lang={locale} data-tag-moves>
       {/* Not a heading: it sits inside the comparison section, whose own heading is the one for the page. */}
       <p id={headingId}>
-        <strong>{t(locale, "How wheelchair tags changed", "Comment les indications pour fauteuil roulant ont changé")}</strong>
+        <strong>{t(locale, "How accessibility tags changed", "Comment les indications d’accessibilité ont changé")}</strong>
       </p>
       <p>{tagMovesLine(moves, locale)}</p>
       {extra ? <p>{extra}</p> : null}
       <p>{tagMovesNote(locale)}</p>
       <table>
-        <caption>{t(locale, "Places by wheelchair tag in the earlier file (rows) and now (columns)", "Lieux par indication pour fauteuil roulant dans le fichier précédent (lignes) et maintenant (colonnes)")}</caption>
+        <caption>{t(locale, "Places by accessibility tag in the earlier file (rows) and now (columns)", "Lieux par indication d’accessibilité dans le fichier précédent (lignes) et maintenant (colonnes)")}</caption>
         <thead>
           <tr>
             <th scope="col">{t(locale, "Earlier file", "Fichier précédent")}</th>

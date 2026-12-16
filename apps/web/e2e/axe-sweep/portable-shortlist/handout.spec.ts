@@ -25,8 +25,8 @@ for (const language of ["en", "fr"] as const) {
     const [missing, recorded] = contents.entries;
     if (!missing || !recorded) throw new Error("Expected two selected places");
     expect(missing.labels).toEqual(fr
-      ? ["Indication pour fauteuil roulant", "Type", "Adresse", "Point de carte", "D’où cela vient"]
-      : ["Wheelchair tag", "Kind", "Address", "Map point", "Where it comes from"]);
+      ? ["Indication d’accessibilité", "Type", "Adresse", "Point de carte", "D’où cela vient"]
+      : ["Accessibility tag", "Kind", "Address", "Map point", "Where it comes from"]);
     expect(Object.values(missing.details)).toEqual(missing.labels.map(() => "UNKNOWN"));
     expect(recorded.details.Note).toBe(detailed.wheelchair_description);
     expect(recorded.details[fr ? "Adresse" : "Address"]).toBe(detailed.address);

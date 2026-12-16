@@ -10,7 +10,7 @@ const PURPOSES: readonly Purpose[] = [
   { id: "saved-places", label: { en: "Saved places", fr: "Lieux enregistrés" }, description: { en: "Remember places", fr: "Garder des lieux" }, wordingVersion: 1 },
   { id: "map-hints", label: { en: "Map hints", fr: "Indices de carte" }, description: { en: "Show hints", fr: "Afficher des indices" }, wordingVersion: 2 },
 ];
-const SECRET = "Jo Tremblay, 12 Rue Exemple, wheelchair user";
+const SECRET = "Jo Tremblay, 12 Rue Exemple, chair user";
 
 function build(locale: "en" | "fr", consent = {}) {
   const storage = createMemoryStorage({ "app.places.v1": SECRET, "app.mystery": "x" });

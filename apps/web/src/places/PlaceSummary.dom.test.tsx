@@ -67,7 +67,7 @@ describe("PlaceSummary", () => {
   it("says getting in plainly and leaves out what is unknown", () => {
     show("en");
     const getIn = screen.getByRole("region", { name: "Getting in and around" });
-    expect(within(getIn).getByText("Wheelchair access").nextSibling?.textContent).toBe("Yes");
+    expect(within(getIn).getByText("Accessibility").nextSibling?.textContent).toBe("Yes");
     expect(within(getIn).getByText("Automatic door").nextSibling?.textContent).toBe("Motion");
     expect(within(getIn).getByText("Steps").nextSibling?.textContent).toBe("0");
     expect(within(getIn).getByText("Door width").nextSibling?.textContent).toBe("0.9 m");
@@ -88,7 +88,7 @@ describe("PlaceSummary", () => {
     const washroomLink = await within(near).findByRole("link", { name: "Birchmount Park Washroom" });
     expect(washroomLink.getAttribute("href")).toBe("/places/toronto-park-washrooms%3A9");
     expect(washroomLink.parentElement?.textContent).toContain("60 m away");
-    expect(washroomLink.parentElement?.textContent).toContain("Wheelchair access: Partly");
+    expect(washroomLink.parentElement?.textContent).toContain("Accessibility: Partly");
     const stopLink = within(near).getByRole("link", { name: "Birchmount Rd at Danforth Rd" });
     expect(stopLink.parentElement?.textContent).toContain("1.2 km away");
     expect(stopLink.parentElement?.textContent).toContain("On some vehicles");
@@ -107,7 +107,7 @@ describe("PlaceSummary", () => {
   it("speaks French, with French spacing and the source text marked as English", async () => {
     show("fr");
     expect(screen.getByRole("heading", { name: "En bref" })).toBeTruthy();
-    expect(screen.getByText("Accès en fauteuil roulant").nextSibling?.textContent).toBe("Oui");
+    expect(screen.getByText("Accessibilité").nextSibling?.textContent).toBe("Oui");
     expect(screen.getByText("Largeur de la porte").nextSibling?.textContent).toBe("0,9 m");
     expect(screen.getByText("Library").getAttribute("lang")).toBe("en");
     const near = screen.getByRole("region", { name: "À proximité, à moins de 800 m" });

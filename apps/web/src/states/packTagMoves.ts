@@ -1,5 +1,5 @@
 /**
- * How wheelchair tags moved between a places file saved earlier and the pack stored now.
+ * How accessibility tags moved between a places file saved earlier and the pack stored now.
  *
  * Built only from a PackDiff. Each place counts once, in the cell for the tag it had then (or
  * "not in the earlier file") and the tag it has now (or "not listed now"). A place whose tag did
@@ -142,12 +142,12 @@ function plural(n: number, locale: Locale, en: [string, string], fr: [string, st
 
 /** One sentence on the tags that changed in places present in both files. Says nothing about better or worse. */
 export function tagMovesLine(moves: TagMoves, locale: Locale): string {
-  if (moves.tagChanges === 0) return t(locale, "No wheelchair tag changed in the places found in both.", "Aucune indication pour fauteuil roulant n’a changé dans les lieux présents dans les deux.");
+  if (moves.tagChanges === 0) return t(locale, "No accessibility tag changed in the places found in both.", "Aucune indication d’accessibilité n’a changé dans les lieux présents dans les deux.");
   const parts: string[] = [];
   if (moves.nowReported > 0) parts.push(t(locale, `${moves.nowReported} from UNKNOWN to a reported tag`, `${moves.nowReported} de UNKNOWN à une indication fournie`));
   if (moves.nowUnknown > 0) parts.push(t(locale, `${moves.nowUnknown} from a reported tag to UNKNOWN`, `${moves.nowUnknown} d’une indication fournie à UNKNOWN`));
   if (moves.betweenReported > 0) parts.push(t(locale, `${moves.betweenReported} from one reported tag to another`, `${moves.betweenReported} d’une indication fournie à une autre`));
-  const head = plural(moves.tagChanges, locale, ["{n} place changed its wheelchair tag", "{n} places changed their wheelchair tag"], ["{n} lieu a changé d’indication pour fauteuil roulant", "{n} lieux ont changé d’indication pour fauteuil roulant"]);
+  const head = plural(moves.tagChanges, locale, ["{n} place changed its accessibility tag", "{n} places changed their accessibility tag"], ["{n} lieu a changé d’indication d’accessibilité", "{n} lieux ont changé d’indication d’accessibilité"]);
   return `${head}${locale === "fr" ? "\u00a0:" : ":"} ${parts.join(locale === "fr" ? "\u202f; " : "; ")}.`;
 }
 

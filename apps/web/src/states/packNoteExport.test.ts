@@ -83,7 +83,7 @@ describe("notesToText", () => {
   });
   it("lists each note on lines of its own under the place, indented, as written", () => {
     const t = text("en");
-    expect(t).toContain("1. Alpha Cafe\n   Wheelchair tag: Limited\n   Kind: cafe\n   Address: 1 Main Street\n   Note, as written in the pack (16 characters):\n     Step at the door\n");
+    expect(t).toContain("1. Alpha Cafe\n   Accessibility tag: Limited\n   Kind: cafe\n   Address: 1 Main Street\n   Note, as written in the pack (16 characters):\n     Step at the door\n");
   });
   it("keeps a long note whole, never cut", () => {
     expect(text("en")).toContain(LONG_NOTE);
@@ -106,7 +106,7 @@ describe("notesToText", () => {
     const i = buildNoteIndex([noted("a", "x", { name: null, wheelchair: null })]);
     const t = notesToText(i, i.entries, "en");
     expect(t).toContain("1. Place with no name (UNKNOWN)");
-    expect(t).toContain("Wheelchair tag: UNKNOWN");
+    expect(t).toContain("Accessibility tag: UNKNOWN");
   });
   it("says there is nothing to list when nothing is shown", () => {
     expect(text("en", [])).toContain("No notes to list.");
@@ -122,7 +122,7 @@ describe("notesToText", () => {
   it("uses French spacing in the French file", () => {
     const t = text("fr");
     expect(t).toContain("Notes dans le pack");
-    expect(t).toMatch(/Indication pour fauteuil roulant\u00a0: Limité/);
+    expect(t).toMatch(/Indication d’accessibilité\u00a0: Limité/);
     expect(t).toMatch(/Genre\u00a0: cafe/);
     expect(t).toMatch(/Note, telle qu’écrite dans le pack \(16 caractères\)\u00a0:/);
   });

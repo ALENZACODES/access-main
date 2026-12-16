@@ -37,7 +37,7 @@ export function skipText(reason: SkipReason, locale: Locale): string {
     case "short-row":
       return t(locale, "fewer cells than the header", "moins de cellules que l’en-tête");
     case "bad-tag":
-      return t(locale, "the wheelchair tag is not one the App writes", "l’indication pour fauteuil roulant n’est pas de celles que l’App écrit");
+      return t(locale, "the accessibility tag is not one the App writes", "l’indication d’accessibilité n’est pas de celles que l’App écrit");
     case "bad-position":
       return t(locale, "the position is not a valid pair of coordinates", "la position n’est pas une paire de coordonnées valide");
   }

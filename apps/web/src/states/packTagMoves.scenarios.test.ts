@@ -69,8 +69,8 @@ describe("a mixed list read by hand", () => {
     expect([moves.nowReported, moves.nowUnknown, moves.betweenReported]).toEqual([2, 1, 1]);
   });
   it("says it in a sentence in each language", () => {
-    expect(tagMovesLine(moves, "en")).toBe("4 places changed their wheelchair tag: 2 from UNKNOWN to a reported tag; 1 from a reported tag to UNKNOWN; 1 from one reported tag to another.");
-    expect(tagMovesLine(moves, "fr")).toBe("4 lieux ont changé d’indication pour fauteuil roulant\u00a0: 2 de UNKNOWN à une indication fournie\u202f; 1 d’une indication fournie à UNKNOWN\u202f; 1 d’une indication fournie à une autre.");
+    expect(tagMovesLine(moves, "en")).toBe("4 places changed their accessibility tag: 2 from UNKNOWN to a reported tag; 1 from a reported tag to UNKNOWN; 1 from one reported tag to another.");
+    expect(tagMovesLine(moves, "fr")).toBe("4 lieux ont changé d’indication d’accessibilité\u00a0: 2 de UNKNOWN à une indication fournie\u202f; 1 d’une indication fournie à UNKNOWN\u202f; 1 d’une indication fournie à une autre.");
   });
   it("ranks the cells with two places first, then the rest in table order", () => {
     const ranked = rankedMoves(moves).map((m) => `${cellKey(m.from, m.to)}:${m.places}`);

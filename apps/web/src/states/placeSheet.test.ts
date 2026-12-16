@@ -15,8 +15,8 @@ describe("the fields", () => {
     for (const locale of ["en", "fr"] as const) expect(new Set([...SHEET_FIELDS, "note" as const].map((f) => sheetFieldLabel(f, locale))).size).toBe(10);
   });
   it("name the tag column as the rest of the App does", () => {
-    expect(sheetFieldLabel("tag", "en")).toBe("Wheelchair tag");
-    expect(sheetFieldLabel("tag", "fr")).toBe("Indication pour fauteuil roulant");
+    expect(sheetFieldLabel("tag", "en")).toBe("Accessibility tag");
+    expect(sheetFieldLabel("tag", "fr")).toBe("Indication d’accessibilité");
   });
 });
 
@@ -62,7 +62,7 @@ describe("buildPlaceSheet for a place the pack says little about", () => {
   });
   it("counts none recorded and lists all nine gaps in table order", () => {
     expect([sheet.recorded, sheet.total]).toEqual([0, 9]);
-    expect(sheet.gaps).toEqual(["Name", "Wheelchair tag", "Kind", "Address", "Map point", "Source", "Licence", "Retrieved", "Tier"]);
+    expect(sheet.gaps).toEqual(["Name", "Accessibility tag", "Kind", "Address", "Map point", "Source", "Licence", "Retrieved", "Tier"]);
   });
   it("has no map link and a title that says the name is UNKNOWN", () => {
     expect(sheet.geoHref).toBeNull();
@@ -70,7 +70,7 @@ describe("buildPlaceSheet for a place the pack says little about", () => {
   });
   it("gives a plain reason for a missing field, and a specific one for the tag", () => {
     expect(row(sheet, "address").reason).toBe("The pack does not give an address for this place.");
-    expect(row(sheet, "tag").reason).toBe("The pack gives no wheelchair tag for this place.");
+    expect(row(sheet, "tag").reason).toBe("The pack gives no accessibility tag for this place.");
   });
   it("makes no row from a tier the pack did not state", () => {
     expect(row(sheet, "tier").value).toBe("UNKNOWN");
@@ -113,7 +113,7 @@ describe("single gaps", () => {
   });
   it("a place with no provenance is UNKNOWN for source, licence and retrieval, and for the tag", () => {
     const s = buildPlaceSheet(place("a", { provenance: null }), "en", TODAY);
-    expect(s.gaps).toEqual(expect.arrayContaining(["Wheelchair tag", "Source", "Licence", "Retrieved"]));
+    expect(s.gaps).toEqual(expect.arrayContaining(["Accessibility tag", "Source", "Licence", "Retrieved"]));
   });
 });
 

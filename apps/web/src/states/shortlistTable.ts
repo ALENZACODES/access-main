@@ -42,7 +42,7 @@ export const SHORTLIST_ORDERS: readonly ShortlistOrder[] = ["added", "name"];
 export function tableHeaders(locale: Locale, withDistance: boolean): string[] {
   const headers = [
     t(locale, "Place", "Lieu"),
-    t(locale, "Wheelchair tag", "Indication pour fauteuil roulant"),
+    t(locale, "Accessibility tag", "Indication d’accessibilité"),
     t(locale, "Kind", "Type"),
     t(locale, "Address", "Adresse"),
     t(locale, "Tier", "Niveau"),

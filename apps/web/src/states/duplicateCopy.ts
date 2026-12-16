@@ -21,7 +21,7 @@ export const dupSkippedLine = (n: number, l: Locale) =>
   n === 0 ? "" : t(l, `${n} very common ${n === 1 ? "name, address or area was" : "names, addresses or areas were"} left out because too many places share ${n === 1 ? "it" : "them"}.`, `${n} ${n === 1 ? "nom, adresse ou secteur très courant a été laissé de côté" : "noms, adresses ou secteurs très courants ont été laissés de côté"}, car trop de lieux ${n === 1 ? "le partagent" : "les partagent"}.`);
 export const dupGroupLabel = (n: number, size: number, l: Locale) => t(l, `Group ${n}: ${size} places`, `Groupe ${n}\u00a0: ${size} lieux`);
 export const dupNoName = (l: Locale) => t(l, "Name not in the pack", "Nom absent du pack");
-export const dupTagsDiffer = (l: Locale) => t(l, "These records report different wheelchair tags. The pack does not say which is right.", "Ces fiches rapportent des balises d’accès en fauteuil roulant différentes. Le pack ne dit pas laquelle est la bonne.");
+export const dupTagsDiffer = (l: Locale) => t(l, "These records report different accessibility tags. The pack does not say which is right.", "Ces fiches rapportent des balises d’accessibilité différentes. Le pack ne dit pas laquelle est la bonne.");
 export const dupMemberFields = (l: Locale) => ({ address: t(l, "Address", "Adresse"), kind: t(l, "Kind", "Type"), tag: t(l, "Tag", "Balise"), id: t(l, "Id", "Id") });
 export const dupUnknownValue = (l: Locale) => t(l, "UNKNOWN", "UNKNOWN");
 export const dupMetresLine = (m: number, l: Locale) => t(l, `${Math.round(m)} m apart`, `${Math.round(m)}\u00a0m de distance`);

@@ -31,7 +31,7 @@ export interface StreetGroup {
   /** Numbered places first, by number, then the rest, then by id, so the order never changes between renders. */
   readonly entries: readonly StreetEntry[];
   readonly tagCounts: Readonly<Record<WheelchairTag, number>>;
-  /** Places on this street whose wheelchair tag is UNKNOWN. */
+  /** Places on this street whose accessibility tag is UNKNOWN. */
   readonly unknownCount: number;
   /** Ids whose number and street are the same as another place's on this street. */
   readonly sameAddressIds: readonly string[];
@@ -168,7 +168,7 @@ export function orderLabel(order: StreetOrder, locale: Locale): string {
 export function streetGroupLine(g: StreetGroup, locale: Locale): string {
   const n = g.entries.length;
   const places = t(locale, `${n} ${n === 1 ? "place" : "places"}`, `${n} ${n === 1 ? "lieu" : "lieux"}`);
-  const unk = g.unknownCount === 0 ? "" : t(locale, `, ${g.unknownCount} with the wheelchair tag UNKNOWN`, `, ${g.unknownCount} avec l’étiquette fauteuil roulant UNKNOWN`);
+  const unk = g.unknownCount === 0 ? "" : t(locale, `, ${g.unknownCount} with the accessibility tag UNKNOWN`, `, ${g.unknownCount} avec l’étiquette d’accessibilité UNKNOWN`);
   return `${g.name}${locale === "fr" ? "\u00a0:" : ":"} ${places}${unk}`;
 }
 

@@ -118,7 +118,7 @@ export function packPlaceToText(r: ExportRecord, locale: Locale, today: string):
   const lines = [
     name,
     "=".repeat(Math.min(name.length, 60)),
-    t(locale, `Wheelchair tag as reported: ${TAG_WORD[p.tag][locale]}`, `Indication pour fauteuil roulant telle que signalée\u00a0: ${TAG_WORD[p.tag][locale]}`),
+    t(locale, `Accessibility tag as reported: ${TAG_WORD[p.tag][locale]}`, `Indication d’accessibilité telle que signalée\u00a0: ${TAG_WORD[p.tag][locale]}`),
     t(locale, `Kind as tagged: ${orUnknown(p.category)}`, `Type indiqué\u00a0: ${orUnknown(p.category)}`),
     t(locale, `Address: ${orUnknown(p.address)}`, `Adresse\u00a0: ${orUnknown(p.address)}`),
     p.location

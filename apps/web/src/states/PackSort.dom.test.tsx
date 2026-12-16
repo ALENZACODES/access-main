@@ -63,7 +63,7 @@ describe("opening", () => {
       "Name, Z to A",
       "Kind of place",
       "Street, then number",
-      "Wheelchair tag",
+      "Accessibility tag",
       "Record retrieved, oldest first",
       "Record retrieved, newest first",
     ]);
@@ -93,7 +93,7 @@ describe("choosing an order", () => {
   });
   it("updates the groups for each order", () => {
     open();
-    fireEvent.click(radio("Wheelchair tag"));
+    fireEvent.click(radio("Accessibility tag"));
     expect(screen.getAllByRole("listitem").map((l) => l.textContent)).toEqual(["Yes: 2 places", "No: 1 place"]);
     fireEvent.click(radio("Record retrieved, newest first"));
     expect(screen.getAllByRole("listitem").map((l) => l.textContent)).toEqual(["1 March 2026: 1 place", "1 February 2026: 1 place", "1 January 2026: 1 place"]);

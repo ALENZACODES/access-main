@@ -4,14 +4,16 @@ export const fr: Messages = {
   appName: "the App",
   skip: "Aller au contenu principal",
   prototypeBanner:
-    "Prototype. Chaque enregistrement est non vérifié. Chacun indique sa source, sa licence, sa date et son niveau de vérification. L'inconnu reste inconnu.",
+    "Bêta. Chaque enregistrement est non vérifié. Chacun indique sa source, sa licence, sa date et son niveau de vérification. L’inconnu reste inconnu. Vérifiez auprès du lieu avant d’y aller.",
   noEndorsement:
     "Aucune organisation n'a approuvé the App.",
   noMedical: "the App ne donne pas de conseil médical, d'intervalle clinique, ni de décision d'admissibilité à une prestation.",
   noEligibility:
     "Les entrées du répertoire sont des liens vers des pages officielles. the App ne tranche pas l'admissibilité.",
   footer: {
-    prototype: "Prototype. Chaque enregistrement est non vérifié. La source, la licence, la date et le niveau l'accompagnent.",
+    prototype: "Bêta. Chaque enregistrement est non vérifié. La source, la licence, la date et le niveau l’accompagnent.",
+    feedback: "Signaler un problème ou proposer une correction",
+    feedbackNote: "Ouvre GitHub dans un nouvel onglet. Un compte GitHub gratuit est nécessaire pour publier.",
     build: "Version {{id}}",
     contract: "Contrat de l'interface {{version}}",
     online: "En ligne",
@@ -247,7 +249,7 @@ export const fr: Messages = {
     savedAt: "Données enregistrées sur cet appareil le {{date}}.",
     placesTitle: "Lieux enregistrés",
     placeCategory: "Catégorie\u00a0: {{value}}",
-    placeWheelchair: "Étiquette fauteuil roulant\u00a0: {{value}}. Une étiquette n'est pas une mesure.",
+    placeWheelchair: "Étiquette d’accessibilité\u00a0: {{value}}. Une étiquette n'est pas une mesure.",
     placeAddress: "Adresse\u00a0: {{value}}",
     placeSource: "Source\u00a0: {{name}}. Licence\u00a0: {{licence}}. Récupéré le {{date}}. Niveau {{tier}}.",
     osmCredit:
@@ -393,8 +395,8 @@ export const fr: Messages = {
   options: {
     noAnswer: "Pas de réponse",
     preferNot: "Je préfère ne pas répondre",
-    powerChair: "Fauteuil roulant motorisé",
-    manualChair: "Fauteuil roulant manuel",
+    powerChair: "Fauteuil motorisé",
+    manualChair: "Fauteuil manuel",
     scooter: "Quadriporteur",
     walker: "Déambulateur",
     walkingWithChair: "Je marche, avec un fauteuil dans le véhicule",

@@ -28,7 +28,7 @@ describe("the meet-up sources", () => {
   it("nothing here scores or calls a place better", () => {
     for (const f of FILES) expect(code(f)).not.toMatch(/\bscore|\brating|\bstars\b|\bbest\b|\bbetter\b|\bsafe\b|\bsafest\b/i);
   });
-  it("the ordering never reads the wheelchair tag", () => {
+  it("the ordering never reads the accessibility tag", () => {
     expect(code("meetUp.ts")).not.toMatch(/wheelchair|\.tag\b|provenance/);
   });
   it("the component uses design-system controls only", () => {

@@ -2,7 +2,7 @@
  * Places that sit close together on the map, grouped by straight-line distance. A place joins a group when it
  * is within the chosen distance of any place already in it, so a row of shops along one street forms one group
  * even when its two ends are further apart than the distance. Nothing here is a route: the real way between
- * two places may be longer, and nothing says whether it can be used with a wheelchair.
+ * two places may be longer, and nothing says whether it can be used with a mobility device.
  *
  * Places with no map point are left out and counted. A grid of cells the size of the distance keeps the work
  * near linear, so a province-sized list does not compare every place with every other.

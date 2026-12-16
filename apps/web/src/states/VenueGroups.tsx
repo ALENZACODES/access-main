@@ -67,12 +67,12 @@ export function VenueGroups({ places, locale, onSave = saveTextFile }: Props) {
                 {PART_KINDS.filter((k) => k !== "main").map((k) => (
                   <CheckField key={k} label={t(locale, `Lists ${/^[aeiou]/i.test(venuePartLabel(k, "en")) ? "an" : "a"} ${venuePartLabel(k, "en").toLowerCase()}`, `Nomme ${k === "entrance" || k === "ramp" ? "une" : "un"} ${venuePartLabel(k, "fr").toLowerCase()}`)} isSelected={kinds.includes(k)} onChange={(on) => setKinds((cur) => (on ? [...cur.filter((x) => x !== k), k] : cur.filter((x) => x !== k)))} />
                 ))}
-                <CheckField label={t(locale, "Only venues whose parts have different wheelchair tags", "Seulement les lieux dont les parties ont des étiquettes fauteuil roulant différentes")} isSelected={differOnly} onChange={setDifferOnly} />
+                <CheckField label={t(locale, "Only venues whose parts have different accessibility tags", "Seulement les lieux dont les parties ont des étiquettes d’accessibilité différentes")} isSelected={differOnly} onChange={setDifferOnly} />
               </>
             ) : null}
             {shown.length > 0 ? (
               <table>
-                <caption>{t(locale, "Parts of the venues shown, by kind and the wheelchair tag the pack gives each", "Parties des lieux affichés, par type et selon l’étiquette fauteuil roulant donnée par le pack")}</caption>
+                <caption>{t(locale, "Parts of the venues shown, by kind and the accessibility tag the pack gives each", "Parties des lieux affichés, par type et selon l’étiquette d’accessibilité donnée par le pack")}</caption>
                 <thead>
                   <tr>
                     <th scope="col">{t(locale, "Kind of part", "Type de partie")}</th>
@@ -99,12 +99,12 @@ export function VenueGroups({ places, locale, onSave = saveTextFile }: Props) {
               <section key={`${g.key}-${g.members[0]!.id}`} aria-label={groupHeading(g, locale)}>
                 <h3>{groupHeading(g, locale)}</h3>
                 <table>
-                  <caption>{t(locale, `Parts of ${g.label} with the wheelchair tag the pack gives each`, `Parties de ${g.label} avec l’étiquette fauteuil roulant donnée par le pack`)}</caption>
+                  <caption>{t(locale, `Parts of ${g.label} with the accessibility tag the pack gives each`, `Parties de ${g.label} avec l’étiquette d’accessibilité donnée par le pack`)}</caption>
                   <thead>
                     <tr>
                       <th scope="col">{t(locale, "Part", "Partie")}</th>
                       <th scope="col">{t(locale, "Place", "Nom")}</th>
-                      <th scope="col">{t(locale, "Wheelchair tag", "Étiquette fauteuil roulant")}</th>
+                      <th scope="col">{t(locale, "Accessibility tag", "Étiquette d’accessibilité")}</th>
                       <th scope="col">{t(locale, "Straight line from the first", "Ligne droite depuis la première")}</th>
                     </tr>
                   </thead>
@@ -126,7 +126,7 @@ export function VenueGroups({ places, locale, onSave = saveTextFile }: Props) {
                 {g.members.some((m) => m.basis === "name") ? <p>{t(locale, "Some parts are joined by name only, because they have no map point.", "Certaines parties sont jointes par le nom seulement, faute de point de carte.")}</p> : null}
               </section>
             ))}
-            {data.groups.length > 0 && shown.length === 0 ? <p>{differOnly && !find.trim() && kinds.length === 0 ? t(locale, "Every venue's parts have the same wheelchair tag.", "Les parties de chaque lieu ont la même étiquette fauteuil roulant.") : t(locale, "No venue matches the choices above.", "Aucun lieu ne correspond aux choix ci-dessus.")}</p> : null}
+            {data.groups.length > 0 && shown.length === 0 ? <p>{differOnly && !find.trim() && kinds.length === 0 ? t(locale, "Every venue's parts have the same accessibility tag.", "Les parties de chaque lieu ont la même étiquette d’accessibilité.") : t(locale, "No venue matches the choices above.", "Aucun lieu ne correspond aux choix ci-dessus.")}</p> : null}
             {filtering && shown.length > 0 ? <p>{t(locale, `${shown.length} of ${data.groups.length} ${data.groups.length === 1 ? "venue" : "venues"} shown.`, `${shown.length} lieux sur ${data.groups.length} affichés.`)}</p> : null}
             {data.groups.length > 0 ? (
               <>

@@ -114,7 +114,7 @@ describe("showing one band", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show every distance" }));
     expect(names()).toHaveLength(5);
   });
-  it("combines with the wheelchair tag filter", () => {
+  it("combines with the accessibility tag filter", () => {
     show();
     type();
     fireEvent.click(screen.getByRole("radio", { name: /^Yes/ }));
@@ -127,7 +127,7 @@ describe("showing one band", () => {
     show();
     type();
     fireEvent.click(within(bandsTable()).getByRole("button", { name: /^Show 2.km to 5/ }));
-    const kinds = screen.getByRole("table", { name: "Places by kind and wheelchair tag" });
+    const kinds = screen.getByRole("table", { name: "Places by kind and accessibility tag" });
     expect(within(kinds).getAllByRole("rowheader").map((h) => h.textContent)).toEqual(["museum"]);
   });
   it("is ignored, not forgotten, while no point is typed", () => {
@@ -150,11 +150,11 @@ describe("showing one band", () => {
 });
 
 describe("the closest place for each tag on the places list", () => {
-  const nearestTable = () => screen.getByRole("table", { name: "Closest place by wheelchair tag" });
+  const nearestTable = () => screen.getByRole("table", { name: "Closest place by accessibility tag" });
   const cells = (tag: RegExp) => within(within(nearestTable()).getByRole("row", { name: tag })).getAllByRole("cell").map((c) => c.textContent);
   it("is not there until a starting point is typed", () => {
     show();
-    expect(screen.queryByRole("table", { name: "Closest place by wheelchair tag" })).toBeNull();
+    expect(screen.queryByRole("table", { name: "Closest place by accessibility tag" })).toBeNull();
   });
   it("names the closest place for each tag once a point is typed", () => {
     show();

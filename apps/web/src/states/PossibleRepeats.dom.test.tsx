@@ -67,12 +67,12 @@ describe("PossibleRepeats open", () => {
   it("says when the records report different tags", () => {
     show();
     open();
-    expect(screen.getByText(/report different wheelchair tags/)).toBeTruthy();
+    expect(screen.getByText(/report different accessibility tags/)).toBeTruthy();
   });
   it("says nothing differs when the tags agree", () => {
     show({ places: [twin("a"), twin("b")] as ReturnType<typeof set> });
     open();
-    expect(screen.queryByText(/report different wheelchair tags/)).toBeNull();
+    expect(screen.queryByText(/report different accessibility tags/)).toBeNull();
   });
   it("says so when nothing looks alike", () => {
     show({ places: [twin("a", { name: "One", address: "1 A St", lat: 40 }), twin("b", { name: "Two", address: "2 B St", lat: 41 })] as ReturnType<typeof set> });
@@ -134,7 +134,7 @@ describe("PossibleRepeats comparison", () => {
     fireEvent.click(cmpToggle());
     const table = within(container.querySelector("[data-repeat-compare]") as HTMLElement).getByRole("table", { name: "Group 1, field by field" });
     expect(within(table).getAllByRole("columnheader").map((c) => c.textContent)).toEqual(["Field", "Match", "Record a", "Record b"]);
-    const tag = within(table).getByRole("row", { name: /Wheelchair tag/ });
+    const tag = within(table).getByRole("row", { name: /Accessibility tag/ });
     expect(within(tag).getAllByRole("cell").map((c) => c.textContent)).toEqual(["Differs", "yes", "no"]);
     const name = within(table).getByRole("row", { name: /^Name/ });
     expect(within(name).getAllByRole("cell")[0]!.textContent).toBe("Same");
@@ -143,7 +143,7 @@ describe("PossibleRepeats comparison", () => {
     show();
     open();
     fireEvent.click(cmpToggle());
-    expect(screen.getByText("They differ on: Wheelchair tag.")).toBeTruthy();
+    expect(screen.getByText("They differ on: Accessibility tag.")).toBeTruthy();
     expect(screen.getByText("Nothing is chosen or merged here. The pack does not say which value is right.")).toBeTruthy();
   });
   it("shows a gap as not given", () => {

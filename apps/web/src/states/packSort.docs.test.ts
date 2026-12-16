@@ -14,7 +14,7 @@ describe("README.packSort.md", () => {
     for (const f of tests) expect(readme, f).toContain(f);
   });
   it("lists all eight orders", () => {
-    for (const w of ["Default", "Name, A to Z", "Kind of place", "Street, then number", "Wheelchair tag", "oldest"]) expect(readme).toContain(w);
+    for (const w of ["Default", "Name, A to Z", "Kind of place", "Street, then number", "Accessibility tag", "oldest"]) expect(readme).toContain(w);
   });
   it("explains the second order", () => {
     expect(readme).toMatch(/Then by/);

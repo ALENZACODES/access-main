@@ -19,6 +19,10 @@ const RULES = [
   { id: "verified-source-fr", pattern: /sources vérifiées/i },
   { id: "guarantee", pattern: /\b(guaranteed|always accessible|fully accessible|100% accessible|garanti(e|s)?|entièrement accessible)\b/i },
   { id: "live-claim", pattern: /\b(real-time|live status is (on|shown|current))\b|\ben temps réel\b/i },
+  // Public text says "accessibility tag", "chair" or "mobility device". OpenStreetMap keys such as
+  // wheelchair=yes stay in data and code; these patterns only match the word used in a sentence.
+  { id: "chair-word", pattern: /\b(?:a|an|the|your|their|manual|power|electric) wheelchairs?\b|\bwheelchair(?:s)? (?:tags?|users?|access|spaces?|ramps?|charging|repair|entrance|seating|boarding)\b/i },
+  { id: "chair-word-fr", pattern: /\b(?:indications?|étiquettes?|balises?|accès|usagers?|utilisateurs?|recharge|réparation) (?:pour |en |de |d’un )?fauteuils? roulants?|fauteuils? roulants? (?:manuels?|motorisés?|électriques?)/i },
 ];
 
 function fail(message) {

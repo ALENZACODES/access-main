@@ -84,14 +84,14 @@ describe("escapeXml", () => {
 
 describe("placeNote", () => {
   it("states the tag, source and licence and says it is not a check of the place", () => {
-    expect(placeNote(place("a"), "en")).toBe("Wheelchair tag: Yes. Source: OpenStreetMap, Geofabrik Ontario extract. Licence: ODbL 1.0. This is what the pack reports and not a check of the place.");
+    expect(placeNote(place("a"), "en")).toBe("Accessibility tag: Yes. Source: OpenStreetMap, Geofabrik Ontario extract. Licence: ODbL 1.0. This is what the pack reports and not a check of the place.");
   });
   it("uses UNKNOWN for a missing source and licence", () => {
-    expect(placeNote(bare("z"), "en")).toBe("Wheelchair tag: UNKNOWN. Source: UNKNOWN. Licence: UNKNOWN. This is what the pack reports and not a check of the place.");
+    expect(placeNote(bare("z"), "en")).toBe("Accessibility tag: UNKNOWN. Source: UNKNOWN. Licence: UNKNOWN. This is what the pack reports and not a check of the place.");
   });
   it("is in French with the colons spaced", () => {
     const n = placeNote(place("a"), "fr");
-    expect(n).toContain("Indication pour fauteuil roulant\u00a0: Oui.");
+    expect(n).toContain("Indication d’accessibilité\u00a0: Oui.");
     expect(n).toContain("Ceci est ce que le pack indique, pas un contrôle du lieu.");
   });
 });

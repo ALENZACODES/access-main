@@ -1,7 +1,7 @@
 /**
  * Reading the free-text note a pack place carries, without changing it.
  *
- * The note is the pack's own wording (for OpenStreetMap places, the wheelchair description). This
+ * The note is the pack's own wording (for OpenStreetMap places, the accessibility description). This
  * file only folds it for matching, finds where typed words occur in it so they can be marked, and
  * cuts a long note to a window around a match. It never rewrites, translates, scores or interprets a
  * note: what a note says about a place is for the person to read, exactly as written.

@@ -32,7 +32,7 @@ describe("VenueGroups keyboard and controls", () => {
       "Lists a parking",
       "Lists a washroom",
       "Lists a ramp",
-      "Only venues whose parts have different wheelchair tags",
+      "Only venues whose parts have different accessibility tags",
       "Save Hall as text (.txt)",
       "Save the venues as text (.txt)",
       "Save the venues as a spreadsheet (CSV)",
@@ -64,7 +64,7 @@ describe("VenueGroups keyboard and controls", () => {
   it("changing the filter or saving never closes the panel", () => {
     render(<VenueGroups places={places} locale="en" onSave={() => true} />);
     openIt();
-    fireEvent.click(screen.getByRole("checkbox", { name: /different wheelchair tags/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /different accessibility tags/ }));
     fireEvent.click(screen.getByRole("button", { name: "Save the venues as text (.txt)" }));
     expect(screen.getByRole("button", { name: "Hide venues by name" })).toBeTruthy();
   });

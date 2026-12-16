@@ -57,7 +57,7 @@ describe("visitPlanToText", () => {
     const at = lines.indexOf("Beta Court");
     expect(at).toBeGreaterThan(0);
     expect(lines[at + 1]).toMatch(/^ {2}\[ \] 1\. The pack says Limited\./);
-    expect(lines[at + 2]).toBe("      Why: The pack reports the wheelchair tag Limited.");
+    expect(lines[at + 2]).toBe("      Why: The pack reports the accessibility tag Limited.");
   });
   it("numbers the questions of each place from 1", () => {
     const text = visitPlanToText(two(), "en", TODAY);

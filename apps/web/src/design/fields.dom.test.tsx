@@ -14,7 +14,7 @@ describe("choice group", () => {
         onChange={() => undefined}
         options={[
           { value: "", label: "No answer" },
-          { value: "manual_chair", label: "Manual wheelchair" },
+          { value: "manual_chair", label: "Manual chair" },
         ]}
       />,
     );

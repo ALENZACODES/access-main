@@ -1,7 +1,7 @@
 /**
  * The notes of the places in the pack, ready to search and count.
  *
- * Counts say how many places have a note and how many do not, by wheelchair tag. A place with no
+ * Counts say how many places have a note and how many do not, by accessibility tag. A place with no
  * note is not a place with nothing to know: the note is one optional field. Two places whose notes
  * are the same words (ignoring case, accents and spacing) are grouped, because the same text on two
  * places is worth seeing, and is never merged or dropped.

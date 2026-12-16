@@ -58,7 +58,7 @@ function showLabel(row: KindRow, locale: Locale): string {
 
 /**
  * A table of the kinds of place the pack tags, with how many of each and how many carry a reported
- * wheelchair tag. Each row can be pressed to show only that kind in the list. Counting only: it
+ * accessibility tag. Each row can be pressed to show only that kind in the list. Counting only: it
  * ranks nothing and says nothing about whether a kind is accessible.
  */
 export function PackCategories({ places, locale, today, selected, onSelect, onSave = (file) => saveTextFile(file) }: Props) {
@@ -107,7 +107,7 @@ export function PackCategories({ places, locale, today, selected, onSelect, onSa
       />
       {hiddenLine ? <p>{hiddenLine}</p> : null}
       <table>
-        <caption>{t(locale, "Places by kind and wheelchair tag", "Lieux par type et par indication pour fauteuil roulant")}</caption>
+        <caption>{t(locale, "Places by kind and accessibility tag", "Lieux par type et par indication d’accessibilité")}</caption>
         <thead>
           <tr>
             <th scope="col">{t(locale, "Kind", "Type")}</th>

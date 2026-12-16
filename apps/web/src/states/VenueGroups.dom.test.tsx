@@ -43,7 +43,7 @@ describe("VenueGroups", () => {
     render(<VenueGroups places={list} locale="en" />);
     open();
     expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Hall: 3 parts", "Mall: 2 parts"]);
-    expect(screen.getByRole("table", { name: "Parts of Hall with the wheelchair tag the pack gives each" })).toBeTruthy();
+    expect(screen.getByRole("table", { name: "Parts of Hall with the accessibility tag the pack gives each" })).toBeTruthy();
   });
   it("lists each part with its name, tag and distance, writing UNKNOWN where the pack gives none", () => {
     render(<VenueGroups places={list} locale="en" />);
@@ -64,14 +64,14 @@ describe("VenueGroups", () => {
   it("can show only venues whose tags differ, and says when none do", () => {
     render(<VenueGroups places={list} locale="en" />);
     open();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Only venues whose parts have different wheelchair tags" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Only venues whose parts have different accessibility tags" }));
     expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["Hall: 3 parts"]);
     cleanup();
     render(<VenueGroups places={[list[3]!, list[4]!]} locale="en" />);
     open();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Only venues whose parts have different wheelchair tags" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Only venues whose parts have different accessibility tags" }));
     expect(screen.queryByRole("heading", { level: 3 })).toBeNull();
-    expect(screen.getByText("Every venue's parts have the same wheelchair tag.")).toBeTruthy();
+    expect(screen.getByText("Every venue's parts have the same accessibility tag.")).toBeTruthy();
   });
   it("shows a table of the parts by kind and tag for the venues shown, and it follows the filters", () => {
     render(<VenueGroups places={list} locale="en" />);
@@ -172,7 +172,7 @@ describe("VenueGroups", () => {
     const onSave = vi.fn<(f: SavedFile) => boolean>(() => true);
     render(<VenueGroups places={list} locale="en" onSave={onSave} />);
     open();
-    fireEvent.click(screen.getByRole("checkbox", { name: /different wheelchair tags/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /different accessibility tags/ }));
     fireEvent.click(screen.getByRole("button", { name: "Save the venues as text (.txt)" }));
     expect(onSave.mock.calls[0]![0]).toMatchObject({ name: "venues-by-name.txt" });
     expect(onSave.mock.calls[0]![0].content).toContain("Hall: 3 parts");

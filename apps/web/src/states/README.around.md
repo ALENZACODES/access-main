@@ -1,6 +1,6 @@
 # Places around a place
 
-`AroundPlace` (inside `PackPlaces`) lists the pack places within 100, 250, 500 or 1,000 m of one chosen pack place. For each it shows the straight-line distance, one of eight compass directions and the wheelchair tag the pack gives it. Counts by distance band and by direction sit below the list.
+`AroundPlace` (inside `PackPlaces`) lists the pack places within 100, 250, 500 or 1,000 m of one chosen pack place. For each it shows the straight-line distance, one of eight compass directions and the accessibility tag the pack gives it. Counts by distance band and by direction sit below the list.
 
 - Straight lines on the map only: it says nothing about the way between two places.
 - Places with no map point cannot be the centre and are counted apart, never placed.

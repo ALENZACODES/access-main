@@ -46,7 +46,7 @@ describe("TagNoteReads", () => {
     open();
     expect(titles()).toEqual(["Alpha Cafe", "Delta Diner", "Gamma Grill", "Iota Inn", "Place with no name (UNKNOWN)"]);
     const alpha = items()[0]!;
-    expect(alpha.textContent).toContain("Wheelchair tag: Yes");
+    expect(alpha.textContent).toContain("Accessibility tag: Yes");
     expect(alpha.textContent).toContain("Tag Yes or Designated, note has a steps word");
     expect(alpha.textContent).toContain("Tag: Yes; the note uses: Steps and stairs");
     expect(within(alpha).getByRole("blockquote" as never, { hidden: true }).textContent).toBe("Two steps at the front door");
@@ -124,7 +124,7 @@ describe("TagNoteReads", () => {
     const iota = items().find((li) => li.textContent?.includes("Iota Inn"))!;
     expect([...iota.querySelectorAll("mark")].map((m) => m.textContent)).toEqual(["marches"]);
     expect(iota.querySelector("blockquote")!.textContent).toBe("Entrée avec des marches");
-    expect(iota.textContent).toContain("Indication pour fauteuil roulant\u00a0: Oui");
+    expect(iota.textContent).toContain("Indication d’accessibilité\u00a0: Oui");
   });
   it("has no accessibility violations, open, in either language", async () => {
     for (const l of ["en", "fr"] as const) {

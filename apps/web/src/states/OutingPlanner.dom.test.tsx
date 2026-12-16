@@ -71,7 +71,7 @@ describe("OutingPlanner structure", () => {
   });
   it("has a column header on every column", () => {
     show();
-    expect(within(screen.getByRole("table")).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Stop", "Place", "Wheelchair tag", "Straight line from the previous point", "Total so far", "Move"]);
+    expect(within(screen.getByRole("table")).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Stop", "Place", "Accessibility tag", "Straight line from the previous point", "Total so far", "Move"]);
   });
 });
 

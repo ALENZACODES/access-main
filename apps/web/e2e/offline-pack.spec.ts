@@ -46,7 +46,7 @@ test.skip("Day 11: legacy Toronto pack page is no longer mounted at /offline", a
   await expect(page.getByRole("status").filter({ hasText: "You are offline. The saved pack still opens." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Saved places" })).toBeVisible();
   await expect(page.locator(".record-list").getByText("Sankofa Square", { exact: true })).toBeVisible();
-  await expect(page.getByText("Wheelchair tag: Unknown. A tag is not a measurement.").first()).toBeVisible();
+  await expect(page.getByText("Accessibility tag: Unknown. A tag is not a measurement.").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "911" })).toHaveAttribute("href", "tel:911");
   await expect(page.getByText(/No journey is in this pack\./)).toBeVisible();
   const elevators = (await (await page.request.get("/packs/toronto/content.json")).json()).elevator_status as { station: string; checked_at: string }[];

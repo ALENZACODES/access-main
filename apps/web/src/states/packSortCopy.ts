@@ -27,7 +27,7 @@ export function packSortLabel(sort: PackSort, locale: Locale): string {
     case "street":
       return t(locale, "Street, then number", "Rue, puis numéro");
     case "tag":
-      return t(locale, "Wheelchair tag", "Étiquette fauteuil roulant");
+      return t(locale, "Accessibility tag", "Étiquette d’accessibilité");
     case "oldest":
       return t(locale, "Record retrieved, oldest first", "Fiche consultée, la plus ancienne d’abord");
     case "newest":
@@ -87,7 +87,7 @@ export function orderedToText(places: readonly PackPlaceRecord[], sort: PackSort
 
 /** One row per place in the shown order, with its position. The retrieval date is ISO so a spreadsheet sorts it. */
 export function orderedToCsv(places: readonly PackPlaceRecord[], locale: Locale): string {
-  const header = [t(locale, "Position", "Position"), t(locale, "Place", "Lieu"), t(locale, "Id", "Identifiant"), t(locale, "Kind", "Type"), t(locale, "Address", "Adresse"), t(locale, "Wheelchair tag", "Étiquette fauteuil roulant"), t(locale, "Retrieved", "Consulté")].map(csvCell).join(",");
+  const header = [t(locale, "Position", "Position"), t(locale, "Place", "Lieu"), t(locale, "Id", "Identifiant"), t(locale, "Kind", "Type"), t(locale, "Address", "Adresse"), t(locale, "Accessibility tag", "Étiquette d’accessibilité"), t(locale, "Retrieved", "Consulté")].map(csvCell).join(",");
   const rows = places.map((p, i) => [String(i + 1), p.name ?? UNKNOWN, p.id, kindOf(p), p.address ?? UNKNOWN, tagValue(p.tag, locale), p.provenance?.retrievedOn ?? UNKNOWN].map(csvCell).join(","));
   return `\uFEFF${[header, ...rows].join("\r\n")}\r\n`;
 }

@@ -12,6 +12,9 @@ import { useApplyPreferences } from "./useApplyPreferences.ts";
 import { useOnline } from "./useOnline.ts";
 import { useCompactNav } from "./useCompactNav.ts";
 
+/** Where beta testers report a problem. A plain link: nothing is sent unless the person posts it themselves. */
+export const FEEDBACK_URL = "https://github.com/ALENZACODES/access-main/issues/new";
+
 const LINKS = [
   ["/", "nav.home", true],
   ["/places", "nav.places", false],
@@ -191,6 +194,11 @@ export function AppShell() {
           <Link className="text-link" to="/help">{t("footer.help")}</Link>
           {" · "}
           <Link className="text-link" to="/profile">{t("footer.privacy")}</Link>
+        </p>
+        <p>
+          <a className="text-link" href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer" aria-describedby="feedback-note">{t("footer.feedback")}</a>
+          {" "}
+          <span id="feedback-note">{t("footer.feedbackNote")}</span>
         </p>
         <p>{t("noEndorsement")}</p>
       </footer>

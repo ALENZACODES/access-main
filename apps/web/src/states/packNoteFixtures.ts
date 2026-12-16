@@ -2,7 +2,7 @@
 import type { PackPlaceRecord } from "./packPlaces";
 import { place } from "./placeFixtures";
 
-/** A pack place with a note (the pack's wheelchair description). Pass `null` for no note. */
+/** A pack place with a note (the pack's accessibility description). Pass `null` for no note. */
 export function noted(id: string, note: string | null, over: Record<string, unknown> = {}): PackPlaceRecord {
   return place(id, { name: `Place ${id}`, wheelchair_description: note, ...over });
 }

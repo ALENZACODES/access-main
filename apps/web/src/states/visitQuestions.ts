@@ -1,7 +1,7 @@
 /**
  * Questions to ask a place before going, worked out from what the saved pack does and does not say.
  *
- * Every question points at a gap or a claim in the pack: a wheelchair tag that is UNKNOWN, a tag
+ * Every question points at a gap or a claim in the pack: an accessibility tag that is UNKNOWN, a tag
  * that says Limited, a missing address, a source that is more than a year old. The questions are
  * for the person to put to the place. The App does not answer them, does not predict the answers
  * and does not rank places. Questions are worded the same way for every place in a given state,
@@ -72,15 +72,15 @@ export function tagBasis(place: PackPlaceRecord, locale: Locale): string {
   if (place.tag === "unknown") {
     switch (place.tagUnknownReason) {
       case "unrecognised-value":
-        return t(locale, "The pack holds a wheelchair value this App does not recognise, so the tag is UNKNOWN.", "Le pack contient une valeur pour fauteuil roulant que l’appli ne reconnaît pas\u00a0: l’indication est UNKNOWN.");
+        return t(locale, "The pack holds an accessibility value this App does not recognise, so the tag is UNKNOWN.", "Le pack contient une valeur dâaccessibilitÃ© que l’appli ne reconnaît pas\u00a0: l’indication est UNKNOWN.");
       case "missing-provenance":
-        return t(locale, "The pack gives a wheelchair tag but no source for it, so the tag is UNKNOWN.", "Le pack donne une indication pour fauteuil roulant sans source\u00a0: elle est donc UNKNOWN.");
+        return t(locale, "The pack gives an accessibility tag but no source for it, so the tag is UNKNOWN.", "Le pack donne une indication d’accessibilité sans source\u00a0: elle est donc UNKNOWN.");
       default:
-        return t(locale, "The pack records no wheelchair tag for this place: UNKNOWN.", "Le pack n’enregistre aucune indication pour fauteuil roulant pour ce lieu\u00a0: UNKNOWN.");
+        return t(locale, "The pack records no accessibility tag for this place: UNKNOWN.", "Le pack n’enregistre aucune indication d’accessibilité pour ce lieu\u00a0: UNKNOWN.");
     }
   }
   const label = tagLabel(place.tag, locale);
-  return t(locale, `The pack reports the wheelchair tag ${label}.`, `Le pack indique «\u202f${label}\u202f» pour fauteuil roulant.`);
+  return t(locale, `The pack reports the accessibility tag ${label}.`, `Le pack indique «\u202f${label}\u202f» comme indication d’accessibilité.`);
 }
 
 type Draft = { readonly topic: QuestionTopic; readonly text: string; readonly basis: string };
@@ -129,8 +129,8 @@ function tagQuestions(place: PackPlaceRecord, locale: Locale): Draft[] {
           topic: "other-entrance",
           text: t(
             locale,
-            "The pack says No. As things are now, what other way in or arrangement is there for people who use wheelchairs, if any?",
-            "Le pack indique «\u202fNon\u202f». Dans l’état actuel des lieux, quelle autre entrée ou quel arrangement existe-t-il pour les personnes en fauteuil roulant, le cas échéant\u202f?",
+            "The pack says No. As things are now, what other way in or arrangement is there for people who use mobility devices, if any?",
+            "Le pack indique «\u202fNon\u202f». Dans l’état actuel des lieux, quelle autre entrée ou quel arrangement existe-t-il pour les personnes en fauteuil, le cas échéant\u202f?",
           ),
           basis,
         },
@@ -236,7 +236,7 @@ export function buildVisitPlan(found: readonly PackPlaceRecord[], missing: numbe
   return { places, missing, total: places.reduce((n, p) => n + p.questions.length, 0) };
 }
 
-/** How many places in the plan have a question about the wheelchair tag. Every place with a pack record has one. */
+/** How many places in the plan have a question about the accessibility tag. Every place with a pack record has one. */
 export function tagQuestionCount(plan: VisitPlan): number {
   const tagTopics: readonly QuestionTopic[] = ["entrance", "inside", "limited-meaning", "other-entrance", "scope"];
   return plan.places.filter((p) => p.questions.some((q) => tagTopics.includes(q.topic))).length;

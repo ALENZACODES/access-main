@@ -80,8 +80,8 @@ describe("places close together copy", () => {
   });
   it("says where a place stands apart, in metres", () => expect(c.wgApartLine("Cafe", 140, "en")).toBe("Cafe is the furthest from its nearest neighbour in the group, 140\u00a0m."));
   it("agrees in number for places with an UNKNOWN tag", () => {
-    expect(c.wgUnknownLine(1, "en")).toBe("1 place here has no wheelchair tag (UNKNOWN).");
-    expect(c.wgUnknownLine(2, "fr")).toBe("2 lieux n’ont pas de balise d’accès en fauteuil roulant (UNKNOWN).");
+    expect(c.wgUnknownLine(1, "en")).toBe("1 place here has no accessibility tag (UNKNOWN).");
+    expect(c.wgUnknownLine(2, "fr")).toBe("2 lieux n’ont pas de balise d’accessibilité (UNKNOWN).");
   });
   it("says at which distance groups start to form", () => {
     expect(c.wgNoneAt(400, "en")).toBe("Groups start to form at 400\u00a0m.");

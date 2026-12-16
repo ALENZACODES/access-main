@@ -28,7 +28,7 @@ export interface BandRow {
   readonly key: BandKey;
   readonly total: number;
   readonly byTag: Readonly<Record<WheelchairTag, number>>;
-  /** Places whose wheelchair tag is reported with a source. */
+  /** Places whose accessibility tag is reported with a source. */
   readonly reported: number;
 }
 

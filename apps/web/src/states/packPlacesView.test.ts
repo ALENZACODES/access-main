@@ -82,21 +82,21 @@ describe("tag filter", () => {
   });
   it("does not silently drop UNKNOWN places: it counts them and says how to see them", () => {
     const v = view(q({ tag: "yes" }));
-    expect(v.unknownHiddenNotice).toBe("2 more places have an UNKNOWN wheelchair tag and are not shown. Choose UNKNOWN to see them.");
+    expect(v.unknownHiddenNotice).toBe("2 more places have an UNKNOWN accessibility tag and are not shown. Choose UNKNOWN to see them.");
     expect(view(q({ tag: "unknown" })).unknownHiddenNotice).toBeNull();
     expect(view().unknownHiddenNotice).toBeNull();
   });
   it("counts only the UNKNOWN places that match the words", () => {
-    expect(view(q({ tag: "yes", text: "delta" })).unknownHiddenNotice).toBe("1 more place has an UNKNOWN wheelchair tag and is not shown. Choose UNKNOWN to see it.");
+    expect(view(q({ tag: "yes", text: "delta" })).unknownHiddenNotice).toBe("1 more place has an UNKNOWN accessibility tag and is not shown. Choose UNKNOWN to see it.");
   });
   it("lists UNKNOWN places with a plain UNKNOWN line and no 'reported'", () => {
     const v = view(q({ tag: "unknown" }));
     if (v.kind !== "list") throw new Error("list expected");
-    expect(v.cards.map((c) => c.tagLine)).toEqual(Array(2).fill("OpenStreetMap wheelchair tag: UNKNOWN"));
+    expect(v.cards.map((c) => c.tagLine)).toEqual(Array(2).fill("OpenStreetMap accessibility tag: UNKNOWN"));
   });
   it("labels a reported tag as a report", () => {
     const v = view(q({ tag: "limited" }));
-    expect(v.kind === "list" && v.cards[0]!.tagLine).toBe("OpenStreetMap wheelchair tag: Limited (reported)");
+    expect(v.kind === "list" && v.cards[0]!.tagLine).toBe("OpenStreetMap accessibility tag: Limited (reported)");
   });
   it("offers every filter with its count", () => {
     expect(tagOptions(places, "en").map((o) => `${o.value}:${o.label}`)).toEqual([
@@ -150,7 +150,7 @@ describe("card text", () => {
   });
   it("uses French wording and typography", () => {
     const c = card("a", "fr");
-    expect(c.tagLine).toBe(`Indication OpenStreetMap pour fauteuil roulant${NBSP}: Oui (signalée)`);
+    expect(c.tagLine).toBe(`Indication OpenStreetMap dâaccessibilitÃ©${NBSP}: Oui (signalée)`);
     expect(c.sourceLine).toContain("Consulté le 13 novembre 2026");
     expect(c.address).toBe(`Adresse${NBSP}: 1 Main Street`);
     expect(card("d", "fr").tagLine).toContain("INCONNUE");

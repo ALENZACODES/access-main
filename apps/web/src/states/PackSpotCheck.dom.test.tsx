@@ -98,7 +98,7 @@ describe("the list", () => {
   });
   it("turns the balanced draw off and on", () => {
     show();
-    const box = screen.getByRole("checkbox", { name: /Take places in turn from each wheelchair tag/ }) as HTMLInputElement;
+    const box = screen.getByRole("checkbox", { name: /Take places in turn from each accessibility tag/ }) as HTMLInputElement;
     expect(box.checked).toBe(true);
     const balanced = picked();
     fireEvent.click(box);

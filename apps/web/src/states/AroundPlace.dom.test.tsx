@@ -143,7 +143,7 @@ describe("narrowing the list", () => {
   });
   it("keeps places with a chosen tag", () => {
     setup();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Wheelchair tag: UNKNOWN" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Accessibility tag: UNKNOWN" }));
     expect(rowHeaders(table(/Places listed around/))).toEqual(["West Bar"]);
   });
   it("keeps places in a chosen direction", () => {
@@ -162,7 +162,7 @@ describe("narrowing the list", () => {
     setup();
     fireEvent.click(screen.getByRole("radio", { name: "By name" }));
     expect(rowHeaders(table(/Places listed around/))).toEqual(["East Library", "North Cafe", "South Shop", "West Bar"]);
-    fireEvent.click(screen.getByRole("radio", { name: "By wheelchair tag" }));
+    fireEvent.click(screen.getByRole("radio", { name: "By accessibility tag" }));
     expect(rowHeaders(table(/Places listed around/))).toEqual(["East Library", "North Cafe", "South Shop", "West Bar"]);
   });
   it("clears the filters when another place is chosen", () => {

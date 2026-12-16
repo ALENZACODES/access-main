@@ -54,8 +54,8 @@ describe("distances", () => {
     expect(distanceAndDirection(0, null, "fr")).toBe(`0${NBSP}m, au même point`);
   });
   it("puts a line together for one place", () => {
-    expect(memberLine(member(), "en")).toBe(`Corner Cafe, 120${NBSP}m to the north-east, wheelchair tag: Yes`);
-    expect(memberLine(member({ tag: "unknown", name: null }), "fr")).toBe(`Lieu sans nom (UNKNOWN), 120${NBSP}m au nord-est, indication pour fauteuil roulant${NBSP}: UNKNOWN`);
+    expect(memberLine(member(), "en")).toBe(`Corner Cafe, 120${NBSP}m to the north-east, accessibility tag: Yes`);
+    expect(memberLine(member({ tag: "unknown", name: null }), "fr")).toBe(`Lieu sans nom (UNKNOWN), 120${NBSP}m au nord-est, indication d’accessibilité${NBSP}: UNKNOWN`);
   });
 });
 

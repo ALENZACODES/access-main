@@ -345,8 +345,8 @@ export function auditCss(html: string): CheckResult {
           add(
             id,
             'orientation-lock',
-            `Inside an orientation media query, the rule “${sel}” ${hides ? 'hides the page' : 'turns content a quarter turn'}. That can lock the page to one orientation, which shuts out people whose device is fixed to a wheelchair or a stand. Check that the page works both ways up.`,
-            `Dans une requête média d’orientation, la règle «\u202F${sel}\u202F» ${hides ? 'cache la page' : 'fait pivoter le contenu d’un quart de tour'}. Cela peut bloquer la page dans une seule orientation et exclure les personnes dont l’appareil est fixé à un fauteuil roulant ou à un support. Contrôlez que la page fonctionne dans les deux sens.`,
+            `Inside an orientation media query, the rule “${sel}” ${hides ? 'hides the page' : 'turns content a quarter turn'}. That can lock the page to one orientation, which shuts out people whose device is fixed to a mobility device or a stand. Check that the page works both ways up.`,
+            `Dans une requête média d’orientation, la règle «\u202F${sel}\u202F» ${hides ? 'cache la page' : 'fait pivoter le contenu d’un quart de tour'}. Cela peut bloquer la page dans une seule orientation et exclure les personnes dont l’appareil est fixé à un fauteuil ou à un support. Contrôlez que la page fonctionne dans les deux sens.`,
           );
         }
       }

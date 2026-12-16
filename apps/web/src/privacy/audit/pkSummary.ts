@@ -5,7 +5,7 @@ import { isRecord } from "./pkWalk";
 
 export interface PkSummary {
   places: number;
-  /** How many places say UNKNOWN for wheelchair access. */
+  /** How many places say UNKNOWN for accessibility. */
   wheelchairUnknown: number;
   wheelchairYes: number;
   wheelchairNo: number;
@@ -52,7 +52,7 @@ export function summarise(content: unknown): PkSummary {
 /** The summary as plain lines for the report. */
 export function summaryLines(s: PkSummary): string[] {
   return [
-    `Places: ${s.places}; wheelchair access yes ${s.wheelchairYes}, no ${s.wheelchairNo}, UNKNOWN ${s.wheelchairUnknown}, other ${s.wheelchairOther}.`,
+    `Places: ${s.places}; accessibility yes ${s.wheelchairYes}, no ${s.wheelchairNo}, UNKNOWN ${s.wheelchairUnknown}, other ${s.wheelchairOther}.`,
     `Records with the licence UNKNOWN: ${s.licenceUnknown}.`,
     `Help numbers: ${s.helpNumbers}, ${s.helpWithoutLink} without a link.`,
     `Elevator records: ${s.elevators}, ${s.elevatorsUnchecked} without a time of last check.`,

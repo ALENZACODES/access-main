@@ -9,8 +9,8 @@ const bare = place("b", { name: null, category: null, address: null, wheelchair:
 
 describe("headings", () => {
   it("name the field the order used, in both languages", () => {
-    expect(PACK_SORTS.map((s) => sortKeyHeading(s, "en"))).toEqual(["Name", "Name", "Name", "Kind", "Street and number", "Wheelchair tag", "Retrieved", "Retrieved"]);
-    expect(PACK_SORTS.map((s) => sortKeyHeading(s, "fr"))).toEqual(["Nom", "Nom", "Nom", "Type", "Rue et numéro", "Étiquette fauteuil roulant", "Consulté", "Consulté"]);
+    expect(PACK_SORTS.map((s) => sortKeyHeading(s, "en"))).toEqual(["Name", "Name", "Name", "Kind", "Street and number", "Accessibility tag", "Retrieved", "Retrieved"]);
+    expect(PACK_SORTS.map((s) => sortKeyHeading(s, "fr"))).toEqual(["Nom", "Nom", "Nom", "Type", "Rue et numéro", "Étiquette d’accessibilité", "Consulté", "Consulté"]);
   });
 });
 
@@ -80,5 +80,5 @@ describe("the table", () => {
     expect(t.rows).toHaveLength(200);
     expect(t.truncated).toBe(true);
   });
-  it("carries the column heading", () => expect(buildOrderTable(ps, "tag", "fr").keyHeading).toBe("Étiquette fauteuil roulant"));
+  it("carries the column heading", () => expect(buildOrderTable(ps, "tag", "fr").keyHeading).toBe("Étiquette d’accessibilité"));
 });

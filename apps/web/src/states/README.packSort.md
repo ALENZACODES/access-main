@@ -12,7 +12,7 @@ how many, and what each card says do not change.
 | Name, A to Z / Z to A | Names compared without case or accents. An unnamed place is last in both directions. |
 | Kind of place | The pack's category, compared without case, accents or underscores, then by name. No kind is last. |
 | Street, then number | The street as parsed by `streetAddress.ts` (so "St" and "Street" are one street), then the civic number as a number. No street (a PO box, no address) is last. |
-| Wheelchair tag | Yes, Limited, No, Designated, then UNKNOWN. This groups places by the tag the pack reports; it is not a ranking. |
+| Accessibility tag | Yes, Limited, No, Designated, then UNKNOWN. This groups places by the tag the pack reports; it is not a ranking. |
 | Record retrieved, oldest / newest first | The ISO date in the record's provenance. No date is last in both directions. |
 
 **Then by.** A second order can be added (kind, then street, for example). It decides only between places the first

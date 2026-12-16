@@ -29,7 +29,7 @@ describe("PackSearchEcho", () => {
     expect(container.querySelector("[data-pack-search-echo]")).not.toBeNull();
     expect(screen.getByText("How your search is read")).toBeTruthy();
     const items = within(screen.getByRole("list")).getAllByRole("listitem").map((li) => li.textContent);
-    expect(items).toEqual(["Kind contains “cafe”", "Name, address or kind does not contain “bar”", "Wheelchair tag is Yes"]);
+    expect(items).toEqual(["Kind contains “cafe”", "Name, address or kind does not contain “bar”", "Accessibility tag is Yes"]);
   });
   it("lists what was left out or changed, apart from what the search asks for", () => {
     echo("cafe tag:yess colour:red");
@@ -50,16 +50,16 @@ describe("PackSearchEcho", () => {
   });
   it("updates as the search changes, and goes away again", () => {
     const { container, rerender } = echo("tag:yes");
-    expect(container.textContent).toContain("Wheelchair tag is Yes");
+    expect(container.textContent).toContain("Accessibility tag is Yes");
     rerender(<PackSearchEcho text="tag:no" locale="en" />);
-    expect(container.textContent).toContain("Wheelchair tag is No");
+    expect(container.textContent).toContain("Accessibility tag is No");
     rerender(<PackSearchEcho text="tag" locale="en" />);
     expect(container.innerHTML).toBe("");
   });
   it("is French in French, with UNKNOWN and no INCONNU", () => {
     const { container } = echo("indication:unknown genre:cafe", "fr");
     expect(plain(container.textContent!)).toContain("Comment votre recherche est comprise");
-    expect(plain(container.textContent!)).toContain("L’indication pour fauteuil roulant est UNKNOWN");
+    expect(plain(container.textContent!)).toContain("L’indication d’accessibilité est UNKNOWN");
     expect(container.textContent).not.toMatch(/inconnu/i);
   });
   it("has no axe violations, in both languages", async () => {

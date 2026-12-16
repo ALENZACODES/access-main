@@ -54,7 +54,7 @@ export function bandsToText(rows: readonly BandRow[], locale: Locale, today: str
   for (const row of rows) {
     out.push(`${bandLabel(row.key, locale)} — ${placeCount(row.total, locale)}`);
     const tags = BAND_TAG_ORDER.map((tag) => `${tagWord(tag, locale)} ${row.byTag[tag]}`).join(", ");
-    out.push(`  ${t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")}${locale === "fr" ? "\u00a0:" : ":"} ${tags}`);
+    out.push(`  ${t(locale, "Accessibility tag", "Indication d’accessibilité")}${locale === "fr" ? "\u00a0:" : ":"} ${tags}`);
     out.push(`  ${t(locale, "Tag reported with a source", "Indication fournie avec une source")}${locale === "fr" ? "\u00a0:" : ":"} ${formatBandShare(reportedBandShare(row), locale)}`);
   }
   out.push("", OSM_CREDIT);

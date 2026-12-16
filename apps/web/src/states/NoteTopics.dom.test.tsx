@@ -56,7 +56,7 @@ describe("what it says", () => {
   it("shows a table of places by word and tag, with headers for every row and column", () => {
     show();
     open();
-    const table = screen.getByRole("table", { name: "Places by word and wheelchair tag" });
+    const table = screen.getByRole("table", { name: "Places by word and accessibility tag" });
     const heads = within(table).getAllByRole("columnheader").map((h) => h.textContent);
     expect(heads).toEqual(["Word group", "Places", "Yes", "Limited", "No", "Designated", "UNKNOWN"]);
     const steps = within(table).getByRole("row", { name: /Steps and stairs/ });
@@ -74,7 +74,7 @@ describe("what it says", () => {
     open();
     expect(titles()).toEqual(["Alpha Cafe", "Beta Library", "Epsilon Shop", "Fleur d’Été", "Gamma Museum", "Hotel Hall", "Iota Grill", "Place with no name (UNKNOWN)"]);
     const beta = items()[1]!;
-    expect(beta.textContent).toContain("Wheelchair tag: Limited");
+    expect(beta.textContent).toContain("Accessibility tag: Limited");
     expect(beta.textContent).toContain("Words used: Steps and stairs; Ramps and slopes; Doors and entrances");
     expect(beta.querySelector("blockquote")!.textContent).toBe("Two steps at the front door; no ramp.");
     expect(within(beta).getByRole("blockquote", { name: "Note, as written in the pack, Beta Library" })).toBeTruthy();
@@ -105,7 +105,7 @@ describe("what it says", () => {
     open();
     const last = items()[7]!;
     expect(last.textContent).toContain("Place with no name (UNKNOWN)");
-    expect(last.textContent).toContain("Wheelchair tag: UNKNOWN");
+    expect(last.textContent).toContain("Accessibility tag: UNKNOWN");
   });
 });
 
@@ -132,12 +132,12 @@ describe("choosing words", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Notes that use all of the chosen words" }));
     expect(titles()).toEqual(["Alpha Cafe", "Fleur d’Été"]);
   });
-  it("narrows by wheelchair tag", () => {
+  it("narrows by accessibility tag", () => {
     show();
     open();
-    choose("Wheelchair tag: Yes");
+    choose("Accessibility tag: Yes");
     expect(titles()).toEqual(["Alpha Cafe", "Hotel Hall", "Iota Grill"]);
-    choose("Wheelchair tag: UNKNOWN");
+    choose("Accessibility tag: UNKNOWN");
     expect(titles()).toEqual(["Alpha Cafe", "Epsilon Shop", "Hotel Hall", "Iota Grill", "Place with no name (UNKNOWN)"]);
   });
   it("can skip notes that only use a word after no, not or without", () => {
@@ -157,7 +157,7 @@ describe("choosing words", () => {
     show();
     open();
     choose("Ramps and slopes (2 places)");
-    choose("Wheelchair tag: No");
+    choose("Accessibility tag: No");
     expect(screen.getByRole("status").textContent).toBe("No note matches the words and tags chosen.");
     expect(screen.queryByRole("list", { name: "Notes" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Save as text (.txt)" })).not.toBeNull();
@@ -167,7 +167,7 @@ describe("choosing words", () => {
     open();
     fireEvent.click(screen.getByRole("radio", { name: "Most different words first" }));
     expect(titles()[0]).toBe("Hotel Hall");
-    fireEvent.click(screen.getByRole("radio", { name: "By wheelchair tag" }));
+    fireEvent.click(screen.getByRole("radio", { name: "By accessibility tag" }));
     expect(titles().slice(0, 3)).toEqual(["Alpha Cafe", "Hotel Hall", "Iota Grill"]);
   });
   it("lists only words some note uses", () => {
@@ -224,7 +224,7 @@ describe("in French", () => {
   it("is French throughout, and the notes themselves are left as written", () => {
     show({ locale: "fr" });
     open("fr");
-    expect(screen.getByRole("table", { name: plain("Lieux par mot et par indication pour fauteuil roulant") })).toBeTruthy();
+    expect(screen.getByRole("table", { name: plain("Lieux par mot et par indication d’accessibilité") })).toBeTruthy();
     expect(screen.getByRole("blockquote", { name: "Note, telle qu’écrite dans le pack, Alpha Cafe" }).textContent).toBe("Ramp at the side entrance. Ring the bell for staff to help.");
     expect(screen.getByRole("button", { name: "Enregistrer en texte (.txt)" })).toBeTruthy();
     expect(screen.getByRole("radio", { name: "Par nom de lieu" })).toBeTruthy();

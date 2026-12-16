@@ -118,11 +118,11 @@ describe("venueNotes and venueNoteText", () => {
     expect(notes.get("a2")!.others).toEqual([{ kind: "main", tag: "yes" }, { kind: "elevator", tag: "yes" }]);
   });
   it("says how many other parts and which, and that each has its own tag", () => {
-    expect(venueNoteText(notes.get("a1")!, "en")).toBe("In the pack with 2 other parts of Alpha Hall (entrance No, elevator Yes). Each part has its own wheelchair tag.");
-    expect(venueNoteText(notes.get("b1")!, "en")).toBe("In the pack with 1 other part of Beta Court (parking Yes). Each part has its own wheelchair tag.");
+    expect(venueNoteText(notes.get("a1")!, "en")).toBe("In the pack with 2 other parts of Alpha Hall (entrance No, elevator Yes). Each part has its own accessibility tag.");
+    expect(venueNoteText(notes.get("b1")!, "en")).toBe("In the pack with 1 other part of Beta Court (parking Yes). Each part has its own accessibility tag.");
   });
   it("is French with agreement", () => {
-    expect(venueNoteText(notes.get("b1")!, "fr")).toBe("Dans le pack avec 1 autre partie de Beta Court (stationnement Oui). Chaque partie a sa propre étiquette fauteuil roulant.");
+    expect(venueNoteText(notes.get("b1")!, "fr")).toBe("Dans le pack avec 1 autre partie de Beta Court (stationnement Oui). Chaque partie a sa propre étiquette d’accessibilité.");
     expect(venueNoteText(notes.get("a1")!, "fr")).toContain("2 autres parties");
   });
   it("passes the copy checks and French typography for every place of generated lists", () => {

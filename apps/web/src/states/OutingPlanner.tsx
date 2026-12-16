@@ -99,7 +99,7 @@ export function OutingPlanner({ places, locale, today, start = null, onSave = sa
             <tr>
               <th scope="col">{t(locale, "Stop", "Arrêt")}</th>
               <th scope="col">{t(locale, "Place", "Lieu")}</th>
-              <th scope="col">{t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")}</th>
+              <th scope="col">{t(locale, "Accessibility tag", "Indication d’accessibilité")}</th>
               <th scope="col">{t(locale, "Straight line from the previous point", "Ligne droite depuis le point précédent")}</th>
               {showTime ? <th scope="col">{t(locale, "At least", "Au moins")}</th> : null}
               <th scope="col">{t(locale, "Total so far", "Total jusqu’ici")}</th>

@@ -67,7 +67,7 @@ export function kindsToText(rows: readonly KindRow[], locale: Locale, today: str
     const heading = row.key === UNKNOWN_KIND ? t(locale, "No kind stated (UNKNOWN)", "Aucun type indiqué (UNKNOWN)") : kindLabel(row);
     out.push(`${heading} — ${placeCount(row.total, locale)}`);
     const tags = KIND_TAG_ORDER.map((tag) => `${tagWord(tag, locale)} ${row.byTag[tag]}`).join(", ");
-    out.push(`  ${t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")}${locale === "fr" ? " :" : ":"} ${tags}`);
+    out.push(`  ${t(locale, "Accessibility tag", "Indication d’accessibilité")}${locale === "fr" ? " :" : ":"} ${tags}`);
     out.push(`  ${t(locale, "Tag reported with a source", "Indication fournie avec une source")}${locale === "fr" ? " :" : ":"} ${formatKindShare(reportedShare(row), locale)}`);
     if (row.stale > 0) out.push(`  ${t(locale, `Source older than a year: ${row.stale}`, `Source datant de plus d’un an\u00a0: ${row.stale}`)}`);
   }

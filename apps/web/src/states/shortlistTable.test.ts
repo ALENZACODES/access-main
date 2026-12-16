@@ -15,14 +15,14 @@ const resolve = (items: unknown[], ids: string[]) => resolveShortlist(ids.map(en
 
 describe("tableHeaders", () => {
   it("has nine columns, and a tenth for distance only when asked", () => {
-    expect(tableHeaders("en", false)).toEqual(["Place", "Wheelchair tag", "Kind", "Address", "Tier", "Retrieved", "Source", "Licence", "Added to list"]);
+    expect(tableHeaders("en", false)).toEqual(["Place", "Accessibility tag", "Kind", "Address", "Tier", "Retrieved", "Source", "Licence", "Added to list"]);
     expect(tableHeaders("en", true).at(-1)).toBe("Distance");
     expect(tableHeaders("en", true)).toHaveLength(10);
   });
   it("is French with the same number of columns", () => {
     expect(tableHeaders("fr", false)).toHaveLength(9);
     expect(tableHeaders("fr", false)[8]).toBe("Ajouté à la liste");
-    expect(tableHeaders("fr", false)[1]).toBe("Indication pour fauteuil roulant");
+    expect(tableHeaders("fr", false)[1]).toBe("Indication d’accessibilité");
     expect(tableHeaders("fr", true).at(-1)).toBe("Distance");
   });
 });
@@ -146,7 +146,7 @@ describe("shortlistToText", () => {
   it("has a block per place with its name, tag, source and credit", () => {
     const text = shortlistToText(resolve(items, ["a", "b"]), "en", TODAY);
     expect(text.startsWith("Shortlisted places\n==================\n\nPlace a\n")).toBe(true);
-    expect(text).toContain("Wheelchair tag as reported: yes");
+    expect(text).toContain("Accessibility tag as reported: yes");
     expect(text).toContain("Name UNKNOWN");
     expect((text.match(/© OpenStreetMap contributors/g) ?? []).length).toBe(2);
   });
@@ -188,7 +188,7 @@ describe("differingColumns and differencesLine", () => {
   });
   it("names the differing columns in the sentence", () => {
     const t = buildShortlistTable(resolve(items, ["a", "b"]), "en", TODAY);
-    expect(differencesLine(t, "en")).toBe("These columns differ between the places: Wheelchair tag, Address.");
+    expect(differencesLine(t, "en")).toBe("These columns differ between the places: Accessibility tag, Address.");
   });
   it("says the places report the same when no column differs", () => {
     const t = buildShortlistTable(resolve(items, ["a", "c"]), "en", TODAY);
@@ -199,7 +199,7 @@ describe("differingColumns and differencesLine", () => {
   });
   it("is French with the colon spaced and clean typography", () => {
     const t = buildShortlistTable(resolve(items, ["a", "b"]), "fr", TODAY);
-    expect(differencesLine(t, "fr")).toBe("Ces colonnes diffèrent d’un lieu à l’autre\u00a0: Indication pour fauteuil roulant, Adresse.");
+    expect(differencesLine(t, "fr")).toBe("Ces colonnes diffèrent d’un lieu à l’autre\u00a0: Indication d’accessibilité, Adresse.");
     expect(lintFrench(differencesLine(t, "fr"))).toEqual([]);
     expect(lintFrench(differencesLine(buildShortlistTable(resolve(items, ["a", "c"]), "fr", TODAY), "fr"))).toEqual([]);
   });

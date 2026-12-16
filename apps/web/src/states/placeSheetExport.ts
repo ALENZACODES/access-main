@@ -73,8 +73,8 @@ export function placeNote(place: PackPlaceRecord, locale: Locale): string {
   const licence = place.provenance ? OPEN_LICENCES[place.provenance.licence] : UNKNOWN;
   return t(
     locale,
-    `Wheelchair tag: ${tag}. Source: ${source}. Licence: ${licence}. This is what the pack reports and not a check of the place.`,
-    `Indication pour fauteuil roulant\u00a0: ${tag}. Source\u00a0: ${source}. Licence\u00a0: ${licence}. Ceci est ce que le pack indique, pas un contrôle du lieu.`,
+    `Accessibility tag: ${tag}. Source: ${source}. Licence: ${licence}. This is what the pack reports and not a check of the place.`,
+    `Indication d’accessibilité\u00a0: ${tag}. Source\u00a0: ${source}. Licence\u00a0: ${licence}. Ceci est ce que le pack indique, pas un contrôle du lieu.`,
   );
 }
 

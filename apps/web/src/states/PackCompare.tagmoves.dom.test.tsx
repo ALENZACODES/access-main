@@ -34,7 +34,7 @@ describe("tag changes inside the comparison", () => {
     choose();
     await waitFor(() => expect(document.querySelector("[data-tag-moves]")).not.toBeNull());
     const region = document.querySelector("[data-tag-moves]") as HTMLElement;
-    expect(within(region).getByText(/^2 places changed their wheelchair tag:/)).toBeTruthy();
+    expect(within(region).getByText(/^2 places changed their accessibility tag:/)).toBeTruthy();
     expect(within(region).getByText("1 place added.")).toBeTruthy();
   });
   it("is not there when only a field other than the tag changed", async () => {

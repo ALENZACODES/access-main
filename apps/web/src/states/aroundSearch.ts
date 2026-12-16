@@ -2,7 +2,7 @@
  * Places around one chosen place of the pack.
  *
  * Given a centre place and a distance, this lists the other places whose map point lies within that
- * straight-line distance, each with its distance, compass direction and the wheelchair tag the pack
+ * straight-line distance, each with its distance, compass direction and the accessibility tag the pack
  * gives it. It is a distance fact, not advice: a place that is near is not thereby reachable, open
  * or suitable. Places with no map point cannot be measured, so they are counted apart, never placed
  * and never guessed. The centre itself is never in its own list, and neither is another record with

@@ -55,8 +55,8 @@ describe("tag counts", () => {
     expect(tagCountsLine({ yes: 0, limited: 0, no: 0, designated: 0, unknown: 0 }, "en")).toBe("");
   });
   it("writes the tag line with French spacing", () => {
-    expect(tagLine("no", "en")).toBe("Wheelchair tag: No");
-    expect(tagLine("unknown", "fr")).toBe(`Indication pour fauteuil roulant${NBSP}: UNKNOWN`);
+    expect(tagLine("no", "en")).toBe("Accessibility tag: No");
+    expect(tagLine("unknown", "fr")).toBe(`Indication d’accessibilité${NBSP}: UNKNOWN`);
   });
 });
 
@@ -72,8 +72,8 @@ describe("lengths and orders", () => {
     expect((["short", "medium", "long"] as const).map((l) => lengthWord(l, "en"))).toEqual(["short", "medium", "long"]);
   });
   it("labels the four orders, and reads any other as the tag order", () => {
-    expect(["name", "longest", "shortest", "tag"].map((o) => orderLabelFor(o, "en"))).toEqual(["By place name", "Longest note first", "Shortest note first", "By wheelchair tag"]);
-    expect(orderLabelFor("anything", "en")).toBe("By wheelchair tag");
+    expect(["name", "longest", "shortest", "tag"].map((o) => orderLabelFor(o, "en"))).toEqual(["By place name", "Longest note first", "Shortest note first", "By accessibility tag"]);
+    expect(orderLabelFor("anything", "en")).toBe("By accessibility tag");
   });
 });
 

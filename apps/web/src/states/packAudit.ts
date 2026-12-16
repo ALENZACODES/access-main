@@ -217,7 +217,7 @@ export function packCoverageLines(c: PackCoverage, locale: Locale): string[] {
   const tags = (Object.keys(TAG_WORD) as (keyof typeof TAG_WORD)[]).map((k) => `${TAG_WORD[k][locale]}: ${c.byTag[k]}`);
   const lines = [
     t(locale, `${c.total} places in the pack.`, `${c.total} lieux dans le pack.`),
-    t(locale, `Wheelchair tag reported with a source: ${share(c.reported, c.total, locale)}.`, `Indication pour fauteuil roulant avec source\u00a0: ${share(c.reported, c.total, locale)}.`),
+    t(locale, `Accessibility tag reported with a source: ${share(c.reported, c.total, locale)}.`, `Indication d’accessibilité avec source\u00a0: ${share(c.reported, c.total, locale)}.`),
     t(locale, `By tag, ${tags.join(", ")}.`, `Par indication, ${tags.join(", ")}.`),
     t(
       locale,

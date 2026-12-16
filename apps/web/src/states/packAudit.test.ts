@@ -173,7 +173,7 @@ describe("packCoverageLines", () => {
   it("reads in English", () => {
     const text = packCoverageLines(c, "en").join("\n");
     expect(text).toContain("2 places in the pack.");
-    expect(text).toContain("Wheelchair tag reported with a source: 1 / 2 (50%).");
+    expect(text).toContain("Accessibility tag reported with a source: 1 / 2 (50%).");
     expect(text).toContain("By tag, yes: 1, limited: 0, no: 0, designated: 0, UNKNOWN: 1.");
     expect(text).toContain("Most recent retrieval: 13 November 2026.");
     expect(text).toContain("1 may be out of date.");

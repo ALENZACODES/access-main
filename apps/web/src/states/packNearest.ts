@@ -1,5 +1,5 @@
 /**
- * The nearest place for each wheelchair tag, measured in a straight line from the point typed.
+ * The nearest place for each accessibility tag, measured in a straight line from the point typed.
  *
  * This is a plain fact about the places shown: for each tag, which one lies closest. It does not
  * say that place is good, suitable or reachable, and a tag with no place shown has no nearest.

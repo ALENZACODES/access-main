@@ -29,7 +29,7 @@ test.beforeEach(async ({ page }) => {
 test("home shows the prototype, the build, and a skip link", { annotation: { type: "check", description: "D25-build" } }, async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "the App" })).toBeVisible();
-  await expect(page.getByRole("note").filter({ hasText: "Prototype. Every record is unverified" })).toBeVisible();
+  await expect(page.getByRole("note").filter({ hasText: "Beta. Every record is unverified" })).toBeVisible();
   await expect(page.getByText("No organisation has endorsed the App.").first()).toBeVisible();
   await expect(page.getByText(`Build ${process.env.VITE_BUILD_ID || "e2e"}`).first()).toBeVisible();
   await page.keyboard.press("Tab");

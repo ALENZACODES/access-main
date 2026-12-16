@@ -36,7 +36,7 @@ export function tagMovesToCsv(moves: TagMoves, opts: CsvOptions = {}): string {
 }
 
 export function tagMovesToText(moves: TagMoves, locale: Locale, today: string): string {
-  const title = t(locale, "How wheelchair tags changed", "Comment les indications pour fauteuil roulant ont changé");
+  const title = t(locale, "How accessibility tags changed", "Comment les indications d’accessibilité ont changé");
   const out: string[] = [title, "=".repeat(title.length), t(locale, `Date: ${today}`, `Date\u00a0: ${today}`), tagMovesLine(moves, locale)];
   const extra = addedRemovedLine(moves, locale);
   if (extra) out.push(extra);

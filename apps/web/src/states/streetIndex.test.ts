@@ -57,7 +57,7 @@ describe("buildStreetIndex", () => {
     expect(e.unit).toBe("Unit 2");
     expect(e.address).toBe("Unit 2, 100 Yonge St");
   });
-  it("counts the wheelchair tags on each street, UNKNOWN included", () => {
+  it("counts the accessibility tags on each street, UNKNOWN included", () => {
     const yonge = d.groups.find((g) => g.key === "yonge street")!;
     expect(yonge.tagCounts).toEqual({ yes: 1, limited: 1, no: 0, designated: 0, unknown: 2 });
     expect(yonge.unknownCount).toBe(2);
@@ -185,13 +185,13 @@ describe("streetGroupLine", () => {
   const d = buildStreetIndex(list, "en", "name");
   const yonge = d.groups.find((g) => g.key === "yonge street")!;
   it("names the street, the number of places and how many have the tag UNKNOWN", () => {
-    expect(streetGroupLine(yonge, "en")).toBe("Yonge Street: 4 places, 2 with the wheelchair tag UNKNOWN");
+    expect(streetGroupLine(yonge, "en")).toBe("Yonge Street: 4 places, 2 with the accessibility tag UNKNOWN");
   });
   it("leaves out the UNKNOWN part when there is none, and uses the singular", () => {
     expect(streetGroupLine(d.groups.find((g) => g.key === "dundas square")!, "en")).toBe("Dundas Square: 1 place");
   });
   it("spaces the French colon", () => {
-    expect(streetGroupLine(yonge, "fr")).toBe("Yonge Street\u00a0: 4 lieux, 2 avec l’étiquette fauteuil roulant UNKNOWN");
+    expect(streetGroupLine(yonge, "fr")).toBe("Yonge Street\u00a0: 4 lieux, 2 avec l’étiquette d’accessibilité UNKNOWN");
   });
 });
 

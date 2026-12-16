@@ -5,73 +5,73 @@
       "repo": "ALENZACODES/access-tools",
       "package": "employment",
       "alias": "@access-tools/employment",
-      "commit": "6f35cecd184fc6e87b44930e2bb67ae7b1574f44"
+      "commit": "dbe23aedff20609ed69d2e19a1f263378e8af21a"
     },
     {
       "repo": "ALENZACODES/access-tools",
       "package": "housing",
       "alias": "@access-tools/housing",
-      "commit": "6f35cecd184fc6e87b44930e2bb67ae7b1574f44"
+      "commit": "dbe23aedff20609ed69d2e19a1f263378e8af21a"
     },
     {
       "repo": "ALENZACODES/access-tools",
       "package": "safety",
       "alias": "@access-tools/safety",
-      "commit": "6f35cecd184fc6e87b44930e2bb67ae7b1574f44"
+      "commit": "dbe23aedff20609ed69d2e19a1f263378e8af21a"
     },
     {
       "repo": "ALENZACODES/access-tools",
       "package": "timing",
       "alias": "@access-tools/timing",
-      "commit": "6f35cecd184fc6e87b44930e2bb67ae7b1574f44"
+      "commit": "dbe23aedff20609ed69d2e19a1f263378e8af21a"
     },
     {
       "repo": "ALENZACODES/access-tools",
       "package": "diary",
       "alias": "@access-tools/diary",
-      "commit": "6f35cecd184fc6e87b44930e2bb67ae7b1574f44"
+      "commit": "dbe23aedff20609ed69d2e19a1f263378e8af21a"
     },
     {
       "repo": "ALENZACODES/access-tools",
       "package": "auditors",
       "alias": "@access-tools/auditors",
-      "commit": "6f35cecd184fc6e87b44930e2bb67ae7b1574f44"
+      "commit": "dbe23aedff20609ed69d2e19a1f263378e8af21a"
     },
     {
       "repo": "ALENZACODES/access-tools",
       "package": "handoff",
       "alias": "@access-tools/handoff",
-      "commit": "6f35cecd184fc6e87b44930e2bb67ae7b1574f44"
+      "commit": "dbe23aedff20609ed69d2e19a1f263378e8af21a"
     },
     {
       "repo": "ALENZACODES/access-help",
       "package": "peers",
       "alias": "@access/peers",
-      "commit": "6ae6038f4f35f6eb11cdeb60a5c71c398ee02e5d"
+      "commit": "2d7928e0c207dc32540d44bdf561b2f1b2006ffa"
     },
     {
       "repo": "ALENZACODES/access-help",
       "package": "event-access",
       "alias": "@access/event-access",
-      "commit": "6ae6038f4f35f6eb11cdeb60a5c71c398ee02e5d"
+      "commit": "2d7928e0c207dc32540d44bdf561b2f1b2006ffa"
     },
     {
       "repo": "ALENZACODES/access-help",
       "package": "outings",
       "alias": "@access/outings",
-      "commit": "6ae6038f4f35f6eb11cdeb60a5c71c398ee02e5d"
+      "commit": "2d7928e0c207dc32540d44bdf561b2f1b2006ffa"
     },
     {
       "repo": "ALENZACODES/access-maps",
       "package": "conditions",
       "alias": "@access-maps/conditions",
-      "commit": "4274cd0c12d6cdd8061a08f1dedc2af744263234"
+      "commit": "75350b3a2fbb34eed4b544af754be4a90ebbd76f"
     },
     {
       "repo": "ALENZACODES/access-tools",
       "package": "games",
       "alias": "@hub/games",
-      "commit": "6f35cecd184fc6e87b44930e2bb67ae7b1574f44"
+      "commit": "dbe23aedff20609ed69d2e19a1f263378e8af21a"
     }
   ]
 }

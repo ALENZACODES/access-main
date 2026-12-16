@@ -35,7 +35,7 @@ describe("PackReport content", () => {
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["About the saved places"]);
     expect(screen.getByText(/No problem found in 2 entries\./)).toBeTruthy();
     expect(screen.getByText("2 places in the pack.")).toBeTruthy();
-    expect(screen.getByText(/Wheelchair tag reported with a source: 2 \/ 2 \(100%\)/)).toBeTruthy();
+    expect(screen.getByText(/Accessibility tag reported with a source: 2 \/ 2 \(100%\)/)).toBeTruthy();
   });
   it("marks the section with its level", () => {
     const { container, rerender } = show([place("a")]);

@@ -3,7 +3,7 @@
  * person, to see whether what the pack says matches what they find. The choice is made from the
  * seed alone, so the same places and seed give the same list on any device.
  *
- * With "balanced" on, the list takes places in turn from each wheelchair tag the pack reports, so
+ * With "balanced" on, the list takes places in turn from each accessibility tag the pack reports, so
  * a rare tag such as "no" is not crowded out by a common one. That is a way to spread the looking,
  * not a statistical sample, and the App never says it represents the whole pack.
  */

@@ -45,7 +45,7 @@ describe("the order table", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Street, then number" }));
     expect([...screen.getByRole("table").querySelectorAll("thead th")].at(-1)!.textContent).toBe("Street and number");
     expect(rows()).toEqual([["1", "Bravo", "5 Dundas Street East"], ["2", "Alpha", "20 Dundas Street East"], ["3", "UNKNOWN", "UNKNOWN"]]);
-    fireEvent.click(screen.getByRole("radio", { name: "Wheelchair tag" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Accessibility tag" }));
     expect(rows().map((r) => r[2])).toEqual(["Yes", "No", "UNKNOWN"]);
     fireEvent.click(screen.getByRole("radio", { name: "Record retrieved, newest first" }));
     expect(rows().map((r) => r[2])).toEqual(["1 March 2026", "1 January 2026", "UNKNOWN"]);

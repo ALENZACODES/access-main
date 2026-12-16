@@ -62,7 +62,7 @@ describe("buildTopicIndex", () => {
     expect(row("help")).toEqual({ places: 2, mentions: 5, negatedOnly: 0 });
     expect(row("seating")).toEqual({ places: 0, mentions: 0, negatedOnly: 0 });
   });
-  it("counts places by topic and wheelchair tag, with UNKNOWN as its own column", () => {
+  it("counts places by topic and accessibility tag, with UNKNOWN as its own column", () => {
     expect(index.tagTable.steps).toEqual({ yes: 0, limited: 1, no: 1, designated: 1, unknown: 0 });
     expect(index.tagTable.washroom).toEqual({ yes: 1, limited: 0, no: 0, designated: 0, unknown: 1 });
     expect(index.tagTable.seating).toEqual({ yes: 0, limited: 0, no: 0, designated: 0, unknown: 0 });

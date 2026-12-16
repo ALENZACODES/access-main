@@ -103,7 +103,7 @@ describe("StreetIndex", () => {
     open();
     fireEvent.click(streetButtons()[0]!);
     expect(streetButtons()[0]!.getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByRole("heading", { level: 3, name: "Yonge Street: 2 places, 1 with the wheelchair tag UNKNOWN" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 3, name: "Yonge Street: 2 places, 1 with the accessibility tag UNKNOWN" })).toBeTruthy();
     const detail = screen.getByRole("table", { name: "Listed places on Yonge Street, by house number" });
     expect(within(detail).getAllByRole("rowheader").map((h) => h.textContent)).toEqual(["Place a", "Place b"]);
     expect(within(detail).getAllByRole("cell").map((c) => c.textContent)).toContain("279 Yonge St");

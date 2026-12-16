@@ -17,7 +17,7 @@ describe("gapMatrixToCsv", () => {
     expect(csv.endsWith("\r\n")).toBe(true);
   });
   it("has the header the table has, plus a count", () => {
-    expect(rows(csv)[0]).toBe("Place,Id,Name,Wheelchair tag,Kind,Address,Map point,Source,Licence,Retrieved,Tier,Details given");
+    expect(rows(csv)[0]).toBe("Place,Id,Name,Accessibility tag,Kind,Address,Map point,Source,Licence,Retrieved,Tier,Details given");
   });
   it("writes Given or UNKNOWN for each detail and the count", () => {
     expect(rows(csv)[1]).toBe("Place a,a,Given,Given,Given,Given,Given,Given,Given,Given,Given,9");
@@ -38,7 +38,7 @@ describe("gapMatrixToCsv", () => {
   });
   it("is French in French, with the French file name", () => {
     const fr = gapMatrixToCsv(buildGapMatrix([place("a"), place("b")], "fr", TODAY), "fr");
-    expect(rows(fr)[0]).toBe("Lieu,Identifiant,Nom,Indication pour fauteuil roulant,Type,Adresse,Point de carte,Source,Licence,Consulté,Niveau,Détails donnés");
+    expect(rows(fr)[0]).toBe("Lieu,Identifiant,Nom,Indication d’accessibilité,Type,Adresse,Point de carte,Source,Licence,Consulté,Niveau,Détails donnés");
     expect(GAP_CSV_FILENAMES).toEqual({ en: "place-gaps.csv", fr: "lacunes-des-lieux.csv" });
   });
   it("is just the header for no places", () => {

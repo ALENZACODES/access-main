@@ -94,7 +94,7 @@ describe("findDuplicates", () => {
     expect(findDuplicates([twin("a")]).strictness).toBe("balanced");
     expect(findDuplicates([twin("a")], "loose").strictness).toBe("loose");
   });
-  it("reports when two members give different wheelchair tags, not when one is unknown", () => {
+  it("reports when two members give different accessibility tags, not when one is unknown", () => {
     const differ = findDuplicates([twin("a", { wheelchair: "yes" }), twin("b", { wheelchair: "no" })]);
     expect(differ.groups[0]!.tagsDiffer).toBe(true);
     expect(differ.groups[0]!.tags).toEqual(["yes", "no"]);

@@ -78,7 +78,7 @@ export function StreetIndex({ places, locale, onSave = saveTextFile, onAdd }: Pr
                   <tr>
                     <th scope="col">{t(locale, "Street", "Rue")}</th>
                     <th scope="col">{t(locale, "Places", "Lieux")}</th>
-                    <th scope="col">{t(locale, "Wheelchair tag UNKNOWN", "Étiquette fauteuil roulant UNKNOWN")}</th>
+                    <th scope="col">{t(locale, "Accessibility tag UNKNOWN", "Étiquette d’accessibilité UNKNOWN")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -108,7 +108,7 @@ export function StreetIndex({ places, locale, onSave = saveTextFile, onAdd }: Pr
                     <tr>
                       <th scope="col">{t(locale, "Number", "Numéro")}</th>
                       <th scope="col">{t(locale, "Place", "Lieu")}</th>
-                      <th scope="col">{t(locale, "Wheelchair tag", "Étiquette fauteuil roulant")}</th>
+                      <th scope="col">{t(locale, "Accessibility tag", "Étiquette d’accessibilité")}</th>
                       <th scope="col">{t(locale, "Address as given", "Adresse telle que donnée")}</th>
                     </tr>
                   </thead>

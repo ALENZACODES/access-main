@@ -1,6 +1,6 @@
 # Tags and notes side by side
 
-A closed section of the pack places page. It lists the places whose wheelchair tag and note can be read in
+A closed section of the pack places page. It lists the places whose accessibility tag and note can be read in
 different directions at first sight, with the note as the pack wrote it and the words that put it on the list
 marked. It is a list of places to read, not of mistakes: a note may well explain its tag.
 

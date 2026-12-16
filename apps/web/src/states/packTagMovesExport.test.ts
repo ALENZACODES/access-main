@@ -72,10 +72,10 @@ describe("tagMovesToCsv", () => {
 describe("tagMovesToText", () => {
   it("starts with the title, an underline of the same length, the date and the summary", () => {
     const lines = tagMovesToText(moves(), "en", TODAY).split("\n");
-    expect(lines[0]).toBe("How wheelchair tags changed");
+    expect(lines[0]).toBe("How accessibility tags changed");
     expect(lines[1]).toBe("=".repeat(lines[0]!.length));
     expect(lines[2]).toBe("Date: 2026-11-19");
-    expect(lines[3]).toMatch(/^3 places changed their wheelchair tag:/);
+    expect(lines[3]).toMatch(/^3 places changed their accessibility tag:/);
   });
   it("says how many were added and no longer listed, and that a move is not a rating", () => {
     const text = tagMovesToText(moves(), "en", TODAY);
@@ -112,7 +112,7 @@ describe("tagMovesToText", () => {
   });
   it("still says what it found when no tag moved", () => {
     const text = tagMovesToText(buildTagMoves(diffPacks([before("a", "yes")], [now("a", "yes")])), "en", TODAY);
-    expect(text).toContain("No wheelchair tag changed in the places found in both.");
+    expect(text).toContain("No accessibility tag changed in the places found in both.");
   });
 });
 

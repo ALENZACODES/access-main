@@ -12,7 +12,7 @@ export interface RepeatStats {
   readonly largest: number;
   /** For each reason, the number of groups with at least one pair that has it. */
   readonly byReason: Readonly<Record<DuplicateReason, number>>;
-  /** Groups whose members report different wheelchair tags. */
+  /** Groups whose members report different accessibility tags. */
   readonly tagDisagreements: number;
   /** Mean of the groups' best scores, to two places; null when there are none. */
   readonly meanTopScore: number | null;

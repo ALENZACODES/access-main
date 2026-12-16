@@ -41,7 +41,7 @@ describe("the shared-name tool on the places list", () => {
     show(small);
     open();
     expect(screen.getByRole("heading", { level: 4, name: "Corner Cafe: 2 places" })).toBeTruthy();
-    expect(screen.getByText(/The wheelchair tags differ: Yes 1, No 1\./)).toBeTruthy();
+    expect(screen.getByText(/The accessibility tags differ: Yes 1, No 1\./)).toBeTruthy();
   });
   it("follows the search: with one place left the tool goes away, and comes back with its choices kept", () => {
     show(small);

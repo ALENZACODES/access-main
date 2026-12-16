@@ -30,13 +30,13 @@ describe("venuesToText", () => {
     expect(text).toContain("\nHall: 3 parts\n- Main place: Hall — Yes — starting point\n- Entrance: Hall Entrance — No — 56\u00a0m\n");
   });
   it("lists the parts by kind and tag before the venues", () => {
-    expect(text).toContain("\nParts by kind and wheelchair tag\n- Main place: Yes 1\n- Entrance: No 1\n- Elevator: UNKNOWN 1\n\nHall: 3 parts");
+    expect(text).toContain("\nParts by kind and accessibility tag\n- Main place: Yes 1\n- Entrance: No 1\n- Elevator: UNKNOWN 1\n\nHall: 3 parts");
   });
   it("leaves the kind table out when no venue is written", () => {
-    expect(venuesToText(d, "en", [])).not.toContain("Parts by kind and wheelchair tag");
+    expect(venuesToText(d, "en", [])).not.toContain("Parts by kind and accessibility tag");
   });
   it("writes the kind table in French with spaced colons", () => {
-    expect(venuesToText(d, "fr")).toContain("Parties par type et étiquette fauteuil roulant\n- Lieu principal\u00a0: Oui 1\n");
+    expect(venuesToText(d, "fr")).toContain("Parties par type et étiquette d’accessibilité\n- Lieu principal\u00a0: Oui 1\n");
   });
   it("says a part joined by name only is, and writes UNKNOWN for its tag and distance", () => {
     expect(text).toContain("- Elevator: Hall Elevator — UNKNOWN — UNKNOWN (joined by name only)\n");
@@ -73,7 +73,7 @@ describe("venuesToCsv", () => {
   const csv = venuesToCsv(d, "en");
   it("begins with a byte order mark and a header, and ends with CRLF", () => {
     expect(csv.charCodeAt(0)).toBe(0xfeff);
-    expect(rows(csv)[0]).toBe("Venue,Part,Place,Place id,Wheelchair tag,Metres from the first part,Joined by");
+    expect(rows(csv)[0]).toBe("Venue,Part,Place,Place id,Accessibility tag,Metres from the first part,Joined by");
     expect(csv.endsWith("\r\n")).toBe(true);
   });
   it("has one row for each part of each venue", () => {
@@ -87,7 +87,7 @@ describe("venuesToCsv", () => {
   });
   it("is French with the French header and words", () => {
     const fr = venuesToCsv(d, "fr");
-    expect(rows(fr)[0]).toBe("Lieu,Partie,Nom,Identifiant du lieu,Étiquette fauteuil roulant,Mètres depuis la première partie,Regroupé par");
+    expect(rows(fr)[0]).toBe("Lieu,Partie,Nom,Identifiant du lieu,Étiquette d’accessibilité,Mètres depuis la première partie,Regroupé par");
     expect(fr).toContain("Lieu principal");
     expect(fr).toContain("nom seulement");
     expect(fr).not.toMatch(/INCONN/i);

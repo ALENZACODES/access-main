@@ -1,5 +1,5 @@
 /**
- * Places whose wheelchair tag and note can be read in different directions at first sight. Three plain
+ * Places whose accessibility tag and note can be read in different directions at first sight. Three plain
  * readings, written out so nothing is hidden:
  *
  *   yes-steps      tag Yes or Designated, and the note uses a steps word (not after "no", not "step-free")

@@ -32,7 +32,7 @@ export function sheetTitle(count: number, locale: Locale): string {
 
 export function sheetIntro(seed: string, balanced: boolean, locale: Locale): string {
   const how = balanced
-    ? t(locale, "taken in turn from each wheelchair tag the pack reports", "prises à tour de rôle parmi chaque étiquette de fauteuil roulant du jeu de lieux")
+    ? t(locale, "taken in turn from each accessibility tag the pack reports", "prises à tour de rôle parmi chaque étiquette d’accessibilité du jeu de lieux")
     : t(locale, "drawn at random", "tirées au hasard");
   return t(
     locale,

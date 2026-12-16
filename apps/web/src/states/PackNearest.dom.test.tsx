@@ -38,9 +38,9 @@ describe("when it shows", () => {
 describe("the table", () => {
   it("has a caption and one row per tag", () => {
     show();
-    const table = screen.getByRole("table", { name: "Closest place by wheelchair tag" });
+    const table = screen.getByRole("table", { name: "Closest place by accessibility tag" });
     expect(within(table).getAllByRole("rowheader").map((h) => h.textContent)).toEqual(["Yes", "Limited", "No", "Designated", "UNKNOWN"]);
-    expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Wheelchair tag", "Places", "Closest place", "Distance"]);
+    expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Accessibility tag", "Places", "Closest place", "Distance"]);
   });
   it("names the closest place and its rounded distance", () => {
     show();

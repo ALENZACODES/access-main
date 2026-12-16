@@ -213,19 +213,19 @@ describe("labels", () => {
 
 describe("tagMovesLine", () => {
   it("says no tag changed when none did", () => {
-    expect(tagMovesLine(buildTagMoves(diff([before("a", "yes")], [now("a", "yes")])), "en")).toBe("No wheelchair tag changed in the places found in both.");
+    expect(tagMovesLine(buildTagMoves(diff([before("a", "yes")], [now("a", "yes")])), "en")).toBe("No accessibility tag changed in the places found in both.");
   });
   it("says how many changed and in which way, leaving out the ways with none", () => {
     const m = buildTagMoves(diff([before("a", "unknown"), before("b", "unknown"), before("c", "yes")], [now("a", "yes"), now("b", "no"), now("c", undefined)]));
-    expect(tagMovesLine(m, "en")).toBe("3 places changed their wheelchair tag: 2 from UNKNOWN to a reported tag; 1 from a reported tag to UNKNOWN.");
+    expect(tagMovesLine(m, "en")).toBe("3 places changed their accessibility tag: 2 from UNKNOWN to a reported tag; 1 from a reported tag to UNKNOWN.");
   });
   it("is singular for one place", () => {
     const m = buildTagMoves(diff([before("a", "yes")], [now("a", "no")]));
-    expect(tagMovesLine(m, "en")).toBe("1 place changed its wheelchair tag: 1 from one reported tag to another.");
+    expect(tagMovesLine(m, "en")).toBe("1 place changed its accessibility tag: 1 from one reported tag to another.");
   });
   it("sets French with a no-break space before the colon and a thin space before the semicolon", () => {
     const m = buildTagMoves(diff([before("a", "unknown"), before("c", "yes")], [now("a", "yes"), now("c", undefined)]));
-    expect(tagMovesLine(m, "fr")).toBe("2 lieux ont changé d’indication pour fauteuil roulant\u00a0: 1 de UNKNOWN à une indication fournie\u202f; 1 d’une indication fournie à UNKNOWN.");
+    expect(tagMovesLine(m, "fr")).toBe("2 lieux ont changé d’indication d’accessibilité\u00a0: 1 de UNKNOWN à une indication fournie\u202f; 1 d’une indication fournie à UNKNOWN.");
   });
   it("uses the French singular for one place", () => {
     const m = buildTagMoves(diff([before("a", "yes")], [now("a", "no")]));

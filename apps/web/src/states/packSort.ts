@@ -1,6 +1,6 @@
 /**
  * The order of the places list. Eight orders, each one a plain rule on a field the pack states:
- * name, kind, street, wheelchair tag, or the date the record was retrieved. None of them is a
+ * name, kind, street, accessibility tag, or the date the record was retrieved. None of them is a
  * ranking. A place whose pack record does not state the field is always last, in either direction,
  * and is never given a guessed value. Ties are broken by name and then id, so the order never
  * changes between renders and never depends on the order the pack was written in.

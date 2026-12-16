@@ -34,7 +34,7 @@ describe("PackPlaces cards for places that are parts of a venue", () => {
   it("tells the card of each part about the other parts, without saying the tags carry over", () => {
     show(small);
     const card = screen.getByRole("heading", { level: 3, name: "Alpha Hall" }).closest("li")!;
-    expect(within(card).getByText("In the pack with 1 other part of Alpha Hall (entrance No). Each part has its own wheelchair tag.")).toBeTruthy();
+    expect(within(card).getByText("In the pack with 1 other part of Alpha Hall (entrance No). Each part has its own accessibility tag.")).toBeTruthy();
     const other = screen.getByRole("heading", { level: 3, name: "Alpha Hall Entrance" }).closest("li")!;
     expect(within(other).getByText(/In the pack with 1 other part of Alpha Hall \(main place Yes\)/)).toBeTruthy();
   });
@@ -76,7 +76,7 @@ describe("PackPlaces with venue groups", () => {
   it("writes nothing to this device", () => {
     show(small);
     fireEvent.click(toggle());
-    fireEvent.click(screen.getByRole("checkbox", { name: /different wheelchair tags/ }));
+    fireEvent.click(screen.getByRole("checkbox", { name: /different accessibility tags/ }));
     expect(localStorage.length).toBe(0);
   });
   it("groups the shipped Sankofa Square places by name and gives each part's tag as the pack states it", () => {

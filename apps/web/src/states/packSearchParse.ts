@@ -4,7 +4,7 @@
  *
  *   "main street"      words in that order          -bar        leaves out places that match
  *   cafe OR bar        either one (OR / OU, capitals) kind:cafe   one field only
- *   tag:yes            a wheelchair tag value        has:note    the place has that detail
+ *   tag:yes            an accessibility tag value        has:note    the place has that detail
  *   no:address         the place has not            note:ramp   words in the note
  *
  * Field words come in English and French (nom, adresse, rue, genre, indication, avec, sans). Something that

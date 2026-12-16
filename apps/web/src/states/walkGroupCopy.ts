@@ -17,8 +17,8 @@ export const wgToggle = (open: boolean, l: Locale) => (open ? t(l, "Hide the pla
 export const wgIntro = (l: Locale) =>
   t(
     l,
-    "Places are grouped when they are within the chosen distance of each other in a straight line, joined end to end. A group is not a route. The way between two places may be longer, and nothing here says it can be used with a wheelchair.",
-    "Les lieux sont regroupés quand ils sont à moins de la distance choisie les uns des autres, en ligne droite, de proche en proche. Un groupe n’est pas un itinéraire. Le trajet entre deux lieux peut être plus long, et rien ici n’indique qu’il est praticable en fauteuil roulant.",
+    "Places are grouped when they are within the chosen distance of each other in a straight line, joined end to end. A group is not a route. The way between two places may be longer, and nothing here says it can be used with a mobility device.",
+    "Les lieux sont regroupés quand ils sont à moins de la distance choisie les uns des autres, en ligne droite, de proche en proche. Un groupe n’est pas un itinéraire. Le trajet entre deux lieux peut être plus long, et rien ici n’indique qu’il est praticable en fauteuil.",
   );
 export const wgDistanceGroup = (l: Locale) => t(l, "Distance between places", "Distance entre les lieux");
 export const wgDistanceLabel = (d: WalkDistance, l: Locale) => t(l, `Within ${formatPackDistance(d, l)}`, `À moins de ${formatPackDistance(d, l)}`);
@@ -94,7 +94,7 @@ export const wgLinksLine = (names: readonly string[], distanceM: number, l: Loca
 export const wgApartLine = (name: string, metres: number, l: Locale) =>
   t(l, `${name} is the furthest from its nearest neighbour in the group, ${formatPackDistance(metres, l)}.`, `${name} est le plus éloigné de son voisin le plus proche dans le groupe, à ${formatPackDistance(metres, l)}.`);
 export const wgUnknownLine = (n: number, l: Locale) =>
-  t(l, `${n} ${n === 1 ? "place here has" : "places here have"} no wheelchair tag (UNKNOWN).`, `${n} lieu${n > 1 ? "x" : ""} ${n > 1 ? "n’ont" : "n’a"} pas de balise d’accès en fauteuil roulant (UNKNOWN).`);
+  t(l, `${n} ${n === 1 ? "place here has" : "places here have"} no accessibility tag (UNKNOWN).`, `${n} lieu${n > 1 ? "x" : ""} ${n > 1 ? "n’ont" : "n’a"} pas de balise d’accessibilité (UNKNOWN).`);
 
 export const wgSweepHeading = (l: Locale) => t(l, "How the distance changes the groups", "Effet de la distance sur les groupes");
 export const wgSweepCaption = (l: Locale) => t(l, "The same places grouped at each distance", "Les mêmes lieux regroupés à chaque distance");

@@ -55,7 +55,7 @@ describe("AroundPlace by keyboard", () => {
     mount();
     press(screen.getByRole("button", { name: "Show places around a place" }), "Enter");
     fireEvent.change(screen.getByLabelText("Place to look around"), { target: { value: "centre" } });
-    const box = screen.getByRole("checkbox", { name: "Wheelchair tag: Limited" });
+    const box = screen.getByRole("checkbox", { name: "Accessibility tag: Limited" });
     box.focus();
     fireEvent.click(box);
     expect(screen.getByText(/1 shown after your filters/)).toBeTruthy();

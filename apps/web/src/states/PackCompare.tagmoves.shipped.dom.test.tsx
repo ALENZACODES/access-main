@@ -13,7 +13,7 @@ const axeRules = { rules: { region: { enabled: false }, "color-contrast": { enab
 const shipped = (JSON.parse(contentText) as { places: Record<string, unknown>[] }).places;
 const csvOf = (items: unknown[]) => packPlacesToCsv(readExportRecords(items).records, { bom: true });
 
-/** The shipped pack with the wheelchair tag of every nth place turned to another value. */
+/** The shipped pack with the accessibility tag of every nth place turned to another value. */
 const retagged = (every: number): Record<string, unknown>[] =>
   shipped.map((p, i) => (i % every === 0 ? { ...p, wheelchair: p.wheelchair === "yes" ? "no" : "yes" } : p));
 
@@ -38,7 +38,7 @@ describe("tag changes against the shipped Toronto pack", () => {
     const turned = shipped.filter((_, i) => i % 7 === 0).length;
     open(retagged(7));
     await waitFor(() => expect(region()).not.toBeNull());
-    expect(within(region()!).getByText(new RegExp(`^${turned} places? ${turned === 1 ? "changed its" : "changed their"} wheelchair tag`))).toBeTruthy();
+    expect(within(region()!).getByText(new RegExp(`^${turned} places? ${turned === 1 ? "changed its" : "changed their"} accessibility tag`))).toBeTruthy();
   });
   it("puts the places now tagged yes in the no-to-yes cell, since the earlier file had them as no", async () => {
     open(retagged(5));
@@ -59,7 +59,7 @@ describe("tag changes against the shipped Toronto pack", () => {
     open(shipped.slice(3));
     await waitFor(() => expect(region()).not.toBeNull());
     expect(within(region()!).getByText("3 places added.")).toBeTruthy();
-    expect(region()!.textContent).not.toMatch(/changed their wheelchair tag/);
+    expect(region()!.textContent).not.toMatch(/changed their accessibility tag/);
   });
   it("shows places no longer listed when the earlier file has extra ones", async () => {
     const extra = [{ ...shipped[0]!, id: "extra-1" }, { ...shipped[0]!, id: "extra-2" }];

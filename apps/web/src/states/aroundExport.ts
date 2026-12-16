@@ -62,7 +62,7 @@ export function aroundListToText(result: Ok, shown: readonly AroundMember[], fil
   shown.forEach((m, i) => {
     lines.push(`${i + 1}. ${memberName(m, locale)}`);
     lines.push(`   ${t(locale, "Distance and direction", "Distance et direction")}${colon(locale)}${distanceAndDirection(m.metres, m.direction, locale)}${m.direction === null ? "" : ` (${compassShort(m.direction, locale)})`}`);
-    lines.push(`   ${t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")}${colon(locale)}${tagWord(m.tag, locale)}`);
+    lines.push(`   ${t(locale, "Accessibility tag", "Indication d’accessibilité")}${colon(locale)}${tagWord(m.tag, locale)}`);
     if (m.category !== null) lines.push(`   ${t(locale, "Kind", "Genre")}${colon(locale)}${m.category.replace(/_/g, " ")}`);
     if (m.address !== null) lines.push(`   ${t(locale, "Address", "Adresse")}${colon(locale)}${m.address}`);
   });

@@ -5,8 +5,8 @@ import type { RepeatStats } from "./repeatStats";
 import type { Locale } from "./stateCopy";
 import { t } from "./typography";
 
-const FIELDS_EN: Record<RepeatField, string> = { name: "Name", address: "Address", kind: "Kind", tag: "Wheelchair tag", position: "Position", source: "Source", retrieved: "Retrieved on", note: "Note" };
-const FIELDS_FR: Record<RepeatField, string> = { name: "Nom", address: "Adresse", kind: "Type", tag: "Balise d’accès en fauteuil roulant", position: "Position", source: "Source", retrieved: "Consulté le", note: "Note" };
+const FIELDS_EN: Record<RepeatField, string> = { name: "Name", address: "Address", kind: "Kind", tag: "Accessibility tag", position: "Position", source: "Source", retrieved: "Retrieved on", note: "Note" };
+const FIELDS_FR: Record<RepeatField, string> = { name: "Nom", address: "Adresse", kind: "Type", tag: "Balise d’accessibilité", position: "Position", source: "Source", retrieved: "Consulté le", note: "Note" };
 export const repeatFieldLabel = (f: RepeatField, l: Locale) => (l === "fr" ? FIELDS_FR[f] : FIELDS_EN[f]);
 
 const STATES_EN: Record<FieldState, string> = { same: "Same", differs: "Differs", partial: "Given by some only", none: "Not given" };

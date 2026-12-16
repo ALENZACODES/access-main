@@ -202,7 +202,7 @@ const DEFS = {
     fr: "Ces lieux proviennent du pack hors ligne de cet appareil. Chacun montre ce que les contributeurs d’OpenStreetMap ont indiqué et la date de consultation. Une indication est un signalement, pas une mesure.",
   },
   "pack.search": { en: "Search by name, address or kind", fr: "Rechercher par nom, adresse ou type" },
-  "pack.tagLabel": { en: "Wheelchair tag", fr: "Indication pour fauteuil roulant" },
+  "pack.tagLabel": { en: "Accessibility tag", fr: "Indication d’accessibilité" },
   "pack.tag.any": { en: "Any", fr: "Toutes" },
   "pack.tag.yes": { en: "Yes", fr: "Oui" },
   "pack.tag.limited": { en: "Limited", fr: "Limité" },
@@ -211,12 +211,12 @@ const DEFS = {
   "pack.tag.unknown": { en: "UNKNOWN", fr: "INCONNUE" },
   "pack.tagOption": { en: "{label} ({n})", fr: "{label} ({n})" },
   "pack.tagLine": {
-    en: "OpenStreetMap wheelchair tag: {value} (reported)",
-    fr: "Indication OpenStreetMap pour fauteuil roulant : {value} (signalée)",
+    en: "OpenStreetMap accessibility tag: {value} (reported)",
+    fr: "Indication OpenStreetMap dâaccessibilitÃ© : {value} (signalée)",
   },
   "pack.tagLineUnknown": {
-    en: "OpenStreetMap wheelchair tag: UNKNOWN",
-    fr: "Indication OpenStreetMap pour fauteuil roulant : INCONNUE",
+    en: "OpenStreetMap accessibility tag: UNKNOWN",
+    fr: "Indication OpenStreetMap dâaccessibilitÃ© : INCONNUE",
   },
   "pack.count": {
     en: { one: "{n} place shown.", other: "{n} places shown." },
@@ -224,8 +224,8 @@ const DEFS = {
   },
   "pack.unknownHidden": {
     en: {
-      one: "{n} more place has an UNKNOWN wheelchair tag and is not shown. Choose UNKNOWN to see it.",
-      other: "{n} more places have an UNKNOWN wheelchair tag and are not shown. Choose UNKNOWN to see them.",
+      one: "{n} more place has an UNKNOWN accessibility tag and is not shown. Choose UNKNOWN to see it.",
+      other: "{n} more places have an UNKNOWN accessibility tag and are not shown. Choose UNKNOWN to see them.",
     },
     fr: {
       one: "{n} autre lieu a une indication INCONNUE et n’est pas affiché. Choisissez INCONNUE pour le voir.",

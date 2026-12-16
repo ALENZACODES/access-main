@@ -82,14 +82,14 @@ the places anywhere.
   by joining pairs.
 - It points and says why. It merges, hides and removes nothing, and says it
   cannot tell which record is right. A group whose members report different
-  wheelchair tags is marked.
+  accessibility tags is marked.
 - Modules: `textSimilarity.ts`, `placeNameKey.ts`, `duplicateScore.ts`,
   `duplicateGroups.ts`, `duplicateCopy.ts`, `duplicateExport.ts`.
 ## Places close together (P4, round 13)
 
 A closed-by-default section on the places list that groups the listed places that sit close together on the map.
 It uses straight-line distance only: a group is not a route, and nothing says a way between two places can be
-used with a wheelchair. Everything is worked out on this device from the pack's map points.
+used with a mobility device. Everything is worked out on this device from the pack's map points.
 
 - `walkGroups.ts`: groups places within 100, 200 or 400 metres of each other, joined end to end, with a grid
   of cells so a long list is not compared pair by pair. Places with no map point are counted and left out; a very
@@ -142,7 +142,7 @@ a brand or a town points to no language, and nothing here says what language a n
 
 ## Tag and note (P4, round 12)
 
-A closed-by-default section on the places list for places whose wheelchair tag and free-text note may point
+A closed-by-default section on the places list for places whose accessibility tag and free-text note may point
 opposite ways. Everything is read from the words of the note on this device; nothing is sent anywhere.
 
 - `tagNoteSignals.ts`: finds access and barrier words in a note (ramp, lift, steps, stairs, step free,

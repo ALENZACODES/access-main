@@ -46,15 +46,15 @@ describe("PackTagMoves structure", () => {
   });
   it("is a named region with the title, summary, added/removed line and the note", () => {
     show();
-    const region = screen.getByRole("region", { name: "How wheelchair tags changed" });
+    const region = screen.getByRole("region", { name: "How accessibility tags changed" });
     expect(region.getAttribute("lang")).toBe("en");
-    expect(within(region).getByText(/^3 places changed their wheelchair tag:/)).toBeTruthy();
+    expect(within(region).getByText(/^3 places changed their accessibility tag:/)).toBeTruthy();
     expect(within(region).getByText("1 place added; 1 place no longer listed.")).toBeTruthy();
     expect(within(region).getByText(/is not a rating of the place/)).toBeTruthy();
   });
   it("has one captioned table of six columns and six rows plus the header", () => {
     show();
-    const table = screen.getByRole("table", { name: /Places by wheelchair tag/ });
+    const table = screen.getByRole("table", { name: /Places by accessibility tag/ });
     expect(within(table).getAllByRole("row")).toHaveLength(7);
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Earlier file", "Yes", "Limited", "No", "Designated", "UNKNOWN", "Not listed now"]);
     expect(within(table).getAllByRole("rowheader").map((h) => h.textContent)).toEqual(["Yes", "Limited", "No", "Designated", "UNKNOWN", "Not in the earlier file"]);
@@ -182,7 +182,7 @@ describe("in French", () => {
     show(sample(), "fr");
     const region = document.querySelector("[data-tag-moves]") as HTMLElement;
     expect(region.getAttribute("lang")).toBe("fr");
-    expect(region.textContent).toContain("Comment les indications pour fauteuil roulant ont changé");
+    expect(region.textContent).toContain("Comment les indications d’accessibilité ont changé");
     expect(within(region).getAllByRole("rowheader").map((h) => h.textContent)).toEqual(["Oui", "Limité", "Non", "Réservé", "UNKNOWN", "Absent du fichier précédent"]);
     expect(region.textContent).not.toMatch(/INCONNU/i);
   });

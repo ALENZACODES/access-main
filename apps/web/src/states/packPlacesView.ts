@@ -1,6 +1,6 @@
 /**
  * View model for the pack places list: search by words, filter by the reported
- * wheelchair tag, optional sort by distance from a typed point. A place whose tag
+ * accessibility tag, optional sort by distance from a typed point. A place whose tag
  * is UNKNOWN is never silently dropped by a tag filter: the list says how many
  * are not shown and how to see them.
  */

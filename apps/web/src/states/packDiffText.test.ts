@@ -91,13 +91,13 @@ describe("diffSummaryLine", () => {
 
 describe("fieldCountsLine", () => {
   it("lists only the fields with changes", () => {
-    expect(fieldCountsLine(mixed, "en")).toBe("Wheelchair tag: 1, Address: 1");
+    expect(fieldCountsLine(mixed, "en")).toBe("Accessibility tag: 1, Address: 1");
   });
   it("is null when no field changed", () => {
     expect(fieldCountsLine(same, "en")).toBeNull();
   });
   it("puts a no-break space before the French colon", () => {
-    expect(fieldCountsLine(mixed, "fr")).toBe("Indication pour fauteuil roulant : 1, Adresse : 1");
+    expect(fieldCountsLine(mixed, "fr")).toBe("Indication d’accessibilité : 1, Adresse : 1");
   });
 });
 
@@ -146,7 +146,7 @@ describe("diffToText", () => {
     expect(text).toContain("Earlier file: 3 places. Pack now: 3 places.");
     expect(text).toContain("Added\n- UNKNOWN (new)");
     expect(text).toContain("No longer listed (this does not say the place is gone)\n- UNKNOWN (gone)");
-    expect(text).toContain("Changed\n- Place a (a)\n    Wheelchair tag: no → yes\n    Address: 2 Side Road → 1 Main Street");
+    expect(text).toContain("Changed\n- Place a (a)\n    Accessibility tag: no → yes\n    Address: 2 Side Road → 1 Main Street");
     expect(text.trimEnd().endsWith("© OpenStreetMap contributors")).toBe(true);
   });
   it("leaves out a group that is empty", () => {
@@ -159,7 +159,7 @@ describe("diffToText", () => {
     const text = diffToText(mixed, "fr", "2026-11-19");
     expect(text).toContain("Date : 2026-11-19");
     expect(text).toContain("Fichier précédent : 3 lieux. Pack actuel : 3 lieux.");
-    expect(text).toContain("    Indication pour fauteuil roulant : no → yes");
+    expect(text).toContain("    Indication d’accessibilité : no → yes");
     expect(text).not.toMatch(/[^\u00a0\u202f\n] [:;!?]/);
     for (const line of text.split("\n")) expect(lintFrench(line), line).toEqual([]);
   });

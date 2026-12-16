@@ -38,7 +38,7 @@ describe("PackCategories table", () => {
     show(sample);
     expect(screen.queryAllByRole("heading")).toEqual([]);
     expect(screen.getByRole("region", { name: "Kinds of place" })).toBeTruthy();
-    expect(screen.getByRole("table", { name: "Places by kind and wheelchair tag" })).toBeTruthy();
+    expect(screen.getByRole("table", { name: "Places by kind and accessibility tag" })).toBeTruthy();
     expect(screen.getAllByRole("columnheader").map((c) => c.textContent)).toEqual(["Kind", "Places", "Yes", "Limited", "No", "Designated", "UNKNOWN", "Tag reported with a source", "Show"]);
     expect(screen.getAllByRole("rowheader")).toHaveLength(3);
   });

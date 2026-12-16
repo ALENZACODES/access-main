@@ -127,7 +127,7 @@ describe("kindsToText", () => {
     expect(text).toContain("3 places: 1 kind as tagged. 1 place has no kind (UNKNOWN).");
     expect(text).toContain("fast food — 2 places");
     expect(kindsToText(rowsOf([raw("a")]), "fr", TODAY)).toContain("cafe — 1 lieu");
-    expect(text).toContain("Wheelchair tag: yes 1, limited 1, no 0, designated 0, UNKNOWN 0");
+    expect(text).toContain("Accessibility tag: yes 1, limited 1, no 0, designated 0, UNKNOWN 0");
     expect(text.trimEnd().split("\n").pop()).toBe("© OpenStreetMap contributors");
   });
   it("states the share and the old-source count", () => {
@@ -147,7 +147,7 @@ describe("kindsToText", () => {
   it("is correct French: no-break space before the colon, narrow one before %, token UNKNOWN", () => {
     const text = kindsToText(rows, "fr", TODAY);
     expect(text).toContain("Date : 2026-11-19");
-    expect(text).toContain("Indication pour fauteuil roulant : oui 1, limité 1, non 0, réservé 0, UNKNOWN 0");
+    expect(text).toContain("Indication d’accessibilité : oui 1, limité 1, non 0, réservé 0, UNKNOWN 0");
     expect(text).toContain("Indication fournie avec une source : 100 %");
     expect(text).toContain("Aucun type indiqué (UNKNOWN)");
     expect(text).not.toMatch(/INCONNU/);

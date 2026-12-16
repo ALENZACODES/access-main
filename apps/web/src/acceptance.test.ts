@@ -62,13 +62,13 @@ describe("Day 6", () => {
     expect(lines).toEqual([
       "the App — preferences entered on this device",
       "Language: English",
-      "Equipment: Manual wheelchair",
+      "Equipment: Manual chair",
       `Consent to store on this device: ${NOW}`,
     ]);
 
     const power = consent({ ...createEmptyProfile(NOW, "en"), equipment_type_general: "power_chair", chair_width_mm: 680 });
     const powerLines = exportProfileInLanguage(power, "en").trimEnd().split("\n");
-    expect(powerLines).toContain("Equipment: Power wheelchair");
+    expect(powerLines).toContain("Equipment: Power chair");
     expect(powerLines.some((line) => line.includes("680"))).toBe(true);
     expect(powerLines).toHaveLength(5);
 

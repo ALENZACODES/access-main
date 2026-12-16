@@ -118,7 +118,7 @@ export function orderLabelFor(order: string, locale: Locale): string {
     case "shortest":
       return t(locale, "Shortest note first", "Note la plus courte d’abord");
     default:
-      return t(locale, "By wheelchair tag", "Par indication pour fauteuil roulant");
+      return t(locale, "By accessibility tag", "Par indication d’accessibilité");
   }
 }
 
@@ -160,7 +160,7 @@ export function noteNoName(locale: Locale): string {
 }
 
 export function tagLine(tag: WheelchairTag, locale: Locale): string {
-  return `${t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")}${colonFor(locale)}${nearestTagLabel(tag, locale)}`;
+  return `${t(locale, "Accessibility tag", "Indication d’accessibilité")}${colonFor(locale)}${nearestTagLabel(tag, locale)}`;
 }
 
 export function noteAsWritten(locale: Locale): string {

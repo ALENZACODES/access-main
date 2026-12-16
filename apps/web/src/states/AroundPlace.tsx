@@ -27,7 +27,7 @@ const isDirection = (v: string): v is CompassPoint => (COMPASS_POINTS as readonl
 
 /**
  * The places listed within a chosen distance of one pack place, with the distance, compass direction
- * and wheelchair tag of each. Straight lines on the map only: it says nothing about the way between
+ * and accessibility tag of each. Straight lines on the map only: it says nothing about the way between
  * two places. Closed until asked for. Files are made on this device from what is on screen.
  */
 export function AroundPlace({ places, locale, onSave = saveTextFile }: Props) {
@@ -126,7 +126,7 @@ export function AroundPlace({ places, locale, onSave = saveTextFile }: Props) {
                     {AROUND_TAG_COLUMNS.map((tag) => (
                       <CheckField
                         key={tag}
-                        label={t(locale, `Wheelchair tag: ${tagWord(tag, "en")}`, `Indication pour fauteuil roulant\u00a0: ${tagWord(tag, "fr")}`)}
+                        label={t(locale, `Accessibility tag: ${tagWord(tag, "en")}`, `Indication d’accessibilité\u00a0: ${tagWord(tag, "fr")}`)}
                         isSelected={filter.tags.includes(tag)}
                         onChange={() => setFilter((f) => ({ ...f, tags: toggleTag(f.tags, tag) }))}
                       />
@@ -167,7 +167,7 @@ export function AroundPlace({ places, locale, onSave = saveTextFile }: Props) {
                         <tr>
                           <th scope="col">{t(locale, "Place", "Lieu")}</th>
                           <th scope="col">{t(locale, "Distance and direction", "Distance et direction")}</th>
-                          <th scope="col">{t(locale, "Wheelchair tag", "Indication pour fauteuil roulant")}</th>
+                          <th scope="col">{t(locale, "Accessibility tag", "Indication d’accessibilité")}</th>
                         </tr>
                       </thead>
                       <tbody>

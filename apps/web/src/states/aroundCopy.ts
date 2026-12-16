@@ -83,7 +83,7 @@ export function distanceAndDirection(metres: number, direction: CompassPoint | n
 }
 
 export function memberLine(m: AroundMember, locale: Locale): string {
-  const tag = t(locale, "wheelchair tag", "indication pour fauteuil roulant");
+  const tag = t(locale, "accessibility tag", "indication d’accessibilité");
   return `${memberName(m, locale)}, ${distanceAndDirection(m.metres, m.direction, locale)}, ${tag}${colon(locale)}${tagWord(m.tag, locale)}`;
 }
 

@@ -88,7 +88,7 @@ describe("the view with a second order", () => {
 describe("the words and the table with a second order", () => {
   it("the status names both orders", () => {
     expect(packSortStatus("kind", 5, "en", "street")).toBe("Ordered by: Kind of place, then Street, then number. 5 places.");
-    expect(packSortStatus("kind", 5, "fr", "tag")).toBe("Ordre\u00a0: Type de lieu, puis Étiquette fauteuil roulant. 5 lieux.");
+    expect(packSortStatus("kind", 5, "fr", "tag")).toBe("Ordre\u00a0: Type de lieu, puis Étiquette d’accessibilité. 5 lieux.");
   });
   it("the status is as before without one", () => expect(packSortStatus("kind", 5, "en", null)).toBe("Ordered by: Kind of place. 5 places."));
   it("the text file's status line names both", () => {

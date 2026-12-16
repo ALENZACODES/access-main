@@ -68,7 +68,7 @@ export interface SameNameGroup {
   readonly label: string;
   /** Closest first when there is a point, otherwise by address then id. */
   readonly members: readonly SameNameMember[];
-  /** True when the members do not all carry the same wheelchair tag. */
+  /** True when the members do not all carry the same accessibility tag. */
   readonly tagsDiffer: boolean;
   /** The closest member's metres, or null when none could be measured. */
   readonly nearestMetres: number | null;

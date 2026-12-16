@@ -25,7 +25,7 @@ export function aroundOrderLabel(order: AroundOrder, locale: Locale): string {
     case "name":
       return t(locale, "By name", "Par nom");
     case "tag":
-      return t(locale, "By wheelchair tag", "Par indication pour fauteuil roulant");
+      return t(locale, "By accessibility tag", "Par indication d’accessibilité");
   }
 }
 

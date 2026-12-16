@@ -43,7 +43,7 @@ function tagHeading(tag: (typeof BAND_TAG_ORDER)[number], locale: Locale): strin
 
 /**
  * How many places lie in each straight-line distance band from the point the person typed, with
- * the wheelchair tags the pack reports for them. Each row can be pressed to show only that band in
+ * the accessibility tags the pack reports for them. Each row can be pressed to show only that band in
  * the list. Counting only: no band is ranked, and a distance is not a route.
  */
 export function PackBands({ places, shown, from, locale, today, selected, onSelect, onSave = (file) => saveTextFile(file) }: Props) {
@@ -72,7 +72,7 @@ export function PackBands({ places, shown, from, locale, today, selected, onSele
       <p>{bandsLine(rows, locale)}</p>
       <p>{straightLineNote(locale)}</p>
       <table>
-        <caption>{t(locale, "Places by straight-line distance and wheelchair tag", "Lieux par distance en ligne droite et par indication pour fauteuil roulant")}</caption>
+        <caption>{t(locale, "Places by straight-line distance and accessibility tag", "Lieux par distance en ligne droite et par indication d’accessibilité")}</caption>
         <thead>
           <tr>
             <th scope="col">{t(locale, "Distance", "Distance")}</th>

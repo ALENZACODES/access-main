@@ -28,7 +28,7 @@ describe("filterTopicEntries", () => {
   it("gives nothing when no note uses all the words chosen", () => {
     expect(filterTopicEntries(index.entries, filt({ topics: ["seating", "ramp"], mode: "all" }))).toEqual([]);
   });
-  it("narrows by wheelchair tag, UNKNOWN included", () => {
+  it("narrows by accessibility tag, UNKNOWN included", () => {
     expect(ids(filterTopicEntries(index.entries, filt({ tags: ["yes"] })))).toEqual(["a", "h", "i"]);
     expect(ids(filterTopicEntries(index.entries, filt({ tags: ["unknown"] })))).toEqual(["e", "g"]);
     expect(ids(filterTopicEntries(index.entries, filt({ tags: ["no", "limited"] })))).toEqual(["b", "c"]);
@@ -77,7 +77,7 @@ describe("orderTopicEntries", () => {
     for (let i = 1; i < out.length; i++) expect(out[i - 1]!.topics.length).toBeGreaterThanOrEqual(out[i]!.topics.length);
     expect(out[0]!.id).toBe("h");
   });
-  it("orders by wheelchair tag in the page's tag order, then by name", () => {
+  it("orders by accessibility tag in the page's tag order, then by name", () => {
     expect(ids(orderTopicEntries(index.entries, "tag"))).toEqual(["a", "h", "i", "b", "c", "f", "e", "g"]);
   });
   it("gives the same order whatever order it was given", () => {

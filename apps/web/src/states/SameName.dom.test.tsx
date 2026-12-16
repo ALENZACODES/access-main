@@ -73,7 +73,7 @@ describe("SameName listing", () => {
     const tim = document.querySelector('[data-same-name-group="tim hortons"]') as HTMLElement;
     expect(within(tim).getAllByRole("listitem")).toHaveLength(3);
     expect(within(tim).getByText(/1 King St/)).toBeTruthy();
-    expect(within(tim).getByText(/The wheelchair tags differ: Yes 2, No 1\./)).toBeTruthy();
+    expect(within(tim).getByText(/The accessibility tags differ: Yes 2, No 1\./)).toBeTruthy();
   });
   it("does not list a name carried by one place, and counts it in the summary", () => {
     show();
@@ -126,12 +126,12 @@ describe("SameName choices", () => {
   it("the tags-differ filter keeps only the names whose tags differ", () => {
     show();
     openBtn();
-    fireEvent.click(screen.getByRole("radio", { name: "Only where the wheelchair tags differ" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Only where the accessibility tags differ" }));
     expect(headings()).toEqual(["Tim Hortons: 3 places", "Library: 2 places"]);
     cleanup();
     show({ places: [at("a", "Shop", 1), at("b", "Shop", 2)] });
     openBtn();
-    fireEvent.click(screen.getByRole("radio", { name: "Only where the wheelchair tags differ" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Only where the accessibility tags differ" }));
     expect(headings()).toEqual([]);
   });
   it("the limit shows the first names and says how many are left", () => {
@@ -207,7 +207,7 @@ describe("SameName in French", () => {
     expect(document.querySelector("[data-same-name]")!.getAttribute("lang")).toBe("fr");
     openBtn();
     expect(screen.getByRole("heading", { level: 3, name: "Lieux qui portent le même nom" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("radio", { name: "Seulement si les indications pour fauteuil roulant diffèrent" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Seulement si les indications d’accessibilité diffèrent" }));
     const lines = [...document.querySelectorAll("p, legend, label, button, h3, h4, li")].filter((e) => !e.querySelector("li, p")).map((e) => e.textContent ?? "").filter(Boolean);
     expect(lines.length).toBeGreaterThan(15);
     for (const s of lines) expect(lintFrench(s), s).toEqual([]);

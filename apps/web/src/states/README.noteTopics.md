@@ -9,7 +9,7 @@ and a note that says "no steps" still counts under steps. Where a word comes rig
 
 - `noteTopicLexicon.ts` the topics and their folded English and French cues (each cue belongs to one topic).
 - `noteTopicScan.ts` finds topic words in a note, with positions; marks segments that join back to the note.
-- `noteTopicIndex.ts` counts places, uses, places by wheelchair tag, and topics used together.
+- `noteTopicIndex.ts` counts places, uses, places by accessibility tag, and topics used together.
 - `noteTopicFilter.ts` filter by words (any/all) and tag, three orders.
 - `noteTopicCopy.ts` English and French wording; `noteTopicExport.ts` .txt and two .csv files.
 - `NoteTopics.tsx` the component, wired into `PackPlaces.tsx` after the outing planner.

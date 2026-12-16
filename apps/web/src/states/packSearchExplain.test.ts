@@ -22,12 +22,12 @@ describe("explainSearchClauses in English", () => {
     expect(lines('"main street"')).toEqual(["Name, address or kind contains “main street”"]);
     expect(lines("-bar")).toEqual(["Name, address or kind does not contain “bar”"]);
     expect(lines("kind:cafe address:main name:x note:ramp")).toEqual(["Kind contains “cafe”", "Address contains “main”", "Name contains “x”", "Note contains “ramp”"]);
-    expect(lines("tag:yes -tag:no")).toEqual(["Wheelchair tag is Yes", "Wheelchair tag is not No"]);
-    expect(lines("tag:unknown")).toEqual(["Wheelchair tag is UNKNOWN"]);
+    expect(lines("tag:yes -tag:no")).toEqual(["Accessibility tag is Yes", "Accessibility tag is not No"]);
+    expect(lines("tag:unknown")).toEqual(["Accessibility tag is UNKNOWN"]);
   });
   it("says has and no", () => {
     expect(lines("has:note no:address has:tag has:location has:source")).toEqual([
-      "Has a note", "Has no address", "Has a wheelchair tag other than UNKNOWN", "Has a map point", "Has a source",
+      "Has a note", "Has no address", "Has an accessibility tag other than UNKNOWN", "Has a map point", "Has a source",
     ]);
   });
   it("joins alternatives with ', or '", () => {
@@ -42,12 +42,12 @@ describe("explainSearchClauses in English", () => {
 describe("explainSearchClauses in French", () => {
   it("uses French wording and the quotation marks of French, with thin spaces inside", () => {
     expect(lines("kind:cafe", "fr")).toEqual(["Le genre contient «\u202fcafe\u202f»"]);
-    expect(lines("tag:oui", "fr")).toEqual(["L’indication pour fauteuil roulant est Oui"]);
+    expect(lines("tag:oui", "fr")).toEqual(["L’indication d’accessibilité est Oui"]);
     expect(lines("sans:note", "fr")).toEqual(["N’a pas une note"]);
     expect(lines("cafe OU bar", "fr")[0]).toContain(", ou ");
   });
   it("writes UNKNOWN, never INCONNU", () => {
-    expect(lines("tag:unknown", "fr")).toEqual(["L’indication pour fauteuil roulant est UNKNOWN"]);
+    expect(lines("tag:unknown", "fr")).toEqual(["L’indication d’accessibilité est UNKNOWN"]);
   });
 });
 
@@ -70,7 +70,7 @@ describe("describeSearchProblem", () => {
   });
   it("names what was typed and says what was done with it", () => {
     const p = parsePackSearch("tag:yess").problems[0]!;
-    expect(describeSearchProblem(p, "en")).toBe("“tag:yess” was left out: that is not a wheelchair tag. Use yes, limited, no, designated or unknown. Did you mean “yes”?");
+    expect(describeSearchProblem(p, "en")).toBe("“tag:yess” was left out: that is not an accessibility tag. Use yes, limited, no, designated or unknown. Did you mean “yes”?");
   });
   it("says an unknown field was searched as plain text, and lists the real fields", () => {
     const text = describeSearchProblem(parsePackSearch("adress:main").problems[0]!, "en");

@@ -46,7 +46,7 @@ describe("Shortlist table", () => {
     show();
     const table = screen.getByRole("table", { name: /Shortlisted places side by side \(2\)/ });
     const headers = within(table).getAllByRole("columnheader").map((h) => h.textContent);
-    expect(headers).toEqual(["Place", "Wheelchair tag", "Kind", "Address", "Tier", "Retrieved", "Source", "Licence", "Added to list", "Remove"]);
+    expect(headers).toEqual(["Place", "Accessibility tag", "Kind", "Address", "Tier", "Retrieved", "Source", "Licence", "Added to list", "Remove"]);
     expect(within(table).getAllByRole("rowheader").map((h) => h.textContent)).toEqual(["Place a", "Beta Court"]);
   });
   it("shows each place's cells under the right header", () => {
@@ -173,7 +173,7 @@ describe("Shortlist order", () => {
 describe("Shortlist differences and CSV", () => {
   it("names the columns that differ between the listed places", () => {
     show();
-    expect(screen.getByText("These columns differ between the places: Wheelchair tag.")).toBeTruthy();
+    expect(screen.getByText("These columns differ between the places: Accessibility tag.")).toBeTruthy();
   });
   it("marks the cells of a differing column", () => {
     const { container } = show();
@@ -183,7 +183,7 @@ describe("Shortlist differences and CSV", () => {
   it("says the places report the same when no column differs, and does not rank them", () => {
     show({ list: [entry("a"), entry("c")] });
     const note = screen.getByText(/These columns differ|report the same/).textContent ?? "";
-    expect(note).toMatch(/Wheelchair tag|report the same/);
+    expect(note).toMatch(/Accessibility tag|report the same/);
     expect(note).not.toMatch(/better|best|worse|rank(ed)? (first|higher)/i);
   });
   it("shows no differences line for one place", () => {
@@ -211,7 +211,7 @@ describe("Shortlist differences and CSV", () => {
   });
   it("is French", () => {
     show({ locale: "fr" });
-    expect(screen.getByText((_, node) => node?.tagName === "P" && node.textContent === "Ces colonnes diffèrent d’un lieu à l’autre\u00a0: Indication pour fauteuil roulant.")).toBeTruthy();
+    expect(screen.getByText((_, node) => node?.tagName === "P" && node.textContent === "Ces colonnes diffèrent d’un lieu à l’autre\u00a0: Indication d’accessibilité.")).toBeTruthy();
     expect(screen.getByRole("button", { name: "Copier la liste en CSV" })).toBeTruthy();
   });
 });

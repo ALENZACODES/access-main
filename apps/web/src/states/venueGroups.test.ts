@@ -45,7 +45,7 @@ describe("buildVenueGroups: one venue", () => {
     expect(second!.metres).toBeGreaterThan(40);
     expect(second!.metres).toBeLessThan(70);
   });
-  it("counts the wheelchair tags and says whether they differ", () => {
+  it("counts the accessibility tags and says whether they differ", () => {
     expect(d.groups[0]!.tagCounts).toEqual({ yes: 3, limited: 0, no: 1, designated: 0, unknown: 0 });
     expect(d.groups[0]!.tagsDiffer).toBe(true);
   });
@@ -180,7 +180,7 @@ describe("venueSummary, venueCaveat, groupHeading and memberDistance", () => {
     expect(venueSummary(d, "en")[0]).toBe("4 of 6 places fall into 1 venue by name.");
   });
   it("says how many venues have different tags", () => {
-    expect(venueSummary(d, "en")[1]).toBe("1 venue has parts with different wheelchair tags in the pack.");
+    expect(venueSummary(d, "en")[1]).toBe("1 venue has parts with different accessibility tags in the pack.");
   });
   it("says which names are shared by places that are too far apart", () => {
     expect(venueSummary(d, "en").some((s) => /^Jack Astor's: 2 places have this name, at least [\d.,]+\u00a0(m|km) apart, so they are not grouped\.$/.test(s.replace(/\u202f/g, "\u00a0")))).toBe(true);

@@ -77,7 +77,7 @@ describe("NoteTopics by keyboard", () => {
     mount();
     press(toggle(), "Enter");
     const table = screen.getByRole("table");
-    expect(table.querySelector("caption")!.textContent).toBe("Places by word and wheelchair tag");
+    expect(table.querySelector("caption")!.textContent).toBe("Places by word and accessibility tag");
     for (const th of table.querySelectorAll("thead th")) expect(th.getAttribute("scope")).toBe("col");
     for (const th of table.querySelectorAll("tbody th")) expect(th.getAttribute("scope")).toBe("row");
   });

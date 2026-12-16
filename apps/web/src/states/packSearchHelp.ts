@@ -26,7 +26,7 @@ export function searchExamples(locale: Locale): SearchExample[] {
     { text: "cafe OR bar", meaning: "Name, address or kind contains cafe, or bar." },
     { text: "\"main street\"", meaning: "The words in that order, as one phrase." },
     { text: "kind:restaurant -fast", meaning: "Kind contains restaurant, and anything containing fast is left out." },
-    { text: "tag:yes has:note", meaning: "Wheelchair tag is Yes and the place has a note." },
+    { text: "tag:yes has:note", meaning: "Accessibility tag is Yes and the place has a note." },
     { text: "note:washroom", meaning: "The note contains washroom." },
     { text: "street:dundas", meaning: "The address contains dundas." },
     { text: "no:address", meaning: "Places with no address." },

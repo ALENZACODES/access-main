@@ -40,7 +40,7 @@ describe("summaryLines", () => {
   it("writes four lines with the counts", () => {
     const l = summaryLines({ ...EMPTY_SUMMARY, places: 3, wheelchairYes: 1, wheelchairUnknown: 2, licenceUnknown: 4, helpNumbers: 5, helpWithoutLink: 1, elevators: 2, elevatorsUnchecked: 0 });
     expect(l).toEqual([
-      "Places: 3; wheelchair access yes 1, no 0, UNKNOWN 2, other 0.",
+      "Places: 3; accessibility yes 1, no 0, UNKNOWN 2, other 0.",
       "Records with the licence UNKNOWN: 4.",
       "Help numbers: 5, 1 without a link.",
       "Elevator records: 2, 0 without a time of last check.",

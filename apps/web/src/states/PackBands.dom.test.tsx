@@ -58,7 +58,7 @@ describe("when it shows", () => {
 describe("the table", () => {
   it("has a caption and a row header for every band", () => {
     show();
-    const table = screen.getByRole("table", { name: "Places by straight-line distance and wheelchair tag" });
+    const table = screen.getByRole("table", { name: "Places by straight-line distance and accessibility tag" });
     expect(within(table).getAllByRole("rowheader").map((h) => h.textContent)).toEqual([
       "Under 250\u00a0m",
       "250\u00a0m to 500\u00a0m",
@@ -71,7 +71,7 @@ describe("the table", () => {
   });
   it("has the same column headers every time", () => {
     show();
-    const table = screen.getByRole("table", { name: "Places by straight-line distance and wheelchair tag" });
+    const table = screen.getByRole("table", { name: "Places by straight-line distance and accessibility tag" });
     expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Distance", "Places", "Yes", "Limited", "No", "Designated", "UNKNOWN", "Tag reported with a source", "Show"]);
   });
   it("shows the counts under the right headers", () => {
@@ -147,13 +147,13 @@ describe("choosing a band", () => {
 describe("the closest place for each tag", () => {
   it("sits under the table and uses the same places and starting point", () => {
     show();
-    expect(screen.getByRole("table", { name: "Closest place by wheelchair tag" })).toBeTruthy();
+    expect(screen.getByRole("table", { name: "Closest place by accessibility tag" })).toBeTruthy();
     const row = screen.getByRole("row", { name: /^Yes/ });
     expect(within(row).getAllByRole("cell")[1]!.textContent).toBe("a");
   });
   it("reads the places in the list when they are given, not the ones the distance table counts", () => {
     render(<PackBands places={places} shown={places.slice(1, 2)} from={FROM} locale="en" today={TODAY} selected={null} onSelect={vi.fn()} />);
-    const nearest = within(screen.getByRole("table", { name: "Closest place by wheelchair tag" }));
+    const nearest = within(screen.getByRole("table", { name: "Closest place by accessibility tag" }));
     expect(within(nearest.getByRole("row", { name: /^Yes/ })).getAllByRole("cell")[0]!.textContent).toBe("0");
     expect(within(nearest.getByRole("row", { name: /^No/ })).getAllByRole("cell")[1]!.textContent).toBe("b");
   });
