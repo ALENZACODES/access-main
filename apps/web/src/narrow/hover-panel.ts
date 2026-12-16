@@ -60,7 +60,7 @@ const T = {
   help: { en: 'What may help the team', fr: 'Ce qui peut aider l’équipe' },
   limit: {
     en: 'Only style rules are read. Content a script shows on hover, and rules in sheets that could not be read, are not seen. A focus rule found is a rule in the same place; whether it shows the same content stays to be tried.',
-    fr: 'Seules les règles de style sont lues. Ce qu’un script montre au survol, et les règles des feuilles qui n’ont pas pu être lues, ne sont pas vus. Une règle de focus trouvée est une règle au même endroit${NBSP}; reste à essayer si elle montre le même contenu.'.replace('${NBSP}', '\u202F'),
+    fr: 'Seules les règles de style sont lues. Ce qu’un script montre au survol, et les règles des feuilles qui n’ont pas pu être lues, ne sont pas vus. Une règle de focus trouvée est une règle au même endroit\u202F; reste à essayer si elle montre le même contenu.'.replace('${NBSP}', '\u202F'),
   },
   copy: { en: 'Copy the result', fr: 'Copier le résultat' },
   copied: { en: 'Copied.', fr: 'Copié.' },

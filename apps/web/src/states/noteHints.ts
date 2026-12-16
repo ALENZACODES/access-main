@@ -63,7 +63,7 @@ export function hintText(hint: NoteHint, locale: Locale): string {
     case "long-word":
       return t(locale, `A long word: “${x}”`, `Un mot long\u00a0: « ${x} »`);
     case "all-caps":
-      return t(locale, `A word in capitals: “${x}”. Capitals can be harder to read.`, `Un mot en majuscules\u00a0: « ${x} ». Les majuscules peuvent être plus difficiles à lire.`);
+      return t(locale, `A word in capitals: “${x}”. Capitals can be harder to read.`, `Un mot en majuscules\u00A0: «\u202F${x}\u202F». Les majuscules peuvent être plus difficiles à lire.`);
     case "no-end-mark":
       return t(locale, "The note does not end with a full stop or similar mark.", "La note ne se termine pas par un point ou une marque semblable.");
     case "many-numbers":
@@ -71,6 +71,6 @@ export function hintText(hint: NoteHint, locale: Locale): string {
     case "semicolon-chain":
       return t(locale, "Several clauses are joined with semicolons.", "Plusieurs propositions sont reliées par des points-virgules.");
     case "short-forms":
-      return t(locale, `A short form a reader may not know: “${x}”`, `Une abréviation que le lecteur ne connaît peut-être pas\u00a0: « ${x} »`);
+      return t(locale, `A short form a reader may not know: “${x}”`, `Une abréviation que le lecteur ne connaît peut-être pas\u00A0: «\u202F${x}\u202F»`);
   }
 }

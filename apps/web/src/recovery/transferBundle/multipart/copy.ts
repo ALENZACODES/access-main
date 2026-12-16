@@ -118,7 +118,7 @@ const en: MultipartCopy = {
 const fr: MultipartCopy = {
   title: "Transfert de récupération en plusieurs parties",
   description: "Créez un seul fichier de transfert à partir de plusieurs lots de récupération ordinaires. Les fichiers exportés d’origine restent inchangés et peuvent être enregistrés séparément après le contrôle de l’ensemble.",
-  caution: "État des données : UNKNOWN. Un ensemble est complet seulement si toutes les parties numérotées sont présentes et si leur contenu passe les contrôles. Une empreinte compare les octets; elle n’identifie pas l’expéditeur et ne confirme pas l’exactitude des dossiers. Conservez la mention « UNKNOWN » lorsque les renseignements manquent.",
+  caution: "État des données\u00A0: UNKNOWN. Un ensemble est complet seulement si toutes les parties numérotées sont présentes et si leur contenu passe les contrôles. Une empreinte compare les octets\u202F; elle n’identifie pas l’expéditeur et ne confirme pas l’exactitude des dossiers. Conservez la mention\u00A0«\u202FUNKNOWN\u202F»\u00A0lorsque les renseignements manquent.",
   addFiles: "Préparer un transfert en plusieurs parties",
   chooseFiles: "Choisir au moins deux fichiers JSON de récupération",
   create: "Créer un transfert en plusieurs parties",

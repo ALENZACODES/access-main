@@ -102,7 +102,7 @@ export const wrStyleLine = (mix: StyleMix, l: Locale) => {
   return t(
     l,
     `This address uses ${q(usesWord, l)}, as ${here} of ${total} street addresses of this type do; ${otherCount} write ${q(otherWord, l)}.`,
-    `Cette adresse écrit ${q(usesWord, l)}, comme ${here} adresse${here > 1 ? "s" : ""} sur ${total} de ce type\u00a0; ${otherCount} écrivent ${q(otherWord, l)}.`,
+    `Cette adresse écrit ${q(usesWord, l)}, comme ${here} adresse${here > 1 ? "s" : ""} sur ${total} de ce type\u202F; ${otherCount} écrivent ${q(otherWord, l)}.`,
   );
 };
 export const wrStyleSummary = (report: Pick<WritingReport, "mixes">, l: Locale) => {
@@ -118,7 +118,7 @@ export const wrDirectionLine = (mix: StyleMix, l: Locale) => {
   return t(
     l,
     `This address ends with ${q(usesWord, l)}, as ${here} of ${total} addresses with this direction do; ${otherCount} write ${q(otherWord, l)}.`,
-    `Cette adresse se termine par ${q(usesWord, l)}, comme ${here} adresse${here > 1 ? "s" : ""} sur ${total} avec cette direction\u00a0; ${otherCount} écrivent ${q(otherWord, l)}.`,
+    `Cette adresse se termine par ${q(usesWord, l)}, comme ${here} adresse${here > 1 ? "s" : ""} sur ${total} avec cette direction\u202F; ${otherCount} écrivent ${q(otherWord, l)}.`,
   );
 };
 export const wrDirectionSummary = (report: Pick<WritingReport, "directionMixes">, l: Locale) => {
@@ -134,7 +134,7 @@ export const wrApostropheLine = (mix: ApostropheMix, l: Locale) => {
   return t(
     l,
     `This name uses ${apostropheName(mix.minority, l)} of the apostrophe, as ${here} of ${total} names with an apostrophe do; ${otherCount} use ${apostropheName(other, l)}.`,
-    `Ce nom utilise ${apostropheName(mix.minority, l)} de l’apostrophe, comme ${here} nom${here > 1 ? "s" : ""} sur ${total} avec une apostrophe\u00a0; ${otherCount} utilisent ${apostropheName(other, l)}.`,
+    `Ce nom utilise ${apostropheName(mix.minority, l)} de l’apostrophe, comme ${here} nom${here > 1 ? "s" : ""} sur ${total} avec une apostrophe\u202F; ${otherCount} utilisent ${apostropheName(other, l)}.`,
   );
 };
 export const wrApostropheSummary = (report: Pick<WritingReport, "apostropheMix">, l: Locale) =>

@@ -89,7 +89,7 @@ export const LANE_STRINGS = {
       notices: "Remarques du planificateur",
       endpoint: "{{role}}\u00a0: {{name}}. Position selon {{source}}, {{licence}}, {{date}}, niveau {{tier}}.",
       stepFree: "Aucune marche ni bordure surélevée n’est enregistrée sur ses segments dans les données téléchargées. Rien n’a été contrôlé sur place.",
-      unknownAccess: "Certains segments ont des caractéristiques d’accès inconnues\u00a0; l’accès sans marche n’est donc pas confirmé.",
+      unknownAccess: "Certains segments ont des caractéristiques d’accès inconnues\u202F; l’accès sans marche n’est donc pas confirmé.",
       metres: "{{distance}}\u00a0m",
     },
   },

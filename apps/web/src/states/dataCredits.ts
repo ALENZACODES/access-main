@@ -173,7 +173,7 @@ export function groupText(g: CreditGroup, locale: Locale, today: string): string
 
 /** The whole credits page as plain text, for a file or a screen reader view. */
 export function creditsToText(c: Credits, locale: Locale, today: string): string {
-  if (c.recordCount === 0) return t(locale, "No saved records on this device, so there is nothing to credit yet.", "Aucun enregistrement sur cet appareil : il n’y a encore rien à créditer.");
+  if (c.recordCount === 0) return t(locale, "No saved records on this device, so there is nothing to credit yet.", "Aucun enregistrement sur cet appareil\u00A0: il n’y a encore rien à créditer.");
   const out: string[] = [t(locale, "Sources of the records saved on this device", "Sources des enregistrements sur cet appareil")];
   if (c.needsOsmCredit) out.push(OSM_CREDIT);
   for (const g of c.groups) out.push("", groupText(g, locale, today));
@@ -183,7 +183,7 @@ export function creditsToText(c: Credits, locale: Locale, today: string): string
       t(
         locale,
         `${records(c.withoutSource, locale)} carry no usable source, so no detail from them is shown as known.`,
-        `${records(c.withoutSource, locale)} sans source utilisable : aucun détail qui en provient n’est présenté comme connu.`,
+        `${records(c.withoutSource, locale)} sans source utilisable\u00A0: aucun détail qui en provient n’est présenté comme connu.`,
       ),
     );
   }

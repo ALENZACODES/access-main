@@ -68,7 +68,7 @@ export function pointProblemText(p: PointProblem, locale: Locale): string {
 export function pointReadText(r: Extract<PointRead, { status: "ok" }>, locale: Locale): string {
   const text = formatPointAs(r.point, "decimal", locale);
   const head = t(locale, `Read as ${text}, from ${pointFormatName(r.format, locale)}.`, `Lu comme ${text}, à partir de ${pointFormatName(r.format, locale)}.`);
-  const swap = r.swapped ? t(locale, " The first number was over 90, so it was read as the longitude. Check that this is right.", " Le premier nombre dépassait 90; il a donc été lu comme la longitude. Vérifiez que c’est exact.") : "";
+  const swap = r.swapped ? t(locale, " The first number was over 90, so it was read as the longitude. Check that this is right.", " Le premier nombre dépassait 90\u202F; il a donc été lu comme la longitude. Vérifiez que c’est exact.") : "";
   return `${head}${swap}`;
 }
 

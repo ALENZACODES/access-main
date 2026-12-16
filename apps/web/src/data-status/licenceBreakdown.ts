@@ -78,7 +78,7 @@ const MESSAGES: Messages<Key> = {
   },
   fr: {
     'lb.title': 'Licences utilisées',
-    'lb.intro': 'Chaque source est comptée une seule fois sous la licence qui lui est associée. « Absente de la liste de référence » signifie que cette application n’a pas inscrit la licence, et non qu’elle est fermée.',
+    'lb.intro': 'Chaque source est comptée une seule fois sous la licence qui lui est associée. «\u202FAbsente de la liste de référence\u202F» signifie que cette application n’a pas inscrit la licence, et non qu’elle est fermée.',
     'lb.none': 'Il n’y a aucune source à regrouper.',
     'lb.caption': 'Sources selon la licence',
     'lb.colLicence': 'Licence',

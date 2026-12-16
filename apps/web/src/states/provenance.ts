@@ -92,7 +92,7 @@ export function attributionLine(p: Provenance, locale: Locale): string {
   return t(
     locale,
     `Source: ${p.source}. Licence: ${licence}. Retrieved ${date}.`,
-    `Source : ${p.source}. Licence : ${licence}. Consulté le ${date}.`,
+    `Source\u00A0: ${p.source}. Licence\u00A0: ${licence}. Consulté le ${date}.`,
   );
 }
 

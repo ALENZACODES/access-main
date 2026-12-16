@@ -86,7 +86,7 @@ export function PackReport({ places, locale, today, onSave = (file) => saveTextF
       {report.outliers.total > 0 ? (
         <details>
           <summary>{outliersHeadline(report.outliers, locale)}</summary>
-          <p>{t(locale, "A position far from the rest can be a slip in the coordinates. It is listed for a data owner to look at and is not moved or hidden.", "Une position éloignée des autres peut être une erreur de coordonnées. Elle est listée pour qu’une personne responsable des données l’examine ; elle n’est ni déplacée ni masquée.")}</p>
+          <p>{t(locale, "A position far from the rest can be a slip in the coordinates. It is listed for a data owner to look at and is not moved or hidden.", "Une position éloignée des autres peut être une erreur de coordonnées. Elle est listée pour qu’une personne responsable des données l’examine\u202F; elle n’est ni déplacée ni masquée.")}</p>
           <ul>
             {outlierLines(report.outliers, locale).map((line) => (
               <li key={line}>{line}</li>
