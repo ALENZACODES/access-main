@@ -13,6 +13,7 @@ import { StateNotice } from "../states/StateNotice.tsx";
 import { initialConnectivity, offlineBanner } from "../states/offline.ts";
 import { placeRouteView } from "../states/placeRoute.ts";
 import { PlaceSummary } from "../places/PlaceSummary.tsx";
+import { toPlaceEquipmentProfile } from "../places/equipmentProfile.ts";
 
 const PackPlaceView = lazy(() => import("@access-tools/place").then((module) => ({ default: module.PackPlaceView })));
 
@@ -133,7 +134,7 @@ export function PlaceDetailPage() {
       {detail ? (
         <div ref={viewRef}>
           <Suspense fallback={<SectionLoading />}>
-            <PackPlaceView record={detail.record} sources={detail.sources} locale={locale} />
+            <PackPlaceView record={detail.record} sources={detail.sources} locale={locale} profile={toPlaceEquipmentProfile(profile)} />
           </Suspense>
         </div>
       ) : null}

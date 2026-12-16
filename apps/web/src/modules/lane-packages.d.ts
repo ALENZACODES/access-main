@@ -129,6 +129,8 @@ declare module "@access-tools/place" {
     record: Detail["record"];
     sources: Detail["sources"];
     locale: "en" | "fr";
+    /** Compared with the record's door width when both are known. */
+    profile?: import("../places/equipmentProfile.ts").PlaceEquipmentProfile | null;
   }): import("react").ReactElement | null;
 }
 
