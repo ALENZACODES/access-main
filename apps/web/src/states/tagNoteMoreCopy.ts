@@ -68,9 +68,9 @@ export const teChangeLabel = (c: EarlierChange, l: Locale) =>
   c === "new" ? t(l, "New", "Nouveau") : c === "gone" ? t(l, "No longer", "Plus maintenant") : c === "changed" ? t(l, "Changed", "Modifié") : t(l, "Same", "Inchangé");
 export const teChangeLine = (c: EarlierChange, l: Locale) =>
   c === "new"
-    ? t(l, "Points different ways now; it was not in the earlier file.", "Va en sens contraire maintenant\u00a0; absent du fichier précédent.")
+    ? t(l, "Points different ways now; it was not in the earlier file.", "Va en sens contraire maintenant\u202F; absent du fichier précédent.")
     : c === "gone"
-      ? t(l, "Was in the earlier file; it does not point different ways now, or is no longer in the pack.", "Était dans le fichier précédent\u00a0; ne va plus en sens contraire, ou n’est plus dans le pack.")
+      ? t(l, "Was in the earlier file; it does not point different ways now, or is no longer in the pack.", "Était dans le fichier précédent\u202F; ne va plus en sens contraire, ou n’est plus dans le pack.")
       : c === "changed"
         ? t(l, "Pointed different ways before and now, but the tag or the note is not the same.", "Allait en sens contraire avant et maintenant, mais la balise ou la note n’est plus la même.")
         : t(l, "Points different ways, as before.", "Va en sens contraire, comme avant.");

@@ -36,7 +36,7 @@ export function DataCredits({ records, locale, today, showOsmCredit = true }: Pr
     return (
       <section aria-labelledby={headingId} lang={locale}>
         <h2 id={headingId}>{heading}</h2>
-        <p>{t(locale, "No saved records on this device, so there is nothing to credit yet.", "Aucun enregistrement sur cet appareil : il n’y a encore rien à créditer.")}</p>
+        <p>{t(locale, "No saved records on this device, so there is nothing to credit yet.", "Aucun enregistrement sur cet appareil\u00A0: il n’y a encore rien à créditer.")}</p>
       </section>
     );
   }
@@ -75,7 +75,7 @@ export function DataCredits({ records, locale, today, showOsmCredit = true }: Pr
           {t(
             locale,
             `${count(credits.withoutSource, locale)} carry no usable source, so no detail from them is shown as known.`,
-            `${count(credits.withoutSource, locale)} sans source utilisable : aucun détail qui en provient n’est présenté comme connu.`,
+            `${count(credits.withoutSource, locale)} sans source utilisable\u00A0: aucun détail qui en provient n’est présenté comme connu.`,
           )}
         </p>
       ) : null}

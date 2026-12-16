@@ -38,7 +38,7 @@ export function visitPlanToText(plan: VisitPlan, locale: Locale, today: string, 
     t(
       locale,
       "The pack on this device is a starting point. These questions are for the place to answer; the answers are not in the pack.",
-      "Le pack sur cet appareil est un point de départ. Ces questions s’adressent au lieu\u00a0; les réponses ne sont pas dans le pack.",
+      "Le pack sur cet appareil est un point de départ. Ces questions s’adressent au lieu\u202F; les réponses ne sont pas dans le pack.",
     ),
   ];
   for (const place of plan.places) {

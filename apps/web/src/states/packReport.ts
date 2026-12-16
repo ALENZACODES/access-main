@@ -128,7 +128,7 @@ export function sampleLine(g: IssueGroup, locale: Locale): string {
   const shown = g.sampleIndexes.length;
   const more = g.count > shown ? t(locale, `, and ${g.count - shown} more`, `, et ${g.count - shown} autres`) : "";
   if (ids !== "") return t(locale, `Records: ${ids}${more}`, `Fiches : ${ids}${more}`);
-  return t(locale, `Entry numbers: ${positions}${more}`, `Numéros d’entrée : ${positions}${more}`);
+  return t(locale, `Entry numbers: ${positions}${more}`, `Numéros d’entrée\u00A0: ${positions}${more}`);
 }
 
 function section(title: string, lines: readonly string[]): string[] {

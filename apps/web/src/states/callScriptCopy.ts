@@ -9,7 +9,7 @@ export const callScriptIntro = (l: Locale) =>
   t(
     l,
     "A short script to read when you phone a place: what to say, how to read out its name and address, and the questions to ask. It uses only what the pack holds and shows nothing it does not hold. The call is yours to make; nothing is dialled or sent from here.",
-    "Un court script à lire quand vous téléphonez à un lieu\u00a0: quoi dire, comment épeler son nom et lire son adresse, et les questions à poser. Il n’utilise que ce que le pack contient et n’affiche rien d’autre. L’appel reste à faire de votre côté\u00a0; rien n’est composé ni envoyé d’ici.",
+    "Un court script à lire quand vous téléphonez à un lieu\u00A0: quoi dire, comment épeler son nom et lire son adresse, et les questions à poser. Il n’utilise que ce que le pack contient et n’affiche rien d’autre. L’appel reste à faire de votre côté\u202F; rien n’est composé ni envoyé d’ici.",
   );
 export const callScriptFilterLabel = (l: Locale) => t(l, "Find a place by name", "Trouver un lieu par son nom");
 export const callScriptFilterHint = (l: Locale) => t(l, "Type part of the name. The first matches are listed.", "Saisissez une partie du nom. Les premiers résultats sont listés.");
@@ -49,7 +49,7 @@ export const scriptCopy = {
     t(
       l,
       "Hello. I am calling to ask a few questions before a visit. Is this a good moment, or is there a better time to call back?",
-      "Bonjour. J’appelle pour poser quelques questions avant une visite. Est-ce un bon moment, ou y a-t-il un meilleur moment pour rappeler\u00a0?",
+      "Bonjour. J’appelle pour poser quelques questions avant une visite. Est-ce un bon moment, ou y a-t-il un meilleur moment pour rappeler\u202F?",
     ),
   placeHeading: (l: Locale) => t(l, "The place", "Le lieu"),
   placeSay: (name: string, l: Locale) => t(l, `I am calling about ${name}.`, `J’appelle au sujet de ${name}.`),
@@ -58,7 +58,7 @@ export const scriptCopy = {
   spellCut: (n: number, l: Locale) => t(l, `Only the first ${n} characters are spelled.`, `Seuls les ${n} premiers caractères sont épelés.`),
   addressHeading: (l: Locale) => t(l, "The address", "L’adresse"),
   addressSay: (spoken: string, l: Locale) => t(l, `The address I have is ${spoken}.`, `L’adresse indiquée est ${spoken}.`),
-  addressAsk: (l: Locale) => t(l, "Is that the right address for the entrance people use?", "Est-ce la bonne adresse pour l’entrée que les gens utilisent\u00a0?"),
+  addressAsk: (l: Locale) => t(l, "Is that the right address for the entrance people use?", "Est-ce la bonne adresse pour l’entrée que les gens utilisent\u202F?"),
   addressNone: (l: Locale) => t(l, "The pack gives no street address for this place. Ask for the address and write it down.", "Le pack ne donne pas d’adresse civique pour ce lieu. Demandez l’adresse et notez-la."),
   addressPoBox: (l: Locale) => t(l, "The pack gives a post-office box, not a street. Ask where visitors go in.", "Le pack donne une case postale, pas une rue. Demandez où les visiteurs entrent."),
   addressIntersection: (l: Locale) => t(l, "The pack gives a corner, not a street number. Ask for the street number.", "Le pack donne un coin de rues, pas un numéro civique. Demandez le numéro civique."),
@@ -67,7 +67,7 @@ export const scriptCopy = {
   answerLabel: (l: Locale) => t(l, "Answer:", "Réponse\u00a0:"),
   basisLabel: (l: Locale) => t(l, "Why ask:", "Pourquoi demander\u00a0:"),
   closingHeading: (l: Locale) => t(l, "Closing", "Fin de l’appel"),
-  closing: (l: Locale) => t(l, "Thank you for your time. Could I have your name, so I know who I spoke to?", "Merci de votre temps. Puis-je avoir votre nom, pour savoir à qui je parle\u00a0?"),
+  closing: (l: Locale) => t(l, "Thank you for your time. Could I have your name, so I know who I spoke to?", "Merci de votre temps. Puis-je avoir votre nom, pour savoir à qui je parle\u202F?"),
   noteDate: (l: Locale) => t(l, "Date of the call:", "Date de l’appel\u00a0:"),
   noteTime: (l: Locale) => t(l, "Time:", "Heure\u00a0:"),
   notePerson: (l: Locale) => t(l, "Spoke to:", "Parlé à\u00a0:"),

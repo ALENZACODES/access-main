@@ -42,7 +42,7 @@ export function noHowNote(locale: Locale): string {
 
 export function otherLanguageNote(lang: Locale, locale: Locale): string {
   if (lang === locale) return "";
-  return lang === "en" ? t(locale, "Shown in English; no French is saved.", "Affiché en anglais\u00a0; aucun français n’est enregistré.") : t(locale, "Shown in French; no English is saved.", "Affiché en français\u00a0; aucun anglais n’est enregistré.");
+  return lang === "en" ? t(locale, "Shown in English; no French is saved.", "Affiché en anglais\u202F; aucun français n’est enregistré.") : t(locale, "Shown in French; no English is saved.", "Affiché en français\u202F; aucun anglais n’est enregistré.");
 }
 
 export function saidLine(row: HelpRow, locale: Locale): string {

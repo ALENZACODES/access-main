@@ -18,7 +18,7 @@ export const nlIntro = (l: Locale) =>
   t(
     l,
     "Each name is checked for everyday words that point to French or to English, such as “rue” or “library”. It is a guess from common words. A name made of a person’s name, a brand or a town points to no language.",
-    "Chaque nom est examiné à la recherche de mots courants qui évoquent le français ou l’anglais, comme «\u00a0rue\u00a0» ou «\u00a0library\u00a0». C’est une supposition fondée sur des mots courants. Un nom fait d’un nom de personne, d’une marque ou d’une ville n’évoque aucune langue.",
+    "Chaque nom est examiné à la recherche de mots courants qui évoquent le français ou l’anglais, comme «\u202Frue\u202F» ou «\u202Flibrary\u202F». C’est une supposition fondée sur des mots courants. Un nom fait d’un nom de personne, d’une marque ou d’une ville n’évoque aucune langue.",
   );
 export const nlCoverage = (named: number, unnamed: number, l: Locale) =>
   t(
@@ -62,7 +62,7 @@ export const nlSummary = (r: Pick<NameLanguageReport, "named" | "byReading">, l:
 export const nlAccentLine = (n: number, l: Locale) =>
   n === 0 ? "" : t(l, `${n} ${plural(n, "name has", "names have")} a French accent but no word that points to a language.`, `${n} nom${n > 1 ? "s ont" : " a"} un accent français mais aucun mot qui évoque une langue.`);
 export const nlPairLine = (n: number, l: Locale) =>
-  n === 0 ? "" : t(l, `${n} ${plural(n, "name gives", "names give")} a French half and an English half, as in “Bibliothèque / Library”.`, `${n} nom${n > 1 ? "s donnent" : " donne"} une moitié française et une moitié anglaise, comme dans «\u00a0Bibliothèque / Library\u00a0».`);
+  n === 0 ? "" : t(l, `${n} ${plural(n, "name gives", "names give")} a French half and an English half, as in “Bibliothèque / Library”.`, `${n} nom${n > 1 ? "s donnent" : " donne"} une moitié française et une moitié anglaise, comme dans «\u202FBibliothèque / Library\u202F».`);
 export const nlDiffersLine = (n: number, l: Locale) =>
   n === 0 ? "" : t(l, `${n} ${plural(n, "place has", "places have")} a name and an address that point to different languages.`, `${n} lieu${n > 1 ? "x ont" : " a"} un nom et une adresse qui évoquent des langues différentes.`);
 export const nlAddressReadingLabel = (r: AddressReading, l: Locale): string => {

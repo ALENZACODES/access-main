@@ -52,7 +52,7 @@ const T = {
     en: 'Type three short things the way you usually do: with a keyboard, an on-screen keyboard, a mouth stick, switch scanning or dictation. The panel measures your pace and sets the text fields of this page against any time limit the page states.',
     fr: 'Tapez trois courtes choses comme d’habitude${NBSP}: au clavier, avec un clavier à l’écran, une baguette buccale, un balayage par contacteur ou la dictée. Le panneau mesure votre rythme et compare les champs de texte de cette page à toute limite de temps qu’elle indique.'.replace('${NBSP}', '\u00A0'),
   },
-  kept: { en: 'There is no time limit here. What you type stays in the panel; nothing is stored or sent.', fr: 'Il n’y a pas de limite de temps ici. Ce que vous tapez reste dans le panneau${NBSP}; rien n’est enregistré ni envoyé.'.replace('${NBSP}', '\u202F') },
+  kept: { en: 'There is no time limit here. What you type stays in the panel; nothing is stored or sent.', fr: 'Il n’y a pas de limite de temps ici. Ce que vous tapez reste dans le panneau\u202F; rien n’est enregistré ni envoyé.'.replace('${NBSP}', '\u202F') },
   start: { en: 'Start the typing practice', fr: 'Commencer l’essai de saisie' },
   started: { en: 'The practice has started. Focus is on the first field.', fr: 'L’essai a commencé. Le focus est sur le premier champ.' },
   practice: { en: 'Practice', fr: 'Essai' },
