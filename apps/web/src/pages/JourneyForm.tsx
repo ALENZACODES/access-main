@@ -1,10 +1,13 @@
 import { useId, useRef, useState, type Ref } from "react";
 import { useTranslation } from "react-i18next";
-import type { JourneyPlan, ModuleResult, PlaceHit } from "@access/shared";
+import { Link } from "react-router-dom";
+import type { JourneyEndpoint, JourneyPlan, ModuleResult, PlaceHit } from "@access/shared";
 import { Button } from "../design/Button.tsx";
 import { TextInput } from "../design/fields.tsx";
 import { useLaneStrings } from "../modules/strings.ts";
 import { hitDetail } from "../places/PlaceSearchParts.tsx";
+import { toPlaceEquipmentProfile } from "../places/equipmentProfile.ts";
+import { useProfileState } from "../profile/ProfileProvider.tsx";
 
 export interface ChosenPlace {
   id: string;
@@ -170,7 +173,29 @@ export function JourneyForm({
   );
 }
 
-/** What the planner returned with each plan: where each position came from, and the planner's own notes. */
+/**
+ * The last step of a door-to-door trip: getting in. The route ends at the
+ * destination's recorded position and checks no entrance, so this step sends
+ * the person to the destination's place page, which compares the record's
+ * door width with their saved chair width when both are known.
+ */
+function WayIn({ destination, headingId }: { destination: JourneyEndpoint; headingId: string }) {
+  const { t } = useLaneStrings();
+  const { profile } = useProfileState();
+  const hasWidth = toPlaceEquipmentProfile(profile)?.widthMm != null;
+  return (
+    <section className="stack" aria-labelledby={headingId} data-testid="journey-way-in">
+      <h2 id={headingId}>{t("journey.wayInTitle", { name: destination.name })}</h2>
+      <p>{t("journey.wayIn")}</p>
+      {hasWidth ? null : <p>{t("journey.wayInNoProfile")}</p>}
+      <div>
+        <Link to={`/places/${encodeURIComponent(destination.id)}`}>{t("journey.wayInLink", { name: destination.name })}</Link>
+      </div>
+    </section>
+  );
+}
+
+/** What the planner returned with each plan: where each position came from, the way in at the destination, and the planner's own notes. */
 export function JourneyPlanDetails({ items }: { items: readonly JourneyPlan[] }) {
   const { t } = useLaneStrings();
   const headingId = useId();
@@ -195,6 +220,9 @@ export function JourneyPlanDetails({ items }: { items: readonly JourneyPlan[] })
               ))}
             </ul>
           ) : null}
+          {item.endpoints?.filter((end) => end.role === "destination").map((end) => (
+            <WayIn key={end.id} destination={end} headingId={`${headingId}-${item.id}-way-in`} />
+          ))}
           {item.notices && item.notices.length > 0 ? (
             <section className="stack" aria-labelledby={`${headingId}-${item.id}`}>
               <h2 id={`${headingId}-${item.id}`}>{t("journey.notices")}</h2>

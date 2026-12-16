@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
  * Strings for the lane seam: loading and pending sections, and the place page.
  * They are added to the active i18n instance the first time a component asks
  * for them. A key already in the main catalogs wins.
- * French follows the typography rule: U+00A0 before : ; ? ! and inside « ».
+ * French typography: U+00A0 before ':', and U+202F before ; ! ? and inside « ».
  */
 export const LANE_STRINGS = {
   en: {
@@ -48,6 +48,10 @@ export const LANE_STRINGS = {
       stepFree: "No step or raised kerb is recorded on its segments in the downloaded data. Not checked on site.",
       unknownAccess: "Some segments have Unknown access fields, so step-free access is not confirmed.",
       metres: "{{distance}} m",
+      wayInTitle: "The way in at {{name}}",
+      wayIn: "The planner stops at the destination's recorded position. Whether you can get in depends on the entrance, which the route does not check.",
+      wayInLink: "Check the way in at {{name}} against your saved profile",
+      wayInNoProfile: "Save your chair width in your profile and the place page compares it with any door width the record gives. Unknown stays Unknown.",
     },
   },
   fr: {
@@ -89,8 +93,12 @@ export const LANE_STRINGS = {
       notices: "Remarques du planificateur",
       endpoint: "{{role}}\u00a0: {{name}}. Position selon {{source}}, {{licence}}, {{date}}, niveau {{tier}}.",
       stepFree: "Aucune marche ni bordure surélevée n’est enregistrée sur ses segments dans les données téléchargées. Rien n’a été contrôlé sur place.",
-      unknownAccess: "Certains segments ont des caractéristiques d’accès inconnues\u00a0; l’accès sans marche n’est donc pas confirmé.",
+      unknownAccess: "Certains segments ont des caractéristiques d’accès inconnues\u202f; l’accès sans marche n’est donc pas confirmé.",
       metres: "{{distance}}\u00a0m",
+      wayInTitle: "L’entrée de {{name}}",
+      wayIn: "Le planificateur s’arrête à la position enregistrée de la destination. Pouvoir entrer dépend de l’entrée, dont le trajet ne tient pas compte.",
+      wayInLink: "Vérifier l’entrée de {{name}} selon votre profil enregistré",
+      wayInNoProfile: "Enregistrez la largeur de votre fauteuil dans votre profil et la fiche du lieu la compare à la largeur de porte indiquée, s’il y en a une. Ce qui est inconnu reste inconnu.",
     },
   },
 } as const;
