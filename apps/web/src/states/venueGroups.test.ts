@@ -108,6 +108,18 @@ describe("buildVenueGroups: what is not grouped", () => {
     expect(d.groups[0]!.members).toHaveLength(3);
     expect(d.groups[0]!.spanMetres).toBeGreaterThan(VENUE_RADIUS_METRES);
   });
+  it("does not merge two main places that are within 25 m", () => {
+    const close = 0.0002;
+    const d = buildVenueGroups([
+      at("a", "Hall", LAT, LON),
+      at("b", "Hall", LAT + close, LON),
+      at("c", "Hall Entrance", LAT, LON),
+      at("d", "Other Hall Entrance", LAT + close, LON),
+    ]);
+    const groups = d.groups.map((group) => group.members.map((member) => member.id).sort());
+    expect(groups.every((ids) => !(ids.includes("a") && ids.includes("b")))).toBe(true);
+    expect(d.groups.some((group) => group.members.some((member) => member.kind === "entrance"))).toBe(true);
+  });
   it("uses the radius as an inclusive limit", () => {
     const just = 0.0017; // about 189 m, inside
     const over = 0.0023; // about 256 m, outside

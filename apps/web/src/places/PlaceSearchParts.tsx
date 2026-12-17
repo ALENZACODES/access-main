@@ -88,7 +88,7 @@ export function hitDetail(
 }
 
 /** Search results: each place's name as a link, what it is, where, and where its name came from. */
-export function PlaceResults({ items, locale }: { items: readonly unknown[]; locale: Locale }) {
+export function PlaceResults({ items, locale, onOpen }: { items: readonly unknown[]; locale: Locale; onOpen?: () => void }) {
   const hits = items.filter((item): item is Hit => typeof item === "object" && item !== null && typeof (item as Hit).id === "string" && typeof (item as Hit).name === "string");
   if (hits.length === 0) return null;
   return (
@@ -102,7 +102,7 @@ export function PlaceResults({ items, locale }: { items: readonly unknown[]; loc
           const p = hit.provenance;
           return (
             <li key={hit.id} className="place-hit">
-              <Link to={`/places/${encodeURIComponent(hit.id)}`} style={TARGET}><span lang={locale === "fr" ? "en" : undefined}>{hit.name}</span></Link>
+              <Link to={`/places/${encodeURIComponent(hit.id)}`} style={TARGET} onClick={onOpen}><span lang={locale === "fr" ? "en" : undefined}>{hit.name}</span></Link>
               {kind || city ? (
                 <p className="place-hit-kind">
                   {kind ? <span lang={locale === "fr" && !kindIsTranslated ? "en" : undefined}>{kind}</span> : null}

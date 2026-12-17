@@ -13,6 +13,7 @@
 .map-legend-yes i { background: #146b44; }
 .map-legend-no i { background: #a42b31; }
 .map-legend-unknown i { background: #394c77; }
+.map-legend-conflict i { background: #8a5a00; }
 .map-columns { display: grid; grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); gap: 1rem; }
 .map-viewport { min-height: 24rem; height: min(60vh, 40rem); background: #eeeae1; }
 .map-results { min-width: 0; max-height: 40rem; overflow: auto; }

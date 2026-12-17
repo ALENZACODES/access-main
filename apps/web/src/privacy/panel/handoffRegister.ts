@@ -63,6 +63,13 @@ export const HANDOFF_REGISTER: readonly HandoffRow[] = [
     ["Your phone or calling app", "Votre téléphone ou votre application d’appel"],
     ["The digits of a help line’s number, from the offline pack", "Les chiffres du numéro d’une ligne d’aide, tirés du pack hors ligne"],
   ),
+  row(
+    "tel",
+    "apps/web/src/shell/EmergencyContacts.tsx",
+    1,
+    ["Your phone or calling app", "Votre téléphone ou votre application d’appel"],
+    ["The digits of an emergency or support number that is part of the App", "Les chiffres d’un numéro d’urgence ou de soutien qui fait partie de l’application"],
+  ),
 ];
 
 export type HandoffProblemCode =

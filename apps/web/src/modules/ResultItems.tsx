@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import type { ModuleId, ModuleResult, Provenance } from "@access/shared";
+import { httpsHref } from "../places/plainText.ts";
 
 const PAGE_SIZE = 40;
 
@@ -16,6 +17,7 @@ export interface ItemView {
   licence: string | null;
   date: string | null;
   tier: string | null;
+  href?: string;
 }
 
 /** Lane message keys are not shell strings. The shell chooses its own sentence for each state. The linked-records sentence is only used when the list is not empty. */
@@ -76,6 +78,7 @@ export function toItemView(id: ModuleId, item: unknown, locale: Locale, index: n
   if (id === "navigator") {
     const label = text(item.name, locale);
     if (!label) return null;
+    const page = locale === "fr" ? httpsHref(typeof item.frenchOfficialUrl === "string" ? item.frenchOfficialUrl : null) : null;
     return {
       key,
       label,
@@ -83,6 +86,7 @@ export function toItemView(id: ModuleId, item: unknown, locale: Locale, index: n
       licence: text(item.licenceNote, locale),
       date: text(item.retrievedOn, locale),
       tier: recordTier(item),
+      href: page ?? httpsHref(typeof item.officialUrl === "string" ? item.officialUrl : undefined) ?? undefined,
     };
   }
   const label = text(item.name, locale) ?? text(item.title, locale) ?? text(item.summary, locale);
@@ -91,7 +95,8 @@ export function toItemView(id: ModuleId, item: unknown, locale: Locale, index: n
   const meta = isRecord(item.provenance)
     ? fromProvenance(item.provenance as unknown as Provenance)
     : { source: null, licence: null, date: null, tier: null };
-  return { key, label, ...(lang && lang !== locale ? { lang } : {}), ...meta };
+  const href = id === "games" ? `/more/games#${encodeURIComponent(key)}` : undefined;
+  return { key, label, ...(lang && lang !== locale ? { lang } : {}), ...meta, ...(href ? { href } : {}) };
 }
 
 export function ResultItems({ id, items }: { id: ModuleId; items: readonly unknown[] }) {
@@ -101,7 +106,18 @@ export function ResultItems({ id, items }: { id: ModuleId; items: readonly unkno
     .map((item, index) => toItemView(id, item, locale, index))
     .filter((view): view is ItemView => view !== null);
   const [page, setPage] = useState(0);
+  const [focusPage, setFocusPage] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
   useEffect(() => { setPage(0); }, [items]);
+  useEffect(() => {
+    if (!focusPage) return;
+    setFocusPage(false);
+    listRef.current?.focus();
+  }, [page, focusPage]);
+  const turn = (next: number) => {
+    setFocusPage(true);
+    setPage(next);
+  };
   if (views.length === 0) return null;
   const pages = Math.max(1, Math.ceil(views.length / PAGE_SIZE));
   const safePage = Math.min(page, pages - 1);
@@ -111,7 +127,7 @@ export function ResultItems({ id, items }: { id: ModuleId; items: readonly unkno
   return (
     <div className="stack">
     {pages > 1 ? <p role="status">{t("map.pageStatus", { from: start + 1, to: start + shown.length, total: views.length })}</p> : null}
-    <ul className="stack result-items">
+    <ul className="stack result-items" ref={listRef} tabIndex={-1}>
       {shown.map((view) => (
         <li key={view.key}>
           {id === "finders" ? (
@@ -143,14 +159,20 @@ export function ResultItems({ id, items }: { id: ModuleId; items: readonly unkno
               </div>
             </dl>
           ) : null}
+          {view.href ? (
+            <p>{view.href.startsWith("/")
+              ? <Link to={view.href} style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>{t("modules.play")}</Link>
+              : <a href={view.href} target="_blank" rel="noopener noreferrer">{t("modules.officialPage")}</a>}
+            </p>
+          ) : null}
           {view.lang ? <p className="result-note">{t(view.lang === "en" ? "modules.inEnglish" : "modules.inFrench")}</p> : null}
         </li>
       ))}
     </ul>
     {pages > 1 ? (
       <div className="button-row">
-        <button type="button" disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>{t("map.previous")}</button>
-        <button type="button" disabled={safePage >= pages - 1} onClick={() => setPage(safePage + 1)}>{t("map.next")}</button>
+        <button type="button" disabled={safePage === 0} onClick={() => turn(safePage - 1)}>{t("map.previous")}</button>
+        <button type="button" disabled={safePage >= pages - 1} onClick={() => turn(safePage + 1)}>{t("map.next")}</button>
       </div>
     ) : null}
     </div>

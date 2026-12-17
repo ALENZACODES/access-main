@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { combinedStatus, recordedStatus } from "./accessStatus.ts";
+import { combinedStatus, entranceVerdict, recordedStatus } from "./accessStatus.ts";
+import { closureNotice, stripMarkup } from "../places/plainText.ts";
+import { rememberMapView, takeMapView } from "../places/listMemory.ts";
 import { panMapTo, silenceMapMotion, zoomMapBy } from "./camera.ts";
 import { FeatureList } from "./FeatureList.tsx";
 import { useDocumentTitle } from "../shell/useDocumentTitle.ts";
@@ -15,8 +17,8 @@ import "./map.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 type Category = "washroom" | "venue" | "transit";
-type Need = "entrance" | "toilet" | "changing" | "boarding";
-type Status = "yes" | "no" | "unknown";
+type Need = "entrance" | "toilet" | "changing" | "adultChanging" | "boarding";
+type Status = "yes" | "no" | "unknown" | "conflict";
 type Fact = { value: unknown; source_id?: string; licence?: string; retrieved_at?: string; tier?: string };
 type Place = {
   id: string;
@@ -32,23 +34,20 @@ type Place = {
   osmCredit?: boolean;
 };
 const categories: Category[] = ["washroom", "venue", "transit"];
-const needs: Need[] = ["entrance", "toilet", "changing", "boarding"];
+const needs: Need[] = ["entrance", "toilet", "changing", "adultChanging", "boarding"];
 const fields: Record<Need, string[]> = {
   // Same aliases as the place page. step_free=no is never hidden behind wheelchair=yes.
   entrance: ["entrance:step_free", "step_free", "step_free_entrance", "wheelchair:entrance", "entrance_wheelchair", "wheelchair"],
   toilet: ["accessible_washroom", "toilets_wheelchair", "wheelchair_toilet", "toilets:wheelchair", "wheelchair:toilet"],
   changing: ["changing_table", "changing_table_available"],
+  adultChanging: ["adult_changing_table", "adult_change_table"],
   boarding: ["wheelchair_boarding", "wheelchair_boarding_available"],
 };
-const PAINT: Record<Status, string> = { yes: "#146b44", no: "#a42b31", unknown: "#394c77" };
+const PAINT: Record<Status, string> = { yes: "#146b44", no: "#a42b31", unknown: "#394c77", conflict: "#8a5a00" };
 
 function factFrom(value: unknown): Fact {
   if (value && typeof value === "object" && "value" in value) return value as Fact;
   return { value };
-}
-
-function status(value: unknown): Status {
-  return recordedStatus(value);
 }
 
 function needValues(place: Place, need: Need): unknown[] {
@@ -68,8 +67,22 @@ function needStatus(place: Place, need: Need): Status {
 }
 
 function displayStatus(place: Place): Status {
-  const recorded = place.facts.wheelchair;
-  return status(recorded?.value);
+  const precomputed = place.facts.entrance_status?.value ?? place.facts.entrance_status;
+  return entranceVerdict(place.facts, precomputed);
+}
+
+function placeClosure(place: Place): "closed" | "construction" | null {
+  const direct = String(place.facts.closure?.value ?? place.facts.status?.value ?? "").toLowerCase();
+  if (direct === "closed" || direct === "construction") return direct;
+  const description = place.facts.description?.value;
+  return typeof description === "string" ? closureNotice(description) : null;
+}
+
+function shownTier(value: unknown): string {
+  if (value === 0 || value === "0") return "0";
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
+  if (typeof value === "string" && value.trim() && value.trim().toUpperCase() !== "UNKNOWN") return value.trim();
+  return "";
 }
 
 function fromProperties(
@@ -92,7 +105,9 @@ function fromProperties(
   const facts: Record<string, Fact> = {};
   for (const [key, value] of Object.entries({ ...props, ...parsed })) {
     if (["id", "place_id", "name", "tranche", "category", "kind", "fields", "lat", "lon"].includes(key)) continue;
-    facts[key] = factFrom(value);
+    const fact = factFrom(value);
+    if ((key === "description" || key === "name") && typeof fact.value === "string") fact.value = stripMarkup(fact.value);
+    facts[key] = fact;
   }
   const provenance = provenanceFromFeature(props, file, catalogue);
   return {
@@ -129,7 +144,9 @@ export function MapPage() {
   const [places, setPlaces] = useState<Place[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [enabled, setEnabled] = useState<Category[]>(categories);
-  const [selectedNeeds, setSelectedNeeds] = useState<Need[]>([]);
+  const mapMemory = useRef(takeMapView());
+  const [selectedNeeds, setSelectedNeeds] = useState<Need[]>(() => (mapMemory.current?.needs ?? []).filter((item): item is Need => (needs as readonly string[]).includes(item)));
+  const [includeUnrecorded, setIncludeUnrecorded] = useState(Boolean(mapMemory.current?.includeUnrecorded));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const online = useOnline();
@@ -139,7 +156,11 @@ export function MapPage() {
   const mapControlsOff = libraryError || !mapReady;
 
   const visible = useMemo(() => places.filter((place) => enabled.includes(place.category) &&
-    selectedNeeds.every((need) => needStatus(place, need) !== "no")), [places, enabled, selectedNeeds]);
+    selectedNeeds.every((need) => {
+      const verdict = need === "entrance" ? displayStatus(place) : needStatus(place, need);
+      if (verdict === "yes") return true;
+      return verdict === "unknown" && includeUnrecorded;
+    })), [places, enabled, selectedNeeds, includeUnrecorded]);
   const selected = visible.find((place) => place.id === selectedId) ?? null;
 
   const refresh = useCallback(() => {
@@ -227,8 +248,8 @@ export function MapPage() {
                   ...(named ? {} : { filter: ["all", ["==", ["geometry-type"], "Point"], ["==", ["get", "tranche"], category]] as import("maplibre-gl").FilterSpecification }),
                   layout: { visibility: enabledRef.current.includes(category) ? "visible" : "none" },
                   paint: {
-                    "circle-color": ["match", ["downcase", ["to-string", ["coalesce", ["get", "wheelchair"], "unknown"]]],
-                      "yes", PAINT.yes, "true", PAINT.yes, "no", PAINT.no, "false", PAINT.no, PAINT.unknown],
+                    "circle-color": ["match", ["downcase", ["to-string", ["coalesce", ["get", "entrance_status"], "unknown"]]],
+                      "yes", PAINT.yes, "no", PAINT.no, "conflict", PAINT.conflict, PAINT.unknown],
                     "circle-radius": 8, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2,
                   },
                 });
@@ -352,7 +373,8 @@ export function MapPage() {
     statusCode: displayStatus(place), status: t(`map.${displayStatus(place)}`),
     source: place.source || "UNKNOWN", licence: place.licence || "UNKNOWN",
     retrievedAt: place.retrieved || "UNKNOWN", retrievedOn: place.retrieved || "UNKNOWN",
-    tier: place.tier || "UNKNOWN", osmCredit: Boolean(place.osmCredit),
+    tier: shownTier(place.tier) || "UNKNOWN", osmCredit: Boolean(place.osmCredit),
+    closure: placeClosure(place),
   })), [visible, t]);
 
   return (
@@ -373,9 +395,13 @@ export function MapPage() {
           <input type="checkbox" checked={selectedNeeds.includes(need)} onChange={() => setSelectedNeeds((old) => old.includes(need) ? old.filter((n) => n !== need) : [...old, need])} />
           {t(`map.${need}`)}
         </label>)}
+        <label className="map-chip">
+          <input type="checkbox" checked={includeUnrecorded} onChange={() => setIncludeUnrecorded((value) => !value)} />
+          {t("map.includeUnrecorded")}
+        </label>
       </fieldset>
       <div className="map-legend" role="group" aria-label={t("map.legend")}>
-        {(["yes", "no", "unknown"] as Status[]).map((state) => <span key={state} className={`map-legend-${state}`}><i aria-hidden="true" />{t(`map.${state}`)}</span>)}
+        {(["yes", "no", "conflict", "unknown"] as Status[]).map((state) => <span key={state} className={`map-legend-${state}`}><i aria-hidden="true" />{t(`map.${state}`)}</span>)}
       </div>
       <div className="map-toolbar" role="group" aria-label={t("map.viewControls")} aria-describedby={libraryError ? "map-library-error" : undefined}>
         <button type="button" disabled={mapControlsOff} onClick={() => mapRef.current && zoomMapBy(mapRef.current, 1)}>{t("map.zoomIn")}</button>
@@ -405,6 +431,7 @@ export function MapPage() {
             ) : <p id={listId} tabIndex={-1}>{t("map.empty")}</p>}
         </section>
         {selected && <aside className="map-detail" aria-label={t("map.selected")}>
+          {placeClosure(selected) ? <p role="status">{t(`map.closure.${placeClosure(selected)}`)}</p> : null}
           <h2>{selected.name}</h2>
           <button type="button" onClick={() => setSelectedId(null)}>{t("map.close")}</button>
           <dl>
@@ -419,7 +446,7 @@ export function MapPage() {
               </div>;
             })}
           </dl>
-          <Link to={`/places/${encodeURIComponent(selected.id)}`}>{t("map.open")}</Link>
+          <Link to={`/places/${encodeURIComponent(selected.id)}`} onClick={() => rememberMapView({ entrance: selectedNeeds.includes("entrance"), includeUnrecorded, needs: selectedNeeds, scroll: window.scrollY })}>{t("map.open")}</Link>
         </aside>}
       </div>
       <p className="map-attribution"><a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">{t("map.attribution")}</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">{t("map.odbl")}</a></p>

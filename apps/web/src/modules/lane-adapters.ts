@@ -179,10 +179,12 @@ export function createJourneyModule(source: PackSource): JourneyModule {
           locale,
           now: ctx.nowIso,
           offline: request.offline,
+          signal: ctx.signal,
         });
         if (result.missingRegions.length > 0) return ready([], "noArea");
         const item = rollPlan(result, origin, destination, locale);
         if (!item) return ready([], result.missingTimetables.length > 0 ? "missingTimetable" : result.notices.includes(messages[locale].far) ? "tooFar" : "noRoute");
+        if (result.roll?.notes?.length) item.notices = [...(item.notices ?? []), ...result.roll.notes];
         const note = preferenceNotice(request.routingPreference, locale);
         if (note) item.notices = [...(item.notices ?? []), note];
         const asOf = latest(result.roll?.evidence.map((entry) => entry.retrievedAt) ?? []);

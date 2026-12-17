@@ -15,6 +15,7 @@ import { createSavedViewStore } from "../data-status/savedViews.ts";
 import { Button } from "../design/Button.tsx";
 import { ConfirmDialog } from "../design/ConfirmDialog.tsx";
 import { ErrorActions } from "../shell/ErrorActions.tsx";
+import { BUILD_COMMIT, BUILD_DATE, BUILD_ID } from "../buildInfo.ts";
 import { useDocumentTitle } from "../shell/useDocumentTitle.ts";
 import { useOnline } from "../shell/useOnline.ts";
 import { clearCachedRecords, listCacheEntries, summarizeStorage, type StorageSummary } from "../storage/repository.ts";
@@ -38,6 +39,7 @@ export function DataStatusPage() {
   const [confirming, setConfirming] = useState(false);
   const [cleared, setCleared] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const clearRef = useRef<HTMLButtonElement>(null);
   const clearedRef = useRef<HTMLParagraphElement>(null);
   const panelHostRef = useRef<HTMLDivElement>(null);
@@ -57,11 +59,18 @@ export function DataStatusPage() {
   };
 
   const load = () => {
-    void summarizeStorage().then(setSummary);
-    void listCacheEntries().then((list) => {
-      setEntries(list);
-      setLoaded(true);
-    });
+    setLoadFailed(false);
+    void Promise.all([summarizeStorage(), listCacheEntries()]).then(
+      ([nextSummary, list]) => {
+        setSummary(nextSummary);
+        setEntries(list);
+        setLoaded(true);
+      },
+      () => {
+        setLoadFailed(true);
+        setLoaded(true);
+      },
+    );
   };
 
   useEffect(() => {
@@ -145,6 +154,13 @@ export function DataStatusPage() {
     <div className="stack">
       <h1>{t("data.title")}</h1>
       <p className="lead">{t("data.lead")}</p>
+      <p>{BUILD_COMMIT ? t("data.buildRecorded", { commit: BUILD_COMMIT, date: BUILD_DATE || BUILD_ID }) : t("footer.build", { id: BUILD_ID })}</p>
+      {loadFailed ? (
+        <div className="stack">
+          <p role="status">{t("data.loadFailed")}</p>
+          <ErrorActions state="storageUnavailable" onRetry={load} />
+        </div>
+      ) : null}
       <section className="panel" aria-labelledby="connection-title">
         <h2 id="connection-title">{t("data.connection")}</h2>
         <p role="status">{online ? t("footer.online") : t("footer.offline")}</p>

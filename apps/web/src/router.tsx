@@ -1,4 +1,4 @@
-import { createBrowserRouter, useOutlet, type RouteObject } from "react-router-dom";
+import { createBrowserRouter, Navigate, useOutlet, type RouteObject } from "react-router-dom";
 import { Section } from "./modules/Section.tsx";
 import { optionalPage, optionalRoutes } from "./modules/optionalRoutes.ts";
 import { HomePage } from "./pages/HomePage.tsx";
@@ -72,6 +72,8 @@ export const routes: RouteObject[] = [
       { path: "onboarding", element: <OnboardingPage /> },
       { path: "profile", element: <Section><ProfilePage /></Section> },
       { path: "data-status", element: <Section><DataStatusPage /></Section> },
+      { path: "data", element: <Section><Navigate to="/data-status" replace /></Section> },
+      { path: "tools", element: <Section><Navigate to="/more" replace /></Section> },
       { path: "build-card", element: <Section><BuildCardPage /></Section> },
       { path: "offline", element: <Section><OfflineWithEvidenceWorkbench /></Section> },
       { path: "input-workbench", element: <Section><InputWorkbenchPage /></Section> },

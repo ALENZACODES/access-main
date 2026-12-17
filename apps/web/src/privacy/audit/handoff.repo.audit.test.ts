@@ -38,7 +38,7 @@ describe("hand-off links in the source", () => {
   });
 
   it("counts what the register lists", () => {
-    expect(handoffCounts(HANDOFF_REGISTER)).toEqual({ total: 3, uses: 3, schemes: 3, files: 3 });
+    expect(handoffCounts(HANDOFF_REGISTER)).toEqual({ total: 4, uses: 4, schemes: 3, files: 4 });
   });
 
   it("has a pattern for each kind of link the register can name", () => {

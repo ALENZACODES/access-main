@@ -34,6 +34,7 @@ export const DEVICE_REGISTER: readonly DeviceRow[] = [
   { kind: "cache", name: "map-tile-list-v1", match: "exact", path: "apps/web/src/map/tileCache.ts", holds: { en: "The list of map tiles saved for offline use", fr: "La liste des tuiles de carte enregistrées pour l’usage hors ligne" }, source: SOURCE, recordedOn: REVIEWED },
   { kind: "cache", name: "data-status-", match: "prefix", path: "apps/web/src/data-status/offline.ts", holds: { en: "Copies of data status pages and files, kept so they open without a connection", fr: "Des copies des pages et des fichiers sur l’état des données, gardées pour s’ouvrir sans connexion" }, source: SOURCE, recordedOn: REVIEWED },
   { kind: "cache", name: "app-shell-", match: "prefix", path: "apps/web/src/states/serviceWorker.ts", holds: { en: "Copies of App pages, kept so they open without a connection", fr: "Des copies des pages de l’App, gardées pour s’ouvrir sans connexion" }, source: SOURCE, recordedOn: REVIEWED },
+  { kind: "database", name: "access-saved-places", match: "exact", path: "apps/web/src/places/savedPlaces.ts", holds: { en: "Places you chose to keep in this browser", fr: "Les lieux que vous avez choisi de garder dans ce navigateur" }, source: SOURCE, recordedOn: REVIEWED },
   { kind: "database", name: "app-offline-regions", match: "exact", path: "apps/web/src/offline/robust/indexedCellStore.ts", holds: { en: "Offline region data you downloaded", fr: "Les données de région hors ligne que vous avez téléchargées" }, source: SOURCE, recordedOn: REVIEWED },
 ];
 

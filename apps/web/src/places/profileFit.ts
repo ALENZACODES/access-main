@@ -1,6 +1,7 @@
 import type { PackRecord, UserProfile } from "@access/shared";
+import { compareMobilityProfile, lengthToMm, parseTransferSide } from "@access-tools/place/mobility";
 
-export type FitAnswer = "yes" | "no" | "unknown" | "not-saved";
+export type FitAnswer = "yes" | "no" | "unknown" | "not-saved" | "conflict";
 
 export interface ProfileComparison {
   equipment: string | null;
@@ -11,7 +12,6 @@ export interface ProfileComparison {
 
 const TRANSFER_KEYS = ["transfer_side", "toilets:transfer", "wheelchair:transfer"] as const;
 const LENGTH_KEYS = ["clear_length_mm", "door_clear_length_mm", "chair_length_mm"] as const;
-const WIDTH_KEYS = ["door_clear_width_mm", "door_width_mm"] as const;
 
 function fieldText(record: PackRecord, key: string): string | null {
   const value = record.fields[key]?.value;
@@ -21,28 +21,35 @@ function fieldText(record: PackRecord, key: string): string | null {
   return text;
 }
 
-function millimetres(record: PackRecord, keys: readonly string[]): number | null {
+const DOOR_KEYS = ["door_clear_width_mm", "door_width_mm", "door_width", "door:width", "entrance:width"] as const;
+
+function doorReading(key: string, text: string): { key: string; value: string } {
+  if ((key === "door_width" || key === "door:width" || key === "entrance:width") && /^[0-9]+(?:\.[0-9]+)?$/.test(text)) {
+    return { key, value: `${text} m` };
+  }
+  return { key, value: text };
+}
+
+function doorReadings(record: PackRecord): Array<{ key: string; value: string }> {
+  return DOOR_KEYS.flatMap((key) => {
+    const text = fieldText(record, key);
+    return text ? [doorReading(key, text)] : [];
+  });
+}
+
+function lengthMillimetres(record: PackRecord, keys: readonly string[]): number | null {
   for (const key of keys) {
     const text = fieldText(record, key);
     if (!text) continue;
-    const value = Number(text);
-    if (Number.isFinite(value) && value > 0) return value;
+    const value = lengthToMm(text, key.endsWith("_mm"));
+    if (value !== null) return value;
   }
   return null;
 }
 
-function compareSize(saved: number | null, recorded: number | null): FitAnswer {
-  if (saved === null) return "not-saved";
-  if (recorded === null) return "unknown";
-  return recorded >= saved ? "yes" : "no";
-}
-
-function transferMatches(saved: string, recorded: string): boolean {
-  const want = saved.toLowerCase();
-  const got = recorded.toLowerCase();
-  if (want === "prefer_not_to_say") return false;
-  if (want === "both" || got === "both") return true;
-  return want === got;
+function verdictAnswer(verdict: "yes" | "no" | "conflict" | "unknown"): FitAnswer {
+  if (verdict === "yes" || verdict === "no" || verdict === "conflict") return verdict;
+  return "unknown";
 }
 
 /** What the saved profile can be compared with on this record. Missing measurements stay unknown. */
@@ -54,18 +61,28 @@ export function compareProfile(profile: UserProfile | null | undefined, record: 
   const transferSaved = profile.transfer_side_preference;
   const useful = Boolean(equipment) || widthSaved !== null || lengthSaved !== null || (transferSaved !== null && transferSaved !== "prefer_not_to_say");
   if (!useful) return null;
-  const widthRecorded = millimetres(record, WIDTH_KEYS);
-  const lengthRecorded = millimetres(record, LENGTH_KEYS);
+  const readings = doorReadings(record);
+  const compared = compareMobilityProfile(
+    {
+      chairWidth: widthSaved,
+      transferSide: transferSaved && transferSaved !== "prefer_not_to_say" ? transferSaved : undefined,
+    },
+    { doorWidths: readings, transferSide: TRANSFER_KEYS.map((key) => fieldText(record, key)).find((value) => value) ?? undefined },
+  );
+  const widthRecorded = readings.map((reading) => lengthToMm(reading.value, reading.key.endsWith("_mm"))).find((value) => value !== null) ?? null;
+  const lengthRecorded = lengthMillimetres(record, LENGTH_KEYS);
   const transferRecorded = TRANSFER_KEYS.map((key) => fieldText(record, key)).find((value) => value) ?? null;
   const transferAnswer: FitAnswer = !transferSaved || transferSaved === "prefer_not_to_say"
     ? "not-saved"
-    : transferRecorded === null
+    : !transferRecorded || !parseTransferSide(transferRecorded)
       ? "unknown"
-      : transferMatches(transferSaved, transferRecorded) ? "yes" : "no";
+      : verdictAnswer(compared.transferSide);
+  const widthAnswer: FitAnswer = widthSaved === null ? "not-saved" : verdictAnswer(compared.doorWidth);
+  const lengthAnswer: FitAnswer = lengthSaved === null ? "not-saved" : lengthRecorded === null ? "unknown" : lengthRecorded >= lengthSaved ? "yes" : "no";
   return {
     equipment: equipment && equipment !== "prefer_not_to_say" ? equipment : null,
-    width: { saved: widthSaved, recorded: widthRecorded, answer: compareSize(widthSaved, widthRecorded) },
-    length: { saved: lengthSaved, recorded: lengthRecorded, answer: compareSize(lengthSaved, lengthRecorded) },
-    transfer: { saved: transferSaved, recorded: transferRecorded, answer: transferAnswer },
+    width: { saved: widthSaved, recorded: compared.doorWidth === "conflict" ? null : widthRecorded, answer: widthAnswer },
+    length: { saved: lengthSaved, recorded: lengthRecorded, answer: lengthAnswer },
+    transfer: { saved: transferSaved, recorded: parseTransferSide(transferRecorded) ? transferRecorded : null, answer: transferAnswer },
   };
 }

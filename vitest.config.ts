@@ -56,6 +56,8 @@ const slimLaneAliases = Object.fromEntries([
   slimLane("@access-tools/games/shell", "access-tools", "packages/games", "src/shell.ts", path.resolve(root, "apps/web/src/modules/games-shell-fallback.ts")),
   slimLane("@access-tools/games/library", "access-tools", "packages/games", "src/library.ts", path.resolve(root, "apps/web/src/modules/games-shell-fallback.ts")),
   slimLane("@access-tools/navigator/shell", "access-tools", "packages/navigator", "src/shell.ts", path.resolve(root, "apps/web/src/modules/navigator-shell-fallback.ts")),
+  slimLane("@access-tools/place/mobility", "access-tools", "packages/place", "src/mobility.ts", path.resolve(root, "apps/web/src/places/mobility-fallback.ts")),
+  slimLane("@access/help/emergency-contacts", "access-help", "packages/help", "src/emergency-contacts.ts", path.resolve(root, "apps/web/src/shell/emergency-fallback.ts")),
 ]);
 
 /** More hub packages, synced by scripts/sync-hub.mjs. Same list as hubAliases in apps/web/vite.config.ts. */

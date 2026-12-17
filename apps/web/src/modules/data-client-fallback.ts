@@ -3,10 +3,15 @@ import type { PackRecord, PackSourceEntry } from "@access/shared";
 export type { PackRecord, PackSourceEntry };
 
 /** Where a record probably is: its cell (from the search index) and its tranche. */
-export type PlaceLookupHint = { cells?: string[]; tranche?: string };
+export type PlaceLookupHint = { cells?: string[]; tranche?: string; storedOnly?: boolean };
 /** One entry of a cell's search index. */
 export type SearchHit = { id: string; tranche: string; name: string | null; nameNorm: string; lat: number; lon: number };
-export type SearchOptions = { near?: { lat: number; lon: number }; tranches?: string[]; limit?: number; region?: string };
+export type SearchOptions = { near?: { lat: number; lon: number }; tranches?: string[]; limit?: number; region?: string; signal?: AbortSignal };
+export type LoadPhase = "idle" | "loading" | "loaded" | "empty" | "partial" | "failed";
+export interface PackManifest {
+  builtAt: string;
+  sources: Array<{ sourceId: string; name: string; licence: string; retrieved: string; inWebPack: boolean; heldReason?: string | null }>;
+}
 
 /** Local stand-in for @access-main/data-client until that package is pinned on this branch. */
 export type PackSource = {
@@ -14,6 +19,7 @@ export type PackSource = {
   cellsFor: (area: unknown) => Promise<string[]>;
   records: (tranche: string, cell: string, signal?: AbortSignal) => AsyncGenerator<PackRecord> | AsyncIterable<PackRecord>;
   search: (text: string, opts: SearchOptions) => Promise<SearchHit[]>;
+  searchReport?: (text: string, opts: SearchOptions) => Promise<{ phase: LoadPhase; items: SearchHit[]; fault: string | null }>;
   /** Every indexed place, with no name filter. Optional so a stub source can omit it. */
   listIndexed?: (region?: string) => Promise<SearchHit[]>;
   get: (id: string, hint?: PlaceLookupHint) => Promise<PackRecord | null>;

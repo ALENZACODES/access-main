@@ -30,7 +30,7 @@ describe("the links-to-other-apps section", () => {
   it("shows the section with the real list and its buttons", () => {
     const html = make({ handoffs: HANDOFF_REGISTER }).c.html();
     expect(html).toContain("data-privacy-handoff");
-    expect(html).toContain("3 links are listed, at 3 places in 3 files.");
+    expect(html).toContain("4 links are listed, at 4 places in 4 files.");
     expect(html).toContain("Your email app");
     expect(html).toContain("Download this list (CSV)");
   });
@@ -48,7 +48,7 @@ describe("downloading the list", () => {
   it("prepares a CSV and a text file and says so in both languages", () => {
     const { c } = make({ handoffs: HANDOFF_REGISTER });
     const csv = c.dispatch({ type: "export-handoff-csv" });
-    expect(csv.lastExport).toMatchObject({ mime: "text/csv", count: 3, filename: "the-app-links-to-other-apps-2026-11-20.csv" });
+    expect(csv.lastExport).toMatchObject({ mime: "text/csv", count: 4, filename: "the-app-links-to-other-apps-2026-11-20.csv" });
     expect(PANEL_STRINGS.en.status(csv.status!)).toBe("List of links that open another app prepared as CSV.");
     c.dispatch({ type: "set-locale", locale: "fr" });
     const text = c.dispatch({ type: "export-handoff-text" });

@@ -92,7 +92,7 @@ export function localizeRenderedPlace(root: ParentNode, locale: Locale): void {
     const valueCell = cell.parentElement?.querySelector("td");
     if (!valueCell) continue;
     const target = valueCell.querySelector("p") ?? valueCell;
-    const value = (target.textContent ?? "").trim();
+    const value = (target.textContent ?? "").replace(ENGLISH_ONLY, "").trim();
     const hours = formatOpeningHours(value, locale);
     if (hours && hours !== value && value.length < 240) target.textContent = hours;
     else {

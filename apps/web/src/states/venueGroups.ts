@@ -70,10 +70,23 @@ interface Item {
 function cluster(items: readonly Item[]): Item[][] {
   const parent = items.map((_, i) => i);
   const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i]!)));
+  const pairs: Array<{ i: number; j: number; metres: number }> = [];
   for (let i = 0; i < items.length; i++) {
     for (let j = i + 1; j < items.length; j++) {
-      if (distanceMetres(items[i]!.point!, items[j]!.point!) <= VENUE_RADIUS_METRES) parent[find(i)] = find(j);
+      if (items[i]!.kind === "main" && items[j]!.kind === "main") continue;
+      const metres = distanceMetres(items[i]!.point!, items[j]!.point!);
+      if (metres <= VENUE_RADIUS_METRES) pairs.push({ i, j, metres });
     }
+  }
+  // Shorter links first, then stable ids, so the groups do not depend on input order.
+  pairs.sort((a, b) => a.metres - b.metres || items[a.i]!.place.id.localeCompare(items[b.i]!.place.id) || items[a.j]!.place.id.localeCompare(items[b.j]!.place.id));
+  for (const pair of pairs) {
+    const left = find(pair.i);
+    const right = find(pair.j);
+    if (left === right) continue;
+    const mains = (root: number) => items.filter((_, index) => find(index) === root && items[index]!.kind === "main").length;
+    if (mains(left) + mains(right) > 1) continue;
+    parent[right] = left;
   }
   const out = new Map<number, Item[]>();
   items.forEach((it, i) => {
@@ -160,7 +173,7 @@ export function buildVenueGroups(places: readonly PackPlaceRecord[]): VenueData 
         for (const x of clusters[a]!) for (const y of clusters[b]!) nearest = Math.min(nearest, distanceMetres(x.point!, y.point!));
       }
     }
-    apart.push({ key, label: venueDisplayBase(items[0]!.place.name) ?? titleOf(key), places: clusters.length, nearestMetres: nearest });
+    if (nearest > VENUE_RADIUS_METRES) apart.push({ key, label: venueDisplayBase(items[0]!.place.name) ?? titleOf(key), places: clusters.length, nearestMetres: nearest });
     for (const c of clusters) if (c.length >= 2) groups.push(groupOf(key, c, nameOnly));
   }
   groups.sort((a, b) => b.members.length - a.members.length || (a.label < b.label ? -1 : a.label > b.label ? 1 : a.key < b.key ? -1 : a.key > b.key ? 1 : a.members[0]!.id < b.members[0]!.id ? -1 : 1));
@@ -193,8 +206,8 @@ export function venueSummary(d: VenueData, locale: Locale): string[] {
 export function venueCaveat(locale: Locale): string {
   return t(
     locale,
-    `Places are grouped when their names share the same words and, where both have a map point, they are within ${VENUE_RADIUS_METRES} m. Grouping does not mean an entrance leads to the place or that one part's tag applies to another.`,
-    `Les lieux sont regroupés quand leurs noms partagent les mêmes mots et, si les deux ont un point de carte, qu’ils sont à moins de ${VENUE_RADIUS_METRES} m. Le regroupement ne signifie pas qu’une entrée mène au lieu ni que l’étiquette d’une partie s’applique à une autre.`,
+    `Places are grouped when their names share the same words and, where both have a map point, they are within ${VENUE_RADIUS_METRES} m. Two main places are not combined only because they are within 25 m. Grouping does not mean an entrance leads to the place or that one part's tag applies to another.`,
+    `Les lieux sont regroupés quand leurs noms partagent les mêmes mots et, si les deux ont un point de carte, qu’ils sont à moins de ${VENUE_RADIUS_METRES} m. Deux lieux principaux ne sont pas réunis seulement parce qu’ils sont à moins de 25 m. Le regroupement ne signifie pas qu’une entrée mène au lieu ni que l’étiquette d’une partie s’applique à une autre.`,
   );
 }
 

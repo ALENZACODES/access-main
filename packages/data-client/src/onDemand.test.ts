@@ -136,13 +136,84 @@ describe("fetchOnDemand", () => {
     expect(near[0]!.distanceM).toBeLessThan(100);
   });
 
-  it("offline with nothing stored, finds nothing and does not throw", async () => {
+  it("offline with nothing stored rejects instead of returning an empty list", async () => {
     const p = pack();
     const client = createPackSource({ baseUrl: "/data/", fetch: p.fetcher, db: "memory", fetchOnDemand: true });
     await client.manifest();
     p.goOffline();
-    expect(await client.search("union", {})).toEqual([]);
-    expect(await client.get(library.id, { cells: [TOR] })).toBeNull();
-    expect(await client.nearby!({ lat: 43.645, lon: -79.38 }, { tranches: ["washroom"], radiusM: 1000, limit: 5 })).toEqual([]);
+    await expect(client.search("union", {})).rejects.toMatchObject({ code: "network", part: "search" });
+    await expect(client.get(library.id, { cells: [TOR] })).rejects.toMatchObject({ code: "network" });
+    await expect(client.nearby!({ lat: 43.645, lon: -79.38 }, { tranches: ["washroom"], radiusM: 1000, limit: 5 })).rejects.toMatchObject({ code: "network", part: "nearby" });
+  });
+
+  it("returns an empty list only when the index loads and nothing matches", async () => {
+    const p = pack();
+    const client = createPackSource({ baseUrl: "/data/", fetch: p.fetcher, db: "memory", fetchOnDemand: true });
+    expect(await client.search("zzzz-not-a-place", { region: "toronto" })).toEqual([]);
+  });
+
+  it("rejects an HTTP 500 and corrupt index instead of returning no matches", async () => {
+    const refused = pack();
+    const client = createPackSource({
+      baseUrl: "/data/",
+      db: "memory",
+      fetchOnDemand: true,
+      fetch: async (input) => {
+        const path = String(input);
+        if (path.endsWith(".json.gz")) return new Response("no", { status: 500 });
+        return refused.fetcher(input);
+      },
+    });
+    await expect(client.search("union", { region: "toronto" })).rejects.toMatchObject({ code: "network", part: "search" });
+    const corrupt = createPackSource({
+      baseUrl: "/data/",
+      db: "memory",
+      fetchOnDemand: true,
+      fetch: async (input) => {
+        const path = String(input);
+        if (path.endsWith(".json.gz")) return new Response(new Uint8Array([1, 2, 3]));
+        return refused.fetcher(input);
+      },
+    });
+    await expect(corrupt.search("union", { region: "toronto" })).rejects.toMatchObject({ part: "search" });
+  });
+
+  it("lets a later manifest read succeed after a rejected one", async () => {
+    const p = pack();
+    let fail = true;
+    const client = createPackSource({
+      baseUrl: "/data/",
+      db: "memory",
+      fetch: async (input) => {
+        if (fail && String(input).endsWith("manifest.json")) throw new Error("offline");
+        return p.fetcher(input);
+      },
+    });
+    await expect(client.manifest()).rejects.toMatchObject({ code: "network" });
+    fail = false;
+    await expect(client.manifest()).resolves.toMatchObject({ version: 1 });
+  });
+
+  it("reads a previously fetched search index from IndexedDB while offline", async () => {
+    const p = pack();
+    const online = createPackSource({ baseUrl: "/data/", fetch: p.fetcher, db: "indexeddb", fetchOnDemand: true });
+    expect((await online.search("union", { region: "toronto" })).length).toBeGreaterThan(0);
+    await online.get(library.id, { cells: [TOR], tranche: "venue" });
+    const offline = createPackSource({
+      baseUrl: "/data/",
+      db: "indexeddb",
+      fetchOnDemand: true,
+      fetch: async () => { throw new Error("offline"); },
+    });
+    expect((await offline.search("union", { region: "toronto" })).map((hit) => hit.id)).toContain(library.id);
+    expect((await offline.get(library.id))?.id).toBe(library.id);
+  });
+
+  it("rejects a timed-out search instead of waiting for an empty list", async () => {
+    const controller = new AbortController();
+    controller.abort(new DOMException("timed out", "TimeoutError"));
+    const p = pack();
+    const client = createPackSource({ baseUrl: "/data/", fetch: p.fetcher, db: "memory", fetchOnDemand: true });
+    await expect(client.search("union", { signal: controller.signal })).rejects.toMatchObject({ name: "TimeoutError" });
   });
 });

@@ -11,6 +11,7 @@ import { UpdatePrompt } from "./UpdatePrompt.tsx";
 import { useApplyPreferences } from "./useApplyPreferences.ts";
 import { useOnline } from "./useOnline.ts";
 import { useCompactNav } from "./useCompactNav.ts";
+import { EmergencyContacts } from "./EmergencyContacts.tsx";
 
 const LINKS = [
   ["/", "nav.home", true],
@@ -173,6 +174,7 @@ export function AppShell() {
       <main id="main" tabIndex={-1} className="site-main">
         {language === "fr" ? <p className="translation-note" role="note">{t("language.provisional")}</p> : null}
         <p className="prototype-banner" role="note">{t("prototypeBanner")}</p>
+        <EmergencyContacts language={language} />
         <UpdatePrompt />
         <Boundary resetKey={location.pathname}>
           <Outlet />

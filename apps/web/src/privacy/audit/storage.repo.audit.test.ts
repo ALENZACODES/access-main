@@ -49,6 +49,8 @@ describe("storage keys in the source", () => {
     expect(covered.map((r) => r.key)).toEqual([
       "access.language",
       "access.language.set",
+      "access.map.return",
+      "access.places.return",
       "access.routeReports.v1",
       "app.corrections.v1",
       "app.pack-shortlist.v1",
