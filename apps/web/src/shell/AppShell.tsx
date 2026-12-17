@@ -190,6 +190,12 @@ export function AppShell() {
         <p>
           <Link className="text-link" to="/help">{t("footer.help")}</Link>
           {" · "}
+          <Link className="text-link" to="/privacy">{t("footer.privacyPage")}</Link>
+          {" · "}
+          <Link className="text-link" to="/accessibility">{t("footer.accessibility")}</Link>
+          {" · "}
+          <Link className="text-link" to="/sources">{t("footer.sources")}</Link>
+          {" · "}
           <Link className="text-link" to="/profile">{t("footer.privacy")}</Link>
         </p>
         <p>{t("noEndorsement")}</p>

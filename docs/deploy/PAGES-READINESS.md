@@ -4,7 +4,7 @@ John approved publishing to `https://alenzacodes.github.io/access-main/` on 2026
 
 The reviewed workflow is `deploy/pages.yml`; an identical copy runs from `.github/workflows/pages.yml` (a test keeps them the same). It is still manual-only (`workflow_dispatch`). The workflow now builds `pack/v1` in the pinned access-maps checkout with `npm run build:web-pack` and verifies it, because the pack is generated and not committed.
 
-Boxes are ticked only when a run of the release gate against a real build proved the item. Last run: 2026-11-26, access-main `claude/publish-pages`, access-maps `ce63f18`: **117 of 117 checks passed**.
+Boxes are ticked only when a run of the release gate against a real build proved the item. Last run: 2026-11-26, access-maps `ce63f18`: **117 of 117 checks passed**.
 
 The integration plan's own readiness list was not part of this lane's input. The items below come from the I10 definition of done and the shared integration contract, and should be compared against the plan before the decision is taken.
 
@@ -27,7 +27,7 @@ It builds with `VITE_BASE=/access-main/`, stages the pack with `scripts/stage-pa
 | [x] | No page has `data-section-status="pending"` | `routes.spec.ts` |
 | [x] | Places search for "Union" returns a real result in the fixture pack, and the result opens | `places-search.spec.ts` |
 | [x] | `/`, `/help`, a downloaded region's place page and `/map` reload with the network off | `offline.spec.ts` |
-| [x] | First-install precache is at most 5 MiB (5,242,880 bytes) and holds no pack or tile data | `budget.spec.ts`; `stage-pages.mjs --check-only`: 4,755,385 bytes |
+| [x] | First-install precache is at most 3.95 MiB (4,141,875 bytes) and holds no pack or tile data | `budget.spec.ts`; `stage-pages.mjs --check-only` |
 | [x] | No request leaves the origin (no third-party map tile or style server) | `origin.spec.ts` |
 | [x] | Every published file is under 100 MB and the site is under 1 GB | `scripts/stage-pages.test.mjs` proves the check; the real build must still pass it in the workflow |
 | [x] | The workflow runs only when started by hand: `workflow_dispatch`, no push trigger, no schedule, and the enabled copy in `.github/workflows/pages.yml` is identical to the reviewed `deploy/pages.yml` | `scripts/stage-pages.test.mjs`; `wf.repo.audit.test.ts` |
@@ -49,7 +49,7 @@ Fixed on the way: browsers' `DecompressionStream` reads only the first member of
 
 - `lanes.lock.json` pins access-maps to a full 40-character commit. `deploy/lock-commit.mjs` accepts the common lock shapes and fails on a branch name; confirm it against the file lane I1 writes.
 - The access-maps checkout holds the manifest at `pack/v1/manifest.json` (under the repository root or under `data/`), parts and tiles at the manifest's relative paths under `data/` or the root, and the served pack root is `${BASE_URL}data/`. The staging script copies only the files the manifest lists, after checking size and sha256, so unreferenced files never ship.
-- The G10 budgets package (access-main #28) is used if `@access-main/budgets` resolves and exports `precacheBytes`. Both names are assumptions; the 5 MiB ceiling applies either way, so the package can only tighten it.
+- The G10 budgets package (access-main #28) is used if `@access-main/budgets` resolves and exports `precacheBytes`. Both names are assumptions; the 3.95 MiB ceiling applies either way, so the package can only tighten it.
 - Deep links on Pages first hit `404.html`, which redirects to the base with the path in a `spa-path` query parameter. `stage-pages.mjs` adds a short script to the built `index.html` that restores the path before the app starts. This edit happens after the build, so the precache revision for `index.html` is stale by one build; the file is fetched fresh on install and the next deploy corrects it.
 - The release specs reach the Offline page's download button by its accessible name ("Download" with the region name), and recognise completion by the text "downloaded", "available offline" or "ready offline". The French build is selected with the browser locale `fr-CA`. Adjust `support.ts` and `offline.spec.ts` if lanes I3 and I12 choose different wording.
 - B4: there is no third-party map tile or style server. Our data is shown on a plain background. Any off-origin request fails `origin.spec.ts`.

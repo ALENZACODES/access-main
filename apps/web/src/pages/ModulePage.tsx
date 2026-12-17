@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { FINDER_KINDS, type FinderKind, type JourneyPlan, type ModuleId, type ModuleResult } from "@access/shared";
 import { Button } from "../design/Button.tsx";
 import { ChoiceGroup, TextInput } from "../design/fields.tsx";
@@ -25,8 +26,7 @@ import { moduleStateFor, moduleStateView, type ModuleAvailability } from "../sta
 import { useFailureStreak } from "../states/useFailureStreak.ts";
 import { ElevatorNotices } from "../states/ElevatorNotices.tsx";
 
-// The place-list tools are most of this page's code. In their own chunk the page stays well under the
-// 512 KiB per-file cap; the chunk is still precached, so it works offline like the rest of the page.
+// The place-list tools are most of this page's code. They load when Places is opened and are not part of the first install.
 const PackPlaces = lazy(() => import("../states/PackPlaces.tsx").then((module) => ({ default: module.PackPlaces })));
 
 const COPY: Record<ModuleId, { title: string; body: string }> = {
@@ -43,7 +43,8 @@ const COPY: Record<ModuleId, { title: string; body: string }> = {
  * (lane-adapters.ts) says why nothing was planned, so the Day 22 no-route
  * notice is not added on top of it.
  */
-const JOURNEY_NOT_PLANNED = new Set(["journey.awaiting", "journey.needBoth", "journey.notFound", "journey.ambiguous", "journey.noCoordinates", "journey.noArea"]);
+const JOURNEY_NOT_PLANNED = new Set(["journey.awaiting", "journey.needBoth", "journey.notFound", "journey.ambiguous", "journey.noCoordinates", "journey.outsideRegion", "journey.noPath", "journey.noArea", "journey.missingTimetable"]);
+const JOURNEY_NEXT = new Set(["journey.outsideRegion", "journey.noPath", "journey.noArea", "journey.missingTimetable", "journey.noRoute", "journey.tooFar"]);
 
 /** The pack the Offline pack page downloads. */
 const OFFLINE_PACK_ID = "toronto";
@@ -67,6 +68,7 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
   const [region, setRegion] = useState(DEFAULT_SEARCH_REGION);
   const [submitted, setSubmitted] = useState({ text: "", origin: "", destination: "", originId: null as string | null, destinationId: null as string | null, kind: "washroom" as FinderKind });
   const [result, setResult] = useState<ModuleResult<unknown> | null>(null);
+  const [pending, setPending] = useState(true);
   // Day 22 states: whether the person has asked for something, and a retry counter.
   const [asked, setAsked] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -113,7 +115,7 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
       nowIso: new Date().toISOString(),
       query: submitted.text,
     };
-    const pending =
+    const pendingPromise =
       id === "places"
         ? modules.places.search({ text: submitted.text }, ctx)
         : id === "journey"
@@ -134,10 +136,11 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
               ? modules.navigator.list(ctx)
               : modules.games.list(ctx);
     let active = true;
-    void pending.then(
-      (value) => { if (active) setResult(value as ModuleResult<unknown>); },
-      // A module that fails to load is an error state with a retry, not a silent blank.
-      () => { if (active) setResult({ moduleId: id, availability: "error", items: [], messageKey: "modules.error", asOf: null, liveStatus: "unavailable" }); },
+    setPending(true);
+    void pendingPromise.then(
+      (value) => { if (active) { setResult(value as ModuleResult<unknown>); setPending(false); } },
+      // A module that fails to load is an error state with a retry, not a silent blank or "0 results".
+      () => { if (active) { setResult({ moduleId: id, availability: "error", items: [], messageKey: "modules.error", asOf: null, liveStatus: "unavailable" }); setPending(false); } },
     );
     return () => { active = false; };
   }, [id, i18n.language, online, profile, submitted, attempt, region]);
@@ -149,7 +152,7 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
   const tripAsked = asked && !(id === "journey" && result !== null && JOURNEY_NOT_PLANNED.has(result.messageKey));
   const choice = moduleStateFor({
     module: id,
-    availability: result ? (result.availability as ModuleAvailability) : "loading",
+    availability: pending || !result ? "loading" : (result.availability as ModuleAvailability),
     itemCount: result?.items.length ?? 0,
     asked: tripAsked,
     online,
@@ -185,6 +188,7 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
           onSubmit={(event) => {
             event.preventDefault();
             if (!canSearch) return;
+            setPending(true);
             setAsked(true);
             setSubmitted((current) => ({ ...current, text, kind }));
           }}
@@ -218,12 +222,15 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
           describedBy={result?.availability === "stub" ? `${id}-search-unavailable` : undefined}
           search={placeSearch}
           onPlan={(trip: TripRequest) => {
+            setPending(true);
             setAsked(true);
             setSubmitted((current) => ({ ...current, ...trip }));
           }}
         />
       ) : null}
-      <p className="result-count" role="status">{result ? t("modules.resultCount", { count: result.items.length }) : t("home.checking")}</p>
+      {pending || !result ? <p className="result-count" role="status">{t("home.checking")}</p>
+        : result.availability === "error" && asked ? null
+          : <p className="result-count" role="status">{t("modules.resultCount", { count: result.items.length })}</p>}
       {choice ? (
         <StateNotice
           lang={locale}
@@ -237,6 +244,15 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
       ) : null}
       {result && id !== "places" ? <ResultItems id={id} items={result.items} /> : null}
       {result && id === "places" ? <PlaceResults items={result.items} locale={locale} /> : null}
+      {id === "journey" && result?.availability === "ready" && result.items.length === 0 && JOURNEY_NEXT.has(result.messageKey) ? (
+        <section className="stack" aria-labelledby="journey-next">
+          <h2 id="journey-next">{t("journey.nextTitle")}</h2>
+          <ul>
+            <li><Link to="/offline" style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>{t("journey.nextOffline")}</Link></li>
+            <li><Link to="/places" style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>{t("journey.nextPlaces")}</Link></li>
+          </ul>
+        </section>
+      ) : null}
       {id === "journey" && result?.availability === "ready" ? <JourneyPlanDetails items={result.items as JourneyPlan[]} /> : null}
       {id === "places" && packPlaces !== null ? <Suspense fallback={null}><PackPlaces places={packPlaces} locale={locale} /></Suspense> : null}
       {id === "places" && packPlaces !== null ? <PackFreshness places={packPlaces} locale={locale} /> : null}

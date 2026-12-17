@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { endorsedByForbiddenOrgSample } from "../../../../packages/shared/test/forbiddenOrg.ts";
 import { describe, expect, it } from "vitest";
 import indexHtml from "../../index.html?raw";
@@ -79,6 +82,32 @@ describe("endorsement and overclaim sweep", () => {
     expect(fr.noMedical).toContain("ne donne pas de conseil médical");
     expect(en.prototypeBanner).toContain("unverified");
     expect(fr.prototypeBanner).toContain("non vérifié");
+  });
+
+  it("keeps the same wording out of the built scripts when a build is present", () => {
+    const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../dist");
+    if (!statSync(dist, { throwIfNoEntry: false })?.isDirectory()) return;
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const full = path.join(dir, name);
+        if (statSync(full).isDirectory()) walk(full);
+        else if (name.endsWith(".js")) files.push(full);
+      }
+    };
+    walk(dist);
+    expect(files.length).toBeGreaterThan(0);
+    const hits: string[] = [];
+    for (const file of files) {
+      const text = readFileSync(file, "utf8")
+        .replace(/\\u\{([0-9a-fA-F]+)\}/g, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+        .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(Number.parseInt(hex, 16)));
+      const rule = RULES.find((item) => item.id === "ai-mention");
+      if (!rule) throw new Error("missing wording rule");
+      rule.pattern.lastIndex = 0;
+      if (rule.pattern.test(text)) hits.push(path.basename(file));
+    }
+    expect(hits).toEqual([]);
   });
 
   it("catches the overclaims it is meant to catch", () => {

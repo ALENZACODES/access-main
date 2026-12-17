@@ -92,6 +92,8 @@ export interface PackSource {
    * fetches and checks its search part for this session only; nothing is written to the device.
    */
   search(text: string, opts: { near?: { lat: number; lon: number }; tranches?: Tranche[]; limit?: number; region?: string }): Promise<SearchHit[]>;
+  /** Every indexed place in a region. Throws when the index cannot be read, instead of returning an empty list. */
+  listIndexed?(region?: string): Promise<SearchHit[]>;
   /** One record by id. `cells` and `tranche` say where to look first when the record is not stored on the device. */
   get(id: string, opts?: PlaceLookupHint): Promise<PackRecord | null>;
   /** Records of the given tranches within `radiusM` of a point, nearest first, each with its distance in metres. */

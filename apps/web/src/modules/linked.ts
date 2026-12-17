@@ -4,6 +4,7 @@ import { emptyModuleResult, type FindersModule, type ModuleContext, type GamesMo
 import { createJourneyModule } from "./lane-adapters.ts";
 import { placesSearchRegion } from "../places/searchRegion.ts";
 import { placeHintFor, rememberPlace } from "../places/placeHints.ts";
+import { dedupePlaces, queryAliases } from "../places/searchFold.ts";
 import { createModules } from "./stubs.ts";
 import type { PackRecord, PlaceDetail } from "./types.ts";
 
@@ -144,7 +145,16 @@ async function packIsAvailable(source: PackSource): Promise<boolean> {
 function placesWithPack(source: PackSource, places: PlacesModule): PlacesModule {
   return {
     ...places,
-    search: async (query, ctx) => (await packIsAvailable(source) ? places.search(query, ctx) : emptyModuleResult("places", "modules.unavailable")),
+    search: async (query, ctx) => {
+      if (!(await packIsAvailable(source))) return emptyModuleResult("places", "modules.unavailable");
+      const texts = queryAliases(query.text);
+      const first = await places.search({ ...query, text: texts[0] ?? query.text }, ctx);
+      if (first.availability !== "ready") return first;
+      const rest = await Promise.all(texts.slice(1).map((text) => places.search({ ...query, text }, ctx)));
+      const ready = [first, ...rest.filter((result) => result.availability === "ready")];
+      const items = dedupePlaces(ready.flatMap((result) => result.items));
+      return { ...first, items: items as typeof first.items };
+    },
     get: async (id, ctx) => (await packIsAvailable(source) ? places.get(id, ctx) : emptyModuleResult("places", "modules.unavailable")),
   };
 }

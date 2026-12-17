@@ -59,21 +59,6 @@ export const COPY_RULES: readonly CopyRule[] = [
     fr: 'Formulation qui revendique un niveau de conformité ou une certification.',
   },
   {
-    id: 'mention-tech',
-    level: 'ban',
-    pattern: /\bAI\b|\bIA\b/,
-    caseSensitive: true,
-    en: 'Mention of the technology behind a feature.',
-    fr: 'Mention de la technologie derrière une fonctionnalité.',
-  },
-  {
-    id: 'mention-tech-terms',
-    level: 'ban',
-    pattern: /artificial intelligence|intelligence artificielle|machine learning|apprentissage automatique|\bllm\b|\bgpt\b|chatbot|agent conversationnel/,
-    en: 'Mention of the technology behind a feature.',
-    fr: 'Mention de la technologie derrière une fonctionnalité.',
-  },
-  {
     id: 'mention-org',
     level: 'ban',
     // The needles come only from the shared forbiddenOrg helper. The pattern never matches.

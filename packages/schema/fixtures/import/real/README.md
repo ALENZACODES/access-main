@@ -1,6 +1,6 @@
 # Real import fixtures
 
-These five JSON files are unmodified records from `ALENZACODES/access-maps` pull request 1, branch `cursor/ontario-open-data-pipeline-986f`, retrieved 2026-11-13.
+These five JSON files are unmodified records from `ALENZACODES/access-maps` pull request 1, commit `d832f91abbc8570e3cf165a1b584204efd093c00`, retrieved 2026-11-13.
 
 They are open-data imports. `UNKNOWN` means the source did not state the fact. Nothing in these files is an App verification. `wheelchair` and `wheelchair_boarding` values are source tags or operator fields, tier 0 or tier 1.
 

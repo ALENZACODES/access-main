@@ -2,7 +2,7 @@
  * Wording guard for user-visible copy (EN + FR). Tests run it over the whole message
  * catalog and over rendered pages, so a banned claim fails the build.
  * Rules: no "verified" language, no real-time claims, no conformance claims,
- * no AI mentions, no partnership claims, no medical or eligibility advice,
+ * no partnership claims, no medical or eligibility advice,
  * no guarantees, and no reference to the organisations the App is unbranded from.
  */
 import { forbiddenOrgNeedles } from '../../../../packages/shared/test/forbiddenOrg.ts';
@@ -24,7 +24,6 @@ export const COPY_RULES: readonly CopyRule[] = [
   { id: 'verified-claim', pattern: /\bverif\w*|\bv[ée]rifi\w*/i },
   { id: 'real-time-claim', pattern: /real[- ]?time|temps r[ée]el|\blive (data|updates?)\b|en direct/i },
   { id: 'conformance-claim', pattern: /\bAAA\b|\bAA[- ]?conform\w*|\bWCAG\b.{0,40}?(compliant|conform\w*)|conforme\w* (aux? )?WCAG/i },
-  { id: 'ai-mention', pattern: /\b(AI|A\.I\.|IA|LLM|GPT)\b|artificial intelligence|intelligence artificielle|machine learning|apprentissage automatique|chatbot|agent conversationnel/ },
   { id: 'partnership-claim', pattern: /\bpartner\w*|\bpartenai\w*|\bpartenariat\w*|\bofficial(ly)?\b|\bofficiel\w*|endorsed|approuv[ée]\w* par/i },
   { id: 'medical-advice', pattern: /\b(medical advice|see (a|your) (doctor|physician)|diagnos\w*|treatment|symptom\w*|medication)\b|conseil m[ée]dical|consultez (un|votre) m[ée]decin|\bdiagnostic\b|\btraitement\b|sympt[ôo]me\w*|m[ée]dicament\w*/i },
   { id: 'eligibility-advice', pattern: /\beligib\w*|you qualify|vous [êe]tes admissible|\badmissib\w*|vous avez droit/i },

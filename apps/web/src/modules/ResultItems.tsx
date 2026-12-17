@@ -1,5 +1,9 @@
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import type { ModuleId, ModuleResult, Provenance } from "@access/shared";
+
+const PAGE_SIZE = 40;
 
 type Locale = "en" | "fr";
 
@@ -96,15 +100,29 @@ export function ResultItems({ id, items }: { id: ModuleId; items: readonly unkno
   const views = items
     .map((item, index) => toItemView(id, item, locale, index))
     .filter((view): view is ItemView => view !== null);
+  const [page, setPage] = useState(0);
+  useEffect(() => { setPage(0); }, [items]);
   if (views.length === 0) return null;
+  const pages = Math.max(1, Math.ceil(views.length / PAGE_SIZE));
+  const safePage = Math.min(page, pages - 1);
+  const start = safePage * PAGE_SIZE;
+  const shown = views.slice(start, start + PAGE_SIZE);
   const unknown = (value: string | null) => (value && value.toUpperCase() !== "UNKNOWN" ? value : t("modules.unknownValue"));
   return (
+    <div className="stack">
+    {pages > 1 ? <p role="status">{t("map.pageStatus", { from: start + 1, to: start + shown.length, total: views.length })}</p> : null}
     <ul className="stack result-items">
-      {views.map((view) => (
+      {shown.map((view) => (
         <li key={view.key}>
-          <p className="result-name" lang={view.lang}>
-            {view.label}
-          </p>
+          {id === "finders" ? (
+            <p className="result-name">
+              <Link to={`/places/${encodeURIComponent(view.key)}`} style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>
+                <span lang={view.lang}>{view.label}</span>
+              </Link>
+            </p>
+          ) : (
+            <p className="result-name" lang={view.lang}>{view.label}</p>
+          )}
           {view.tier !== null ? (
             <dl className="result-meta">
               <div>
@@ -121,7 +139,7 @@ export function ResultItems({ id, items }: { id: ModuleId; items: readonly unkno
               </div>
               <div>
                 <dt>{t("modules.itemTier")}</dt>
-                <dd>{view.tier.toUpperCase() === "UNKNOWN" ? t("modules.unknownValue") : t("modules.itemTierValue", { tier: view.tier })}</dd>
+                <dd>{view.tier.toUpperCase() === "UNKNOWN" ? t("modules.unknownValue") : t("modules.itemTierValue", { tier: view.tier.replace(/^(tier|niveau)\s+/i, "") })}</dd>
               </div>
             </dl>
           ) : null}
@@ -129,5 +147,12 @@ export function ResultItems({ id, items }: { id: ModuleId; items: readonly unkno
         </li>
       ))}
     </ul>
+    {pages > 1 ? (
+      <div className="button-row">
+        <button type="button" disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>{t("map.previous")}</button>
+        <button type="button" disabled={safePage >= pages - 1} onClick={() => setPage(safePage + 1)}>{t("map.next")}</button>
+      </div>
+    ) : null}
+    </div>
   );
 }

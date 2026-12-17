@@ -68,7 +68,6 @@ describe("lintCopy", () => {
     ["In partnership with a city", "overclaim-partnership"],
     ["AAA conformant", "overclaim-certified"],
     ["We guarantee access", "overclaim-guarantee"],
-    ["Powered by AI", "mentions-ai"],
     [endorsedByForbiddenOrgSample("en"), "banned-organisation"],
     [endorsedByForbiddenOrgSample("fr"), "banned-organisation"],
   ])("flags %s", (text, issue) => {

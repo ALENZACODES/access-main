@@ -25,6 +25,13 @@ export class PackClientError extends Error {
     this.name = "PackClientError";
   }
 }
+/** The server answered and refused this part. Distinct from a fetch that never got a response. */
+class RefusedDownload extends PackClientError {
+  constructor(part: string) {
+    super("network", part);
+    this.name = "RefusedDownload";
+  }
+}
 export function fieldValue(record: PackRecord, name: string): FieldValue | undefined { return record.fields[name]; }
 const radians = Math.PI / 180;
 function distance(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
@@ -191,6 +198,7 @@ export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; 
   // Parts fetched on demand for this session only: checked like a download, never written to the device.
   const sessionParts = new Map<string, CachedPart>();
   const inFlight = new Map<string, Promise<CachedPart | undefined>>();
+  const refusedDownloads = new Set<string>();
   // Records of a part that passed the device check, by id: checked once per part, not once per lookup.
   const checkedById = new Map<string, Map<string, PackRecord>>();
   async function manifest(): Promise<PackManifest> {
@@ -223,8 +231,10 @@ export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; 
   }
   async function fetchPartOnce(part: PackPart, isSearch: boolean, sources: ReadonlySet<string>, onBytes?: (size: number) => void, retry = false): Promise<CachedPart> {
     let response: Response;
-    try { response = await (retry ? fetcher(`${url}${part.path}`, { cache: "no-store" }) : fetcher(`${url}${part.path}`)); if (!response.ok) throw new Error("response"); }
+    try { response = await (retry ? fetcher(`${url}${part.path}`, { cache: "no-store" }) : fetcher(`${url}${part.path}`)); }
     catch { throw new PackClientError("network", part.path); }
+    // A server that answers and refuses the part is a failed download. No answer at all is offline.
+    if (!response.ok) throw new RefusedDownload(part.path);
     const reader = response.body?.getReader();
     const chunks: Uint8Array[] = [];
     let received = 0;
@@ -444,7 +454,10 @@ export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; 
     if (pending) return pending;
     const next = fetchPart(part, isSearch).then(
       (fetched) => { sessionParts.set(part.sha256, fetched); return fetched; },
-      () => undefined,
+      (error: unknown) => {
+        if (error instanceof RefusedDownload) refusedDownloads.add(part.path);
+        return undefined;
+      },
     ).finally(() => inFlight.delete(part.sha256));
     inFlight.set(part.sha256, next);
     return next;
@@ -459,15 +472,36 @@ export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; 
     const selected = opts.near ? await cellsFor({ ...opts.near, radiusM: 25000 }) : opts.region ? regionCells(pack, opts.region) : await storedCells(pack);
     const cells = selected.length ? selected : regionCells(pack, DEFAULT_REGION);
     const hits: SearchHit[] = [];
+    let indexFailed = false;
     for (const cell of cells) {
       const part = pack.search[cell];
       if (!part) continue;
       const cached = await readOrFetch(part, true);
-      if (!cached) continue;
+      // A failed download is not an empty list. Callers must show an error, not "0 results".
+      if (!cached) { if (refusedDownloads.has(part.path)) indexFailed = true; continue; }
       for (const hit of cached.search) if (hit.name && rank(norm(hit.nameNorm), query) < 3 && (!opts.tranches || opts.tranches.includes(hit.tranche))) hits.push(hit);
     }
+    if (indexFailed && hits.length === 0) throw new PackClientError("network", "search");
     const unique = new Map(hits.map((hit) => [hit.id, hit]));
     return [...unique.values()].sort((a, b) => rank(norm(a.nameNorm), query) - rank(norm(b.nameNorm), query) || (opts.near ? distance(a, opts.near) - distance(b, opts.near) : 0) || a.id.localeCompare(b.id)).slice(0, Math.max(0, opts.limit ?? 50));
+  }
+  /** Every indexed place in a region, with no name filter. A failed index download throws. */
+  async function listIndexed(region?: string): Promise<SearchHit[]> {
+    const pack = await manifest();
+    const selected = region ? regionCells(pack, region) : await storedCells(pack);
+    const cells = selected.length ? selected : regionCells(pack, DEFAULT_REGION);
+    const hits: SearchHit[] = [];
+    let indexFailed = false;
+    for (const cell of cells) {
+      const part = pack.search[cell];
+      if (!part) continue;
+      const cached = await readOrFetch(part, true);
+      if (!cached) { if (refusedDownloads.has(part.path)) indexFailed = true; continue; }
+      for (const hit of cached.search) if (hit.name) hits.push(hit);
+    }
+    if (indexFailed && hits.length === 0) throw new PackClientError("network", "search");
+    const unique = new Map(hits.map((hit) => [hit.id, hit]));
+    return [...unique.values()].sort((a, b) => (a.name ?? "").localeCompare(b.name ?? "") || a.id.localeCompare(b.id));
   }
   /** Records of one part that pass the device check, by id. */
   function checkedRecords(cached: CachedPart, sources: ReadonlySet<string>): Map<string, PackRecord> {
@@ -650,7 +684,7 @@ export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; 
     }
     return (await regions()).find((value) => value.id === id)!;
   }
-  return { manifest, cellsFor, records, search, get, nearby, sourcesFor, regions, downloadRegion, downloadCell, retainCachedRegion, deleteRegion, storedRegionIntegrity, fetchRegionPartBytes, commitCheckedRegion };
+  return { manifest, cellsFor, records, search, listIndexed, get, nearby, sourcesFor, regions, downloadRegion, downloadCell, retainCachedRegion, deleteRegion, storedRegionIntegrity, fetchRegionPartBytes, commitCheckedRegion };
 }
 
 /** In-memory source for deterministic consumer tests, never used as production data. */

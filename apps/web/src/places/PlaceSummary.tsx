@@ -73,29 +73,41 @@ function plainWheelchair(locale: Locale, value: string | null): string | null {
 
 function Nearby({ record, locale }: { record: PackRecord; locale: Locale }) {
   const point = pointOf(record);
-  const [state, setState] = useState<{ id: string; washrooms: NearbyItem[]; transit: NearbyItem[] } | null>(null);
+  const [state, setState] = useState<{ id: string; washrooms: NearbyItem[]; transit: NearbyItem[]; washFailed: boolean; transitFailed: boolean } | null>(null);
   useEffect(() => {
     const at = pointOf(record);
     if (!at) return;
     let active = true;
     const opts = (tranche: string) => ({ tranches: [tranche], radiusM: NEARBY_RADIUS_M, limit: NEARBY_LIMIT + 1 });
     type Found = Array<{ record: PackRecord; distanceM: number }>;
-    void sharedPackSource().then(async (source): Promise<[Found, Found]> => {
-      if (!source?.nearby) return [[], []];
-      return Promise.all([source.nearby(at, opts("washroom")), source.nearby(at, opts("transit"))]);
+    void sharedPackSource().then(async (source) => {
+      if (!source?.nearby) return { washrooms: [] as Found, transit: [] as Found, washFailed: false, transitFailed: false };
+      const [wash, transit] = await Promise.allSettled([source.nearby(at, opts("washroom")), source.nearby(at, opts("transit"))]);
+      return {
+        washrooms: wash.status === "fulfilled" ? wash.value : [],
+        transit: transit.status === "fulfilled" ? transit.value : [],
+        washFailed: wash.status === "rejected",
+        transitFailed: transit.status === "rejected",
+      };
     }).then(
-      ([washrooms, transit]) => {
-        if (active) setState({ id: record.id, washrooms: nearbyItems(washrooms, record.id, locale), transit: nearbyItems(transit, record.id, locale) });
+      (found) => {
+        if (active) setState({
+          id: record.id,
+          washrooms: nearbyItems(found.washrooms, record.id, locale),
+          transit: nearbyItems(found.transit, record.id, locale),
+          washFailed: found.washFailed,
+          transitFailed: found.transitFailed,
+        });
       },
-      () => { if (active) setState({ id: record.id, washrooms: [], transit: [] }); },
+      () => { if (active) setState({ id: record.id, washrooms: [], transit: [], washFailed: true, transitFailed: true }); },
     );
     return () => { active = false; };
   }, [record, locale]);
   const radius = distanceWords(locale, NEARBY_RADIUS_M);
-  const list = (heading: string, items: NearbyItem[]) => (
+  const list = (heading: string, items: NearbyItem[], failed: boolean) => (
     <div className="stack">
       <h3>{heading}</h3>
-      {items.length === 0 ? <p>{say(locale, "nearbyNone", { distance: radius })}</p> : (
+      {failed ? <p role="alert">{say(locale, "nearbyFailed", { kind: heading })}</p> : items.length === 0 ? <p>{say(locale, "nearbyNone", { distance: radius })}</p> : (
         <ul className="nearby-list">
           {items.map((item) => {
             const access = plainWheelchair(locale, item.wheelchair);
@@ -117,8 +129,8 @@ function Nearby({ record, locale }: { record: PackRecord; locale: Locale }) {
       <h2 id="place-nearby">{say(locale, "nearbyHeading", { distance: radius })}</h2>
       {!point ? <p>{say(locale, "nearbyNoPoint")}</p> : state?.id !== record.id ? <p role="status">{say(locale, "nearbyLoading")}</p> : (
         <>
-          {list(say(locale, "nearbyWashrooms"), state.washrooms)}
-          {list(say(locale, "nearbyTransit"), state.transit)}
+          {list(say(locale, "nearbyWashrooms"), state.washrooms, state.washFailed)}
+          {list(say(locale, "nearbyTransit"), state.transit, state.transitFailed)}
         </>
       )}
     </section>

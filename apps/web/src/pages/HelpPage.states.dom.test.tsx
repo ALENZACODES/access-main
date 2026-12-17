@@ -8,7 +8,7 @@ import { initI18n } from "../i18n/index.ts";
 
 const list = vi.fn();
 const flags = vi.hoisted(() => ({ online: true }));
-vi.mock("../modules/stubs.ts", () => ({ modules: { help: { list: (...args: unknown[]) => list(...args) } } }));
+vi.mock("../modules/linked.ts", () => ({ getModules: () => ({ help: { list: (...args: unknown[]) => list(...args) } }) }));
 vi.mock("../profile/ProfileProvider.tsx", () => ({ useProfileState: () => ({ profile: null }) }));
 vi.mock("../shell/useOnline.ts", () => ({ useOnline: () => flags.online }));
 

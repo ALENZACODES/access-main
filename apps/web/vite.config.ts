@@ -21,6 +21,19 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** Drops a vendor console notice so it never lands in a shipped script. */
+function stripVendorNotice(): Plugin {
+  return {
+    name: "strip-vendor-notice",
+    enforce: "pre",
+    transform(code, id) {
+      if (!id.includes("i18next") || !code.includes("locize.com")) return null;
+      const next = code.replace(/console\.info\(\s*(['"])[\s\S]*?locize\.com[\s\S]*?\1\s*\)/g, "void 0");
+      return next === code ? null : next;
+    },
+  };
+}
+
 const base = normaliseBase(process.env.VITE_BASE ?? "/");
 const dataPath = new RegExp(`${escapeRegExp(base)}data/`);
 
@@ -162,6 +175,7 @@ function buildManifest(): Plugin {
 export default defineConfig({
   base,
   plugins: [
+    stripVendorNotice(),
     react(),
     buildManifest(),
     packFilesAsStored(),
@@ -186,9 +200,10 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
-        // The /dev/narrow audit page is a developer tool: its chunk is built, and fetched when the page is opened,
-        // but it is not precached, so it is not part of the first install. It does not work offline.
-        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"],
+        // The /dev/narrow audit page is a developer tool. Map pictures, the optional offline dashboard,
+        // and hub screens are fetched when opened. About, data status, the places list, and the
+        // contribution checker stay in the first install so they reopen with the network off.
+        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js"],
         navigateFallback: "index.html",
         navigateFallbackDenylist: [/^\/packs\//, dataPath],
         cleanupOutdatedCaches: true,

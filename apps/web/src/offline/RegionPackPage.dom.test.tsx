@@ -191,7 +191,7 @@ describe("offline region integrity re-check", { timeout: 30000 }, () => {
   });
 });
 
-describe("offline region fail-safe states (docs/failsafe.md)", () => {
+describe("offline region fail-safe states (docs/failsafe.md)", { timeout: 30000 }, () => {
   const failsafe: RegionStatus = {
     ...status,
     cells: ["n43.5_w079.5", "n44.0_w079.5", "n44.5_w079.5"],

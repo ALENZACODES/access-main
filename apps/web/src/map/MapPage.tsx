@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { combinedStatus, recordedStatus } from "./accessStatus.ts";
 import { panMapTo, silenceMapMotion, zoomMapBy } from "./camera.ts";
 import { FeatureList } from "./FeatureList.tsx";
 import { useDocumentTitle } from "../shell/useDocumentTitle.ts";
 import { useOnline } from "../shell/useOnline.ts";
 import { StateNotice, getRouteEmpty, getRouteError } from "../states/index.ts";
+import { provenanceFromFeature, type SourceCatalogueEntry } from "./provenance.ts";
 import { TileBandNotice, type TileFailure } from "./TileBandNotice.tsx";
-import { filesForView, readTileList, TileFileUnavailable, VerifiedPMTilesSource, warmRegionTiles, type BBox, type TileFile } from "./tileCache.ts";
+import { filesForView, readTileList, TileFileUnavailable, VerifiedPMTilesSource, warmRegionTiles, type BBox, type TileFamily, type TileFile } from "./tileCache.ts";
+import { getPackSource } from "../modules/linked.ts";
 import "./map.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -26,12 +29,14 @@ type Place = {
   licence?: string;
   retrieved?: string;
   tier?: string;
+  osmCredit?: boolean;
 };
 const categories: Category[] = ["washroom", "venue", "transit"];
 const needs: Need[] = ["entrance", "toilet", "changing", "boarding"];
 const fields: Record<Need, string[]> = {
-  entrance: ["step_free_entrance", "wheelchair", "entrance_wheelchair"],
-  toilet: ["accessible_washroom", "toilets_wheelchair", "wheelchair_toilet"],
+  // Same aliases as the place page. step_free=no is never hidden behind wheelchair=yes.
+  entrance: ["entrance:step_free", "step_free", "step_free_entrance", "wheelchair:entrance", "entrance_wheelchair", "wheelchair"],
+  toilet: ["accessible_washroom", "toilets_wheelchair", "wheelchair_toilet", "toilets:wheelchair", "wheelchair:toilet"],
   changing: ["changing_table", "changing_table_available"],
   boarding: ["wheelchair_boarding", "wheelchair_boarding_available"],
 };
@@ -43,18 +48,23 @@ function factFrom(value: unknown): Fact {
 }
 
 function status(value: unknown): Status {
-  if (value === true || value === "yes" || value === "YES" || value === "true" || value === 1 || value === "1") return "yes";
-  if (value === false || value === "no" || value === "NO" || value === "false" || value === 0 || value === "0") return "no";
-  return "unknown";
+  return recordedStatus(value);
+}
+
+function needValues(place: Place, need: Need): unknown[] {
+  return fields[need].flatMap((name) => (place.facts[name] !== undefined ? [place.facts[name]?.value] : []));
 }
 
 function needFact(place: Place, need: Need): Fact | undefined {
-  for (const name of fields[need]) if (place.facts[name] !== undefined) return place.facts[name];
-  return undefined;
+  const names = fields[need];
+  const knownNo = names.find((name) => place.facts[name] !== undefined && recordedStatus(place.facts[name]?.value) === "no");
+  const knownYes = names.find((name) => place.facts[name] !== undefined && recordedStatus(place.facts[name]?.value) === "yes");
+  const chosen = knownNo ?? knownYes ?? names.find((name) => place.facts[name] !== undefined);
+  return chosen ? place.facts[chosen] : undefined;
 }
 
 function needStatus(place: Place, need: Need): Status {
-  return status(needFact(place, need)?.value);
+  return combinedStatus(needValues(place, need));
 }
 
 function displayStatus(place: Place): Status {
@@ -62,7 +72,13 @@ function displayStatus(place: Place): Status {
   return status(recorded?.value);
 }
 
-function fromProperties(props: Record<string, unknown>, lon: number, lat: number): Place | null {
+function fromProperties(
+  props: Record<string, unknown>,
+  lon: number,
+  lat: number,
+  file: { licence: string; family: TileFamily } | null,
+  catalogue: readonly SourceCatalogueEntry[],
+): Place | null {
   const id = String(props.id ?? props.place_id ?? "");
   if (!id) return null;
   const rawTranche = String(props.tranche ?? props.category ?? props.kind ?? "venue").toLowerCase();
@@ -78,10 +94,11 @@ function fromProperties(props: Record<string, unknown>, lon: number, lat: number
     if (["id", "place_id", "name", "tranche", "category", "kind", "fields", "lat", "lon"].includes(key)) continue;
     facts[key] = factFrom(value);
   }
+  const provenance = provenanceFromFeature(props, file, catalogue);
   return {
     id, name: String(props.name && props.name !== "UNKNOWN" ? props.name : id), category, lon, lat, facts,
-    source: String(props.source_id ?? ""), licence: String(props.licence ?? ""),
-    retrieved: String(props.retrieved_at ?? ""), tier: String(props.tier ?? ""),
+    source: provenance.source, licence: provenance.licence,
+    retrieved: provenance.retrieved, tier: provenance.tier, osmCredit: provenance.osmCredit,
   };
 }
 
@@ -104,6 +121,8 @@ export function MapPage() {
   const mapRef = useRef<MapInstance | null>(null);
   const layerIds = useRef<string[]>([]);
   const layerCategories = useRef(new Map<string, Category>());
+  const layerFiles = useRef(new Map<string, { licence: string; family: TileFamily }>());
+  const catalogueRef = useRef<SourceCatalogueEntry[]>([]);
   const enabledRef = useRef<Category[]>(categories);
   const [tileFailures, setTileFailures] = useState<TileFailure[]>([]);
   const [tileListUnavailable, setTileListUnavailable] = useState(false);
@@ -133,7 +152,13 @@ export function MapPage() {
       const lon = feature.geometry.coordinates[0];
       const lat = feature.geometry.coordinates[1];
       if (typeof lon !== "number" || typeof lat !== "number" || !bounds.contains([lon, lat])) continue;
-      const place = fromProperties(feature.properties as Record<string, unknown>, lon, lat);
+      const place = fromProperties(
+        feature.properties as Record<string, unknown>,
+        lon,
+        lat,
+        layerFiles.current.get(feature.layer.id) ?? null,
+        catalogueRef.current,
+      );
       if (place) unique.set(place.id, place);
     }
     setPlaces(Array.from(unique.values()).sort((a, b) => a.name.localeCompare(b.name, locale)));
@@ -209,6 +234,7 @@ export function MapPage() {
                 });
                 layerIds.current.push(id);
                 layerCategories.current.set(id, category);
+                layerFiles.current.set(id, { licence: file.licence, family: file.family });
               }
             }
           } catch (cause) {
@@ -252,6 +278,19 @@ export function MapPage() {
     };
     let cleanupRegion = () => {};
     const categoriesForLayers = layerCategories.current;
+    const filesForLayers = layerFiles.current;
+    void getPackSource().manifest().then(
+      (manifest) => {
+        const sources = (manifest as { sources?: SourceCatalogueEntry[] }).sources ?? [];
+        catalogueRef.current = sources.map((entry) => ({
+          sourceId: entry.sourceId,
+          name: entry.name,
+          licence: entry.licence,
+          retrieved: entry.retrieved,
+        }));
+      },
+      () => { catalogueRef.current = []; },
+    );
     void init();
     return () => {
       disposed = true;
@@ -261,6 +300,7 @@ export function MapPage() {
       mapRef.current = null;
       layerIds.current = [];
       categoriesForLayers.clear();
+      filesForLayers.clear();
       setMapReady(false);
     };
   }, [refresh]);
@@ -277,6 +317,30 @@ export function MapPage() {
     refresh();
   }, [enabled, refresh]);
 
+  // The text list does not wait on the map canvas. If the picture cannot start, the same index still fills the list.
+  useEffect(() => {
+    if (!libraryError && !tileListUnavailable) return;
+    let active = true;
+    const source = getPackSource();
+    const load = source.listIndexed ? source.listIndexed("toronto") : Promise.resolve([]);
+    void load.then(
+      (hits) => {
+        if (!active) return;
+        setPlaces(hits.filter((hit) => hit.tranche !== "path").map((hit) => ({
+          id: hit.id,
+          name: hit.name && hit.name !== "UNKNOWN" ? hit.name : hit.id,
+          category: hit.tranche === "washroom" ? "washroom" as const : hit.tranche === "transit" ? "transit" as const : "venue" as const,
+          lat: hit.lat,
+          lon: hit.lon,
+          facts: {},
+        })));
+        setLoading(false);
+      },
+      () => { if (active) { setError(true); setLoading(false); } },
+    );
+    return () => { active = false; };
+  }, [libraryError, tileListUnavailable]);
+
   const select = useCallback((id: string) => {
     setSelectedId(id);
     const place = places.find((candidate) => candidate.id === id);
@@ -288,7 +352,7 @@ export function MapPage() {
     statusCode: displayStatus(place), status: t(`map.${displayStatus(place)}`),
     source: place.source || "UNKNOWN", licence: place.licence || "UNKNOWN",
     retrievedAt: place.retrieved || "UNKNOWN", retrievedOn: place.retrieved || "UNKNOWN",
-    attribution: t("map.attribution"), prototypeLabel: "",
+    tier: place.tier || "UNKNOWN", osmCredit: Boolean(place.osmCredit),
   })), [visible, t]);
 
   return (

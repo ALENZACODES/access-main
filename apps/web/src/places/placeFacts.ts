@@ -1,4 +1,6 @@
 import type { PackRecord, PackSourceEntry } from "@access/shared";
+import { categoryLabel } from "./fieldLabels.ts";
+import { formatOpeningHours } from "./hoursFormat.ts";
 import { say, type CopyKey, type Locale } from "./copy.ts";
 
 /** One known fact for the summary: a label, a value in plain words, and the source it came from. */
@@ -64,13 +66,13 @@ function websiteHref(value: string): string | null {
   }
 }
 
-type Spec = { key: string; label: CopyKey; kind?: "plain" | "text" | "metres" | "count" };
+type Spec = { key: string; label: CopyKey; kind?: "plain" | "text" | "metres" | "count" | "hours" };
 
 const GLANCE: Spec[] = [
   { key: "category", label: "kind", kind: "plain" },
   { key: "facility_type", label: "kind", kind: "plain" },
   { key: "level", label: "level", kind: "text" },
-  { key: "opening_hours", label: "hours", kind: "text" },
+  { key: "opening_hours", label: "hours", kind: "hours" },
   { key: "operator", label: "operator", kind: "text" },
   { key: "brand", label: "brand", kind: "text" },
   { key: "access", label: "access", kind: "plain" },
@@ -122,6 +124,15 @@ function factFor(record: PackRecord, spec: Spec, locale: Locale): SummaryFact | 
   const sourceId = record.fields[spec.key]?.source_id;
   if (value === null || !sourceId) return null;
   const label = say(locale, spec.label);
+  if (spec.key === "category" || spec.key === "facility_type" || spec.key === "amenity") {
+    const named = categoryLabel(value, locale);
+    if (named) return { key: spec.key, label, value: named, sourceId };
+  }
+  if (spec.kind === "hours") {
+    const hours = formatOpeningHours(value, locale);
+    if (hours) return { key: spec.key, label, value: hours, sourceId };
+    return { key: spec.key, label, value, sourceId, ...(locale === "fr" ? { lang: "en" as const } : {}) };
+  }
   if (spec.kind === "plain") {
     const words = plain(locale, value);
     return { key: spec.key, label, value: words.text, sourceId, ...(words.fromSource && locale === "fr" ? { lang: "en" as const } : {}) };

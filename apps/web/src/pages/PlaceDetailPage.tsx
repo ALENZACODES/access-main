@@ -12,7 +12,9 @@ import { useOnline } from "../shell/useOnline.ts";
 import { StateNotice } from "../states/StateNotice.tsx";
 import { initialConnectivity, offlineBanner } from "../states/offline.ts";
 import { placeRouteView } from "../states/placeRoute.ts";
+import { localizeRenderedPlace } from "../places/fieldLabels.ts";
 import { PlaceSummary } from "../places/PlaceSummary.tsx";
+import { ProfileFitNote } from "../places/ProfileFitNote.tsx";
 import { toPlaceEquipmentProfile } from "../places/equipmentProfile.ts";
 
 const PackPlaceView = lazy(() => import("@access-tools/place").then((module) => ({ default: module.PackPlaceView })));
@@ -75,6 +77,7 @@ export function PlaceDetailPage() {
   useEffect(() => {
     const view = viewRef.current;
     if (!view) return;
+    localizeRenderedPlace(view, locale);
     if (base) {
       for (const anchor of view.querySelectorAll<HTMLAnchorElement>("a[href^='/']")) {
         const href = anchor.getAttribute("href") ?? "";
@@ -131,6 +134,7 @@ export function PlaceDetailPage() {
         </div>
       ) : null}
       {detail ? <PlaceSummary record={detail.record} sources={detail.sources} locale={locale} /> : null}
+      {detail ? <ProfileFitNote profile={profile} record={detail.record} locale={locale} /> : null}
       {detail ? (
         <div ref={viewRef}>
           <Suspense fallback={<SectionLoading />}>

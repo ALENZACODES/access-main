@@ -18,6 +18,9 @@ export const fr: Messages = {
     offline: "Hors ligne",
     help: "Aide",
     privacy: "Les préférences restent sur cet appareil",
+    privacyPage: "Confidentialité",
+    accessibility: "Accessibilité",
+    sources: "Sources des données",
   },
   nav: {
     primary: "Navigation principale",
@@ -181,7 +184,7 @@ export const fr: Messages = {
     itemLicence: "Licence",
     itemDate: "Date",
     itemTier: "Niveau",
-    itemTierValue: "Niveau {{tier}}",
+    itemTierValue: "{{tier}}",
     unknownValue: "Inconnu",
     inEnglish: "Cet élément est en anglais.",
     inFrench: "Cet élément est en français.",
@@ -302,6 +305,7 @@ export const fr: Messages = {
     languageTitle: "Langue",
     languageBody:
       "L'anglais et le français sont disponibles pour l'interface. Le texte français est une traduction provisoire en attente de révision. Changez la langue dans l'en-tête. Le choix reste dans ce navigateur.",
+    articlesTitle: "Articles d’aide",
     contactsTitle: "Contacts d’aide",
     adviceTitle: "Ce que the App ne dira pas",
     adviceBody:
@@ -438,7 +442,6 @@ export const fr: Messages = {
       "L'interface est enregistrée sur cet appareil. Les lieux, trajets et résultats de recherche n'y sont pas inclus, sauf si l'état des données les liste.",
   },
   buildCard: {
-    sampleLabel: "Données d'exemple. Cette fiche présentateur sert à une séance de démonstration, pas à un service en direct.",
     title: "Fiche de version",
     lead: "Une page à garder près de l'appareil de démonstration. Chaque ligne est lue dans cette version ou sur cet appareil. Rien n'est saisi à la main.",
     print: "Imprimer cette fiche",
