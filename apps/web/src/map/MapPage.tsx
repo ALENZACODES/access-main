@@ -278,6 +278,7 @@ export function MapPage() {
     };
     let cleanupRegion = () => {};
     const categoriesForLayers = layerCategories.current;
+    const filesForLayers = layerFiles.current;
     void getPackSource().manifest().then(
       (manifest) => {
         const sources = (manifest as { sources?: SourceCatalogueEntry[] }).sources ?? [];
@@ -299,7 +300,7 @@ export function MapPage() {
       mapRef.current = null;
       layerIds.current = [];
       categoriesForLayers.clear();
-      layerFiles.current.clear();
+      filesForLayers.clear();
       setMapReady(false);
     };
   }, [refresh]);
