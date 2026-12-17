@@ -51,7 +51,7 @@ describe("a configuration that is written out", () => {
     const w = c.workbox;
     expect(w.state).toBe("read");
     expect(listStrings(w.globPatterns)).toEqual(["**/*.{js,css,html,svg,png,webmanifest}"]);
-    expect(listStrings(w.globIgnores)).toEqual(["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"]);
+    expect(listStrings(w.globIgnores)).toEqual(["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"]);
     expect(setValue(w.navigateFallback)).toBe("index.html");
     expect(setValue(w.cleanupOutdatedCaches)).toBe(true);
     expect(setValue(w.clientsClaim)).toBe(true);

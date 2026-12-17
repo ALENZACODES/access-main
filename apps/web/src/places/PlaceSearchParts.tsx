@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 import { sharedPackSource } from "./packAccess.ts";
+import { categoryLabel } from "./fieldLabels.ts";
 import { say, type Locale } from "./copy.ts";
 
 const TARGET = { minHeight: 44, display: "inline-flex", alignItems: "center" } as const;
@@ -66,10 +67,9 @@ type Hit = {
   provenance?: { source_name?: string; licence?: string; source_date?: string; tier?: number | string };
 };
 
-function words(value: string | null | undefined): string | null {
+function words(value: string | null | undefined, locale: Locale): string | null {
   if (!value || value.toUpperCase() === "UNKNOWN") return null;
-  const spaced = value.replace(/_/g, " ");
-  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+  return categoryLabel(value, locale) ?? (value.replace(/_/g, " ").charAt(0).toUpperCase() + value.replace(/_/g, " ").slice(1));
 }
 
 /**
@@ -81,8 +81,8 @@ export function hitDetail(
   locale: Locale,
 ): string {
   const fallback = hit.tranche === "transit" ? say(locale, "kindTransit") : hit.tranche === "washroom" ? say(locale, "kindWashroom") : hit.tranche === "venue" ? say(locale, "kindVenue") : null;
-  const kind = words(hit.category) ?? fallback;
-  const city = words(hit.city);
+  const kind = words(hit.category, locale) ?? fallback;
+  const city = words(hit.city, locale);
   const source = hit.provenance?.source_name?.trim() || null;
   return [kind, city ? say(locale, "resultIn", { city }) : null, source].filter(Boolean).join(" · ");
 }
@@ -96,15 +96,16 @@ export function PlaceResults({ items, locale }: { items: readonly unknown[]; loc
       <h2 id="place-results">{say(locale, "resultsHeading")}</h2>
       <ul className="stack result-items">
         {hits.map((hit) => {
-          const kind = words(hit.category);
-          const city = words(hit.city);
+          const kind = words(hit.category, locale);
+          const city = words(hit.city, locale);
+          const kindIsTranslated = Boolean(hit.category && categoryLabel(hit.category, locale));
           const p = hit.provenance;
           return (
             <li key={hit.id} className="place-hit">
               <Link to={`/places/${encodeURIComponent(hit.id)}`} style={TARGET}><span lang={locale === "fr" ? "en" : undefined}>{hit.name}</span></Link>
               {kind || city ? (
                 <p className="place-hit-kind">
-                  {kind ? <span lang={locale === "fr" ? "en" : undefined}>{kind}</span> : null}
+                  {kind ? <span lang={locale === "fr" && !kindIsTranslated ? "en" : undefined}>{kind}</span> : null}
                   {kind && city ? " · " : null}
                   {city ? say(locale, "resultIn", { city }) : null}
                 </p>

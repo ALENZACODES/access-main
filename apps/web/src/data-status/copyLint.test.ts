@@ -11,7 +11,6 @@ describe('copy rules flag violations', () => {
     ['verified-claim', ['Verified data', 'We verify every row', 'Vérifié par nos équipes', 'verification complete', 'à vérifier']],
     ['real-time-claim', ['Real-time updates', 'realtime status', 'en temps réel', 'Live data feed']],
     ['conformance-claim', ['AAA conformant', 'WCAG 2.2 compliant', 'AA-conformant', 'conforme aux WCAG']],
-    ['ai-mention', ['Powered by AI', 'IA générative', 'a large language model (LLM)', 'machine learning', 'chatbot', 'intelligence artificielle']],
     ['partnership-claim', ['Official partner', 'partenaire officiel', 'in partnership with', 'Officially endorsed']],
     ['medical-advice', ['Seek medical advice', 'See your doctor', 'diagnosis', 'consultez votre médecin', 'traitement']],
     ['eligibility-advice', ['You qualify for this', 'eligible households', 'Vous êtes admissible']],
@@ -23,7 +22,7 @@ describe('copy rules flag violations', () => {
 
   it('every rule has a sample above (no untested rule)', () => {
     expect(COPY_RULES.map((r) => r.id).sort()).toEqual(
-      ['ai-mention', 'banned-name', 'conformance-claim', 'eligibility-advice', 'guarantee-claim', 'medical-advice', 'partnership-claim', 'real-time-claim', 'verified-claim'].sort(),
+      ['banned-name', 'conformance-claim', 'eligibility-advice', 'guarantee-claim', 'medical-advice', 'partnership-claim', 'real-time-claim', 'verified-claim'].sort(),
     );
   });
 

@@ -1,7 +1,7 @@
 import { createFixtureSource } from "@access-main/data-client";
-import { guardModules, type ModuleContext, type PackFieldValue } from "@access/shared";
+import { createEmptyProfile, guardModules, type ModuleContext, type PackFieldValue } from "@access/shared";
 import { describe, expect, it } from "vitest";
-import { createJourneyModule } from "./lane-adapters.ts";
+import { createJourneyModule, rollProfile } from "./lane-adapters.ts";
 import { createLinkedModules } from "./linked.ts";
 import { foldName, recordPosition, resolvePoint, resolveRecord, type ResolveSource } from "./journey-resolve.ts";
 import { LANE_STRINGS } from "./strings.ts";
@@ -70,6 +70,21 @@ function pack(records = baseRecords, options: { pathCells?: boolean; downloaded?
 const request = (origin: string | null, destination: string | null, ids: { originId?: string; destinationId?: string } = {}, offline = false) =>
   ({ originLabel: origin, destinationLabel: destination, routingPreference: null, offline, ...ids });
 
+describe("route preferences", () => {
+  it("gives the four saved preferences different slope limits, and says charging is not in the planner", () => {
+    const width: ModuleContext = { ...ctx(), profile: { ...createEmptyProfile("2026-11-16T12:00:00.000Z", "en"), chair_width_mm: 700 } };
+    expect(rollProfile(width, "low_slope").maxGradePercent).toBe(5);
+    expect(rollProfile(width, "balanced").maxGradePercent).toBe(8);
+    expect(rollProfile(width, "shortest_distance").maxGradePercent).toBeNull();
+    expect(rollProfile(width, "charging_aware").maxGradePercent).toBe(8);
+    expect(rollProfile(width, null).maxGradePercent).toBeNull();
+    const grades = ["low_slope", "balanced", "shortest_distance"].map((preference) => rollProfile(width, preference).maxGradePercent);
+    expect(new Set(grades).size).toBe(3);
+    expect(LANE_STRINGS.en.journey.preferCharging).toMatch(/no charging locations/i);
+    expect(LANE_STRINGS.fr.journey.preferCharging).toMatch(/recharge/i);
+  });
+});
+
 describe("resolvePoint and resolveRecord", () => {
   const source = pack() as unknown as ResolveSource;
 
@@ -134,8 +149,8 @@ describe("journey adapter over the labelled fixture pack", () => {
   });
 
   it("is not offered where no region or no path data covers the area", async () => {
-    expect((await createJourneyModule(pack()).plan(request("Fixture place A", "Fixture outside place"), ctx())).messageKey).toBe("journey.noArea");
-    expect((await createJourneyModule(pack(baseRecords, { pathCells: false })).plan(request("Fixture place A", "Fixture place B"), ctx())).messageKey).toBe("journey.noArea");
+    expect((await createJourneyModule(pack()).plan(request("Fixture place A", "Fixture outside place"), ctx())).messageKey).toBe("journey.outsideRegion");
+    expect((await createJourneyModule(pack(baseRecords, { pathCells: false })).plan(request("Fixture place A", "Fixture place B"), ctx())).messageKey).toBe("journey.noPath");
     // Offline with the region not downloaded: the planner reports the region missing.
     expect((await createJourneyModule(pack(baseRecords, { downloaded: false })).plan(request("Fixture place A", "Fixture place B", {}, true), ctx())).messageKey).toBe("journey.noArea");
   });

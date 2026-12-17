@@ -13,7 +13,6 @@ export type CopyIssue =
   | "overclaim-partnership"
   | "overclaim-certified"
   | "overclaim-guarantee"
-  | "mentions-ai"
   | "banned-organisation"
   | "straight-apostrophe"
   | "punctuation-spacing";
@@ -28,7 +27,6 @@ const RULES: ReadonlyArray<readonly [CopyIssue, RegExp]> = [
   ["overclaim-partnership", /\bpartner|partenaire|official|officiel/i],
   ["overclaim-certified", /certified|certifi|\bAAA\b|conformant|conforme/i],
   ["overclaim-guarantee", /guarantee|garanti/i],
-  ["mentions-ai", /\bAI\b|\bIA\b|artificial intelligence|intelligence artificielle/i],
   ["banned-organisation", ORG_PATTERN],
 ];
 

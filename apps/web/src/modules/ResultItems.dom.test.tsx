@@ -45,13 +45,18 @@ describe("ResultItems", () => {
     expect(screen.getByText("Synthetic test source")).toBeTruthy();
     expect(screen.getByText("Unknown")).toBeTruthy();
     expect(screen.getByText("2026-11-01")).toBeTruthy();
-    expect(screen.getByText("Tier 0")).toBeTruthy();
+    expect(screen.getByText("Tier")).toBeTruthy();
+    expect(screen.getByText("0")).toBeTruthy();
+    expect(screen.queryByText("Tier Tier 0")).toBeNull();
+    expect(screen.queryByText("Tier 0")).toBeNull();
     await noViolations(screen.container);
   });
 
   it("uses French labels and marks an English article with lang", async () => {
     const screen = await view("fr", <ResultItems id="help" items={[{ id: "h1", title: "Offline packs", locale: "en", provenance: PROVENANCE }]} />);
-    expect(screen.getByText("Niveau 0")).toBeTruthy();
+    expect(screen.getByText("Niveau")).toBeTruthy();
+    expect(screen.getByText("0")).toBeTruthy();
+    expect(screen.queryByText("Niveau Niveau 0")).toBeNull();
     expect(screen.getByText("Inconnu")).toBeTruthy();
     expect(screen.getByText("Offline packs").getAttribute("lang")).toBe("en");
     expect(screen.getByText("Cet élément est en anglais.")).toBeTruthy();

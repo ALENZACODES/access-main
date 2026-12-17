@@ -21,7 +21,7 @@ export interface TripRequest {
   destinationId: string | null;
 }
 
-export type PlaceSearch = (text: string) => Promise<ModuleResult<PlaceHit>>;
+export type PlaceSearch = (text: string, signal?: AbortSignal) => Promise<ModuleResult<PlaceHit>>;
 
 /**
  * One end of the trip: a text field, and under it the matches from the same
@@ -52,15 +52,25 @@ function PlaceField({
   const [failed, setFailed] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const listLabel = useId();
+  const searchGeneration = useRef(0);
+  const searchAbort = useRef<AbortController | null>(null);
   const find = async () => {
     const text = value.trim();
     if (!text) return;
+    searchAbort.current?.abort();
+    const controller = new AbortController();
+    searchAbort.current = controller;
+    const generation = ++searchGeneration.current;
+    setMatches(null);
+    setFailed(false);
     try {
-      const result = await search(text);
+      const result = await search(text, controller.signal);
+      if (controller.signal.aborted || generation !== searchGeneration.current) return;
       if (result.availability !== "ready") throw new Error("search unavailable");
       setFailed(false);
       setMatches(result.items);
     } catch {
+      if (controller.signal.aborted || generation !== searchGeneration.current) return;
       setFailed(true);
       setMatches(null);
     }

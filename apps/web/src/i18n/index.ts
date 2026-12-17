@@ -47,6 +47,7 @@ export function initI18n(): typeof i18n {
     lng,
     fallbackLng: "en",
     interpolation: { escapeValue: false },
+    showSupportNotice: false,
     returnNull: false,
     react: { useSuspense: false },
   });

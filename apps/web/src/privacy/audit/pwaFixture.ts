@@ -35,7 +35,7 @@ export const GOOD_RUNTIME = `[
 
 export const GOOD_WORKBOX = `{
   globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
-  globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"],
+  globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"],
   navigateFallback: "index.html",
   navigateFallbackDenylist: [/^\\/packs\\//, dataPath],
   cleanupOutdatedCaches: true,

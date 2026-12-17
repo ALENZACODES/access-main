@@ -71,21 +71,21 @@ describe("the files kept at install", () => {
   it("does not judge patterns that are held in a variable that is not found", () => expect(codes(withWorkbox('["**/*.{js,css,html,svg,png,webmanifest}"]', "patterns"))).toEqual([]));
 
   it.each([
-    ["the data folder", '"data/**", ', '["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"]'],
-    ["the map files", '"**/*.pmtiles", ', '["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"]'],
+    ["the data folder", '"data/**", ', '["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"]'],
+    ["the map files", '"**/*.pmtiles", ', '["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"]'],
   ])("finds %s no longer left out", (_name, drop, whole) => {
     const f = audit(withWorkbox(whole, whole.replace(drop, "")));
     expect(f.map((x) => x.code)).toEqual(["precache-missing-ignore"]);
   });
   it("finds both missing when the ignore list is empty, and when it is not written", () => {
-    expect(codes(withWorkbox('["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"]', "[]"))).toEqual(["precache-missing-ignore", "precache-missing-ignore"]);
-    expect(codes(withWorkbox('  globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"],\n', ""))).toEqual(["precache-missing-ignore", "precache-missing-ignore"]);
+    expect(codes(withWorkbox('["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"]', "[]"))).toEqual(["precache-missing-ignore", "precache-missing-ignore"]);
+    expect(codes(withWorkbox('  globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"],\n', ""))).toEqual(["precache-missing-ignore", "precache-missing-ignore"]);
   });
   it("does not judge an ignore list that is held in a variable that is not found", () => {
-    expect(codes(withWorkbox('["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"]', "ignores"))).toEqual([]);
+    expect(codes(withWorkbox('["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"]', "ignores"))).toEqual([]);
   });
   it("accepts more patterns left out than the policy asks for", () => {
-    expect(codes(withWorkbox('"**/NarrowAuditPage-*.js"]', '"**/NarrowAuditPage-*.js", "**/extra/**"]'))).toEqual([]);
+    expect(codes(withWorkbox('"**/fflate-*.js"]', '"**/fflate-*.js", "**/extra/**"]'))).toEqual([]);
   });
 });
 

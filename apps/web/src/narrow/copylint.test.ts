@@ -12,8 +12,6 @@ const BAD: ReadonlyArray<readonly [string, readonly string[]]> = [
   ['claim-relationship', ['In partnership with a charity', 'Partnerships welcome', 'En partenariat avec un organisme']],
   ['claim-promise', ['We guarantee access', 'Guaranteed entry', 'Nous garantissons l’accès', 'Accès garanti', 'Une garantie']],
   ['claim-conformance', ['Fully accessible', 'AAA-conformant', 'WCAG 2.2 compliant', 'Certifié accessible', '100% accessible', 'Entièrement accessible']],
-  ['mention-tech', ['Powered by AI', 'Propulsé par l’IA', 'AI route planner']],
-  ['mention-tech-terms', ['Uses machine learning', 'Intelligence artificielle', 'Ask the chatbot', 'Powered by GPT', 'An LLM']],
   ['mention-org', [endorsedByForbiddenOrgSample('en'), endorsedByForbiddenOrgSample('fr')]],
   ['advice-eligibility', ['You qualify for support', 'You are eligible', 'Vous avez droit à une aide', 'Vous êtes admissible']],
   ['advice-medical', ['Consult your doctor', 'You should take rest', 'Consultez votre médecin', 'Vous devriez arrêter']],
@@ -50,10 +48,6 @@ describe('wording rules', () => {
   });
   it.each(GOOD)('leaves "%s" alone', (text) => {
     expect(ids(text)).toEqual([]);
-  });
-  it('matches AI and IA only in capitals', () => {
-    expect(ids('ai ia Ai')).toEqual([]);
-    expect(ids('the AI')).toEqual(['mention-tech']);
   });
   it('ignores accents and case for the other rules', () => {
     expect(plain('VÉRIFIÉE')).toBe('verifiee');

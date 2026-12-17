@@ -15,7 +15,7 @@ test('blank lines remain present', () => assert.equal(normalizeLineEndings('a\r\
 for (const [input,expected] of [
   ['Introduction','introduction'], ['Two Words','two-words'], ['École et café','ecole-et-cafe'],
   ['A & B','a-b'], ['Section 1.2','section-12'], ['Spaces   And Tabs','spaces-and-tabs'],
-  ['Café — café','cafe-cafe'], ['<em>Visible</em>','visible'], ['OpenAI?','openai'],
+  ['Café — café','cafe-cafe'], ['<em>Visible</em>','visible'], ['Ontario?','ontario'],
   ['Example: Work','example-work'], ['42!','42'], ['FR : étude','fr-etude'],
 ]) test(`heading slug ${JSON.stringify(input)}`, () => assert.equal(slug(input),expected));
 test('identical input produces identical slug', () => assert.equal(slug('A B'),slug('A B')));

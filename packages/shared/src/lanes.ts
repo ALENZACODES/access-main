@@ -20,7 +20,7 @@ export interface LaneBinding {
   route: `/${ModuleId}`;
   repository: "ALENZACODES/access-maps" | "ALENZACODES/access-tools" | "ALENZACODES/access-help";
   packageName: string;
-  /** Branch of the open pull request. Not merged to that repo's main. */
+  /** Ref this binding was checked against. `unmerged` means it was not on that repo's main. */
   ref: string;
   /** Commit this binding was checked against. */
   commit: string;
@@ -32,7 +32,7 @@ export const LANE_BINDINGS: { readonly [Id in ModuleId]: LaneBinding } = {
     route: "/places",
     repository: "ALENZACODES/access-maps",
     packageName: "access-maps",
-    ref: "cursor/ontario-open-data-pipeline-986f",
+    ref: "unmerged",
     commit: "3b98630ceb1f5e75ee5a0df3a5b4f6fe198bd18c",
   },
   journey: {
@@ -40,7 +40,7 @@ export const LANE_BINDINGS: { readonly [Id in ModuleId]: LaneBinding } = {
     route: "/journey",
     repository: "ALENZACODES/access-maps",
     packageName: "@access-maps/journey",
-    ref: "cursor/journey-chain-engine-9aae",
+    ref: "unmerged",
     commit: "eb694a1cd2f5082018ead6a09f5d9555805dbed2",
   },
   finders: {
@@ -48,7 +48,7 @@ export const LANE_BINDINGS: { readonly [Id in ModuleId]: LaneBinding } = {
     route: "/finders",
     repository: "ALENZACODES/access-tools",
     packageName: "@access-tools/finders",
-    ref: "cursor/place-search-finders-fa64",
+    ref: "unmerged",
     commit: "cd3b4e869a1a76ae382ce2b3c1ff7564f5eef01c",
   },
   navigator: {

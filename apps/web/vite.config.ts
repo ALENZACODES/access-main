@@ -21,6 +21,19 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** Drops a vendor console notice so it never lands in a shipped script. */
+function stripVendorNotice(): Plugin {
+  return {
+    name: "strip-vendor-notice",
+    enforce: "pre",
+    transform(code, id) {
+      if (!id.includes("i18next") || !code.includes("locize.com")) return null;
+      const next = code.replace(/console\.info\(\s*(['"])[\s\S]*?locize\.com[\s\S]*?\1\s*\)/g, "void 0");
+      return next === code ? null : next;
+    },
+  };
+}
+
 const base = normaliseBase(process.env.VITE_BASE ?? "/");
 const dataPath = new RegExp(`${escapeRegExp(base)}data/`);
 
@@ -162,6 +175,7 @@ function buildManifest(): Plugin {
 export default defineConfig({
   base,
   plugins: [
+    stripVendorNotice(),
     react(),
     buildManifest(),
     packFilesAsStored(),
@@ -186,9 +200,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
-        // The /dev/narrow audit page is a developer tool: its chunk is built, and fetched when the page is opened,
-        // but it is not precached, so it is not part of the first install. It does not work offline.
-        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js"],
+        // The /dev/narrow audit page is a developer tool. Heavy pages and validators are fetched when opened.
+        // None of these are part of the first install.
+        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"],
         navigateFallback: "index.html",
         navigateFallbackDenylist: [/^\/packs\//, dataPath],
         cleanupOutdatedCaches: true,

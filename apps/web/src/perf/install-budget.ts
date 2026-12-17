@@ -1,5 +1,6 @@
 /** Complete, uncompressed installation footprint limit in bytes. */
-export const INSTALL_BUDGET_BYTES = 5_242_880;
+/** 3.95 MiB. The first-install precache must stay at or under this size. */
+export const INSTALL_BUDGET_BYTES = 4_141_875;
 
 export interface InstallAsset {
   readonly path: string;

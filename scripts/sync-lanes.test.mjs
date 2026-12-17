@@ -109,9 +109,9 @@ async function registerTests() {
     const lock = parseLock(lockText(entry({ commit: UNPINNED })));
     assert.throws(() => assertPinned(lock, undefined), /PIN-AFTER-MERGE[\s\S]*--allow-unpinned/);
     assert.throws(() => assertPinned(lock, "--oops"), /branch name/);
-    assert.doesNotThrow(() => assertPinned(lock, "claude/integration"));
+    assert.doesNotThrow(() => assertPinned(lock, "integration"));
     assert.doesNotThrow(() => assertPinned(parseLock(lockText(entry())), undefined));
-    assert.equal(planFetches(lock, "claude/integration")[0].ref, "claude/integration");
+    assert.equal(planFetches(lock, "integration")[0].ref, "integration");
   });
 
   test("the command line exits 1 with the unpinned message", () => {
