@@ -186,7 +186,6 @@ export const DEFAULT_REGION = "toronto";
  * client then reads only what is stored.
  */
 export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; db?: "indexeddb" | "memory"; fetchOnDemand?: boolean }): PackSource {
-  const fetchOnDemand = opts.fetchOnDemand === true;
   const fetcher = opts.fetch ?? fetch;
   const url = opts.baseUrl.endsWith("/") ? opts.baseUrl : `${opts.baseUrl}/`;
   const db = opts.db === "memory" ? null : new PackDatabase();
