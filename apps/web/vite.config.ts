@@ -200,9 +200,10 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
-        // The /dev/narrow audit page is a developer tool. Heavy pages and validators are fetched when opened.
-        // None of these are part of the first install.
-        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/NarrowAuditPage-*.js", "**/PackPlaces-*.js", "**/DataStatusPage-*.js", "**/AboutPage-*.js", "**/BuildCardPage-*.js", "**/ajv-*.js", "**/fflate-*.js"],
+        // The /dev/narrow audit page is a developer tool. Map pictures, the optional offline dashboard,
+        // and hub screens are fetched when opened. About, data status, the places list, and the
+        // contribution checker stay in the first install so they reopen with the network off.
+        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js"],
         navigateFallback: "index.html",
         navigateFallbackDenylist: [/^\/packs\//, dataPath],
         cleanupOutdatedCaches: true,
