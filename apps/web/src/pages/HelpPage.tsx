@@ -7,7 +7,7 @@ import { Button } from "../design/Button.tsx";
 import { TextInput } from "../design/fields.tsx";
 import { ResultItems, statusKey } from "../modules/ResultItems.tsx";
 import { StubNote } from "../modules/StubNote.tsx";
-import { modules } from "../modules/stubs.ts";
+import { getModules } from "../modules/linked.ts";
 import { useProfileState } from "../profile/ProfileProvider.tsx";
 import { getPack } from "../storage/repository.ts";
 import { useDocumentTitle } from "../shell/useDocumentTitle.ts";
@@ -56,7 +56,7 @@ export function HelpPage() {
 
   useEffect(() => {
     let active = true;
-    void modules.help
+    void getModules().help
       .list({
         locale,
         offline: !online,
@@ -103,7 +103,7 @@ export function HelpPage() {
   useEffect(() => {
     if (!noMatches) return;
     let active = true;
-    void modules.help
+    void getModules().help
       .list({ locale, offline: !online, profile, nowIso: new Date().toISOString(), query: "" })
       .then(
         (value: ModuleResult<unknown>) => { if (active) setAllTitles(titledItems(value.items, locale)); },
@@ -158,8 +158,8 @@ export function HelpPage() {
         <p>{t("help.adviceBody")}</p>
       </section>
       <section className="stack" aria-labelledby="help-articles">
-        <h2 id="help-articles">{t("modules.helpArticles")}</h2>
-        {result?.availability === "stub" ? <StubNote id="help" search /> : null}
+        <h2 id="help-articles">{t("help.articlesTitle")}</h2>
+        {result?.availability === "stub" ? <><p>{t("modules.helpArticles")}</p><StubNote id="help" search /></> : null}
         <form
           className="stack"
           aria-describedby={result?.availability === "stub" ? "help-search-unavailable" : undefined}

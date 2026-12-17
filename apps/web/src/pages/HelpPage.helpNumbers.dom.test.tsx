@@ -7,7 +7,7 @@ import { initI18n } from "../i18n/index.ts";
 
 const list = vi.fn(async () => ({ moduleId: "help", availability: "ready", items: [], messageKey: "modules.ready", asOf: null, liveStatus: "unavailable" }));
 const pack = vi.hoisted(() => ({ get: vi.fn() }));
-vi.mock("../modules/stubs.ts", () => ({ modules: { help: { list: (...a: unknown[]) => (list as (...x: unknown[]) => unknown)(...a) } } }));
+vi.mock("../modules/linked.ts", () => ({ getModules: () => ({ help: { list: (...a: unknown[]) => (list as (...x: unknown[]) => unknown)(...a) } }) }));
 vi.mock("../profile/ProfileProvider.tsx", () => ({ useProfileState: () => ({ profile: null }) }));
 vi.mock("../shell/useOnline.ts", () => ({ useOnline: () => true }));
 vi.mock("../storage/repository.ts", () => ({ getPack: (id: string) => pack.get(id) }));

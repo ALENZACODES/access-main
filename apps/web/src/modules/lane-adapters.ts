@@ -8,7 +8,7 @@ type Locale = "en" | "fr";
 type Bbox = [number, number, number, number];
 
 /** Message keys a ready journey result can carry. Each one has a sentence under `journey` in LANE_STRINGS. */
-export const JOURNEY_MESSAGES = ["awaiting", "needBoth", "notFound", "ambiguous", "noCoordinates", "noArea", "tooFar", "noRoute", "planned"] as const;
+export const JOURNEY_MESSAGES = ["awaiting", "needBoth", "notFound", "ambiguous", "noCoordinates", "outsideRegion", "noPath", "noArea", "missingTimetable", "tooFar", "noRoute", "planned"] as const;
 export type JourneyMessage = (typeof JOURNEY_MESSAGES)[number];
 
 function ready(items: JourneyPlan[], message: JourneyMessage, asOf: string | null = null): ModuleResult<JourneyPlan> {
@@ -41,10 +41,25 @@ function inside(point: SourcedPoint, bbox: Bbox): boolean {
   return point.lon >= bbox[0] && point.lon <= bbox[2] && point.lat >= bbox[1] && point.lat <= bbox[3];
 }
 
-/** Step-free is always required. Grade and width limits are passed only when the person recorded them. */
-export function rollProfile(ctx: ModuleContext): RollProfile {
+/**
+ * Step-free is always required. Chair width is passed only when the person recorded it.
+ * Slope limits differ by the saved route preference. Charging is not a path attribute:
+ * that preference uses the balanced slope limit and the plan says chargers are not checked.
+ */
+export function rollProfile(ctx: ModuleContext, preference: string | null | undefined): RollProfile {
   const width = ctx.profile?.chair_width_mm;
-  return { stepFreeRequired: true, maxGradePercent: null, widthMm: typeof width === "number" && width > 0 ? width : null };
+  const widthMm = typeof width === "number" && width > 0 ? width : null;
+  const maxGradePercent = preference === "low_slope" ? 5 : preference === "balanced" || preference === "charging_aware" ? 8 : null;
+  return { stepFreeRequired: true, maxGradePercent, widthMm };
+}
+
+export function preferenceNotice(preference: string | null | undefined, locale: "en" | "fr"): string | null {
+  const copy = LANE_STRINGS[locale].journey;
+  if (preference === "low_slope") return copy.preferSlope;
+  if (preference === "shortest_distance") return copy.preferShort;
+  if (preference === "balanced") return copy.preferBalanced;
+  if (preference === "charging_aware") return copy.preferCharging;
+  return null;
 }
 
 /** The weakest evidence on the route: the lowest tier, and its own prototype label. */
@@ -147,7 +162,7 @@ export function createJourneyModule(source: PackSource): JourneyModule {
         if (origin?.status !== "resolved" || destination?.status !== "resolved") return ready([], "noCoordinates");
         // The planner is offered only where a pack region holds both places and path records cover them.
         const area = manifestArea(manifest);
-        if (!area.regions.some((bbox) => inside(origin.point, bbox) && inside(destination.point, bbox))) return ready([], "noArea");
+        if (!area.regions.some((bbox) => inside(origin.point, bbox) && inside(destination.point, bbox))) return ready([], "outsideRegion");
         const minLon = Math.min(origin.point.lon, destination.point.lon);
         const minLat = Math.min(origin.point.lat, destination.point.lat);
         const maxLon = Math.max(origin.point.lon, destination.point.lon);
@@ -155,19 +170,21 @@ export function createJourneyModule(source: PackSource): JourneyModule {
         // The same margin the planner uses when it reads cells (about 800 m).
         const pad = 0.009;
         const cells = await source.cellsFor({ bbox: [minLon - pad, minLat - pad, maxLon + pad, maxLat + pad] });
-        if (!cells.some((cell) => area.pathCells.has(cell))) return ready([], "noArea");
+        if (!cells.some((cell) => area.pathCells.has(cell))) return ready([], "noPath");
         const locale: Locale = ctx.locale;
         const result = await planner.plan({
           origin: { lat: origin.point.lat, lon: origin.point.lon },
           destination: { lat: destination.point.lat, lon: destination.point.lon },
-          profile: rollProfile(ctx),
+          profile: rollProfile(ctx, request.routingPreference),
           locale,
           now: ctx.nowIso,
           offline: request.offline,
         });
         if (result.missingRegions.length > 0) return ready([], "noArea");
         const item = rollPlan(result, origin, destination, locale);
-        if (!item) return ready([], result.notices.includes(messages[locale].far) ? "tooFar" : "noRoute");
+        if (!item) return ready([], result.missingTimetables.length > 0 ? "missingTimetable" : result.notices.includes(messages[locale].far) ? "tooFar" : "noRoute");
+        const note = preferenceNotice(request.routingPreference, locale);
+        if (note) item.notices = [...(item.notices ?? []), note];
         const asOf = latest(result.roll?.evidence.map((entry) => entry.retrievedAt) ?? []);
         return ready([item], "planned", asOf ? `${asOf.slice(0, 10)}T00:00:00Z` : null);
       } catch {

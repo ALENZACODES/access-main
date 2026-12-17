@@ -15,6 +15,9 @@ export const en = {
     offline: "Offline",
     help: "Help",
     privacy: "Preferences stay on this device",
+    privacyPage: "Privacy",
+    accessibility: "Accessibility",
+    sources: "Data sources",
   },
   nav: {
     primary: "Primary",
@@ -173,7 +176,7 @@ export const en = {
     itemLicence: "Licence",
     itemDate: "Date",
     itemTier: "Tier",
-    itemTierValue: "Tier {{tier}}",
+    itemTierValue: "{{tier}}",
     unknownValue: "Unknown",
     inEnglish: "This item is in English.",
     inFrench: "This item is in French.",
@@ -290,6 +293,7 @@ export const en = {
     languageTitle: "Language",
     languageBody:
       "English and French are available for the shell. French text is a prototype translation pending review. Switch language from the header. The choice remains in this browser.",
+    articlesTitle: "Help articles",
     contactsTitle: "Help contacts",
     adviceTitle: "Advice the App will not give",
     adviceBody:
@@ -421,7 +425,6 @@ export const en = {
       "The shell is saved on this device. Place, journey, and finder records are not included unless data status lists them.",
   },
   buildCard: {
-    sampleLabel: "Sample data. This presenter card is for a demonstration session, not a live service.",
     title: "Build card",
     lead: "One page to keep beside the demonstration device. Every line is read from this build or this device. Nothing here is typed in by hand.",
     print: "Print this card",

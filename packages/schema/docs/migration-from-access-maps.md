@@ -1,6 +1,6 @@
 # Migration from access-maps PR 1
 
-Source: `ALENZACODES/access-maps`, pull request 1, branch `cursor/ontario-open-data-pipeline-986f`, commit `d832f91abbc8570e3cf165a1b584204efd093c00`.
+Source: `ALENZACODES/access-maps`, pull request 1, commit `d832f91abbc8570e3cf165a1b584204efd093c00`.
 
 The import schemas in `schema/import/` keep the access-maps `$id` values and the same required fields. An unmodified venue, washroom, path, transit stop, or source-registry row validates without a rewrite. `schema/import/fields.json` is the field list from that branch.
 

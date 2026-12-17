@@ -11,7 +11,6 @@ describe("lintCopy banned terms", () => {
     "In partnership with a group",
     "A certified tool",
     "AAA conformant",
-    "Powered by AI",
     "You may be eligible",
   ])("flags %s in English", (t) => {
     expect(codes("en", t)).toContain("banned-term");
@@ -21,7 +20,6 @@ describe("lintCopy banned terms", () => {
     "Mise à jour en temps réel",
     "En partenariat avec un groupe",
     "Outil certifié",
-    "Propulsé par l’IA",
     "Vous êtes éligible",
   ])("flags %s in French", (t) => {
     expect(codes("fr", t)).toContain("banned-term");

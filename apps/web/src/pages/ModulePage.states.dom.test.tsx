@@ -64,6 +64,32 @@ describe("Day 22 states on the module page", () => {
     expect(document.querySelector(".state-notice")).toBeNull();
   });
 
+  it("does not say 0 results while a name search is still running", async () => {
+    placesSearch.mockImplementation(async (query: { text?: string }) => {
+      if (!query.text) return ready("places");
+      return new Promise(() => undefined);
+    });
+    await view("en", "places");
+    await screen.findByText("0 results");
+    fireEvent.change(await screen.findByLabelText("Search places by name"), { target: { value: "library" } });
+    await act(async () => { fireEvent.submit(screen.getByRole("button", { name: "Search" }).closest("form") as HTMLFormElement); });
+    expect(screen.getByText("Checking this device…")).toBeTruthy();
+    expect(screen.queryByText("0 results")).toBeNull();
+    expect(screen.queryByRole("heading", { name: "No places match this search" })).toBeNull();
+  });
+
+  it("a failed place search is an error, not an empty result", async () => {
+    placesSearch.mockImplementation(async (query: { text?: string }) => {
+      if (!query.text) return ready("places");
+      throw new Error("index download failed");
+    });
+    await view("en", "places");
+    await screen.findByText("0 results");
+    await search("Search places by name", "Search", "library");
+    expect(await screen.findByRole("heading", { name: "This list could not be loaded" })).toBeTruthy();
+    expect(screen.queryByText("0 results")).toBeNull();
+  });
+
   it("place search with no results offers Clear the search, which empties the field", async () => {
     const { container } = await view("en", "places");
     await search("Search places by name", "Search", "zzqx");

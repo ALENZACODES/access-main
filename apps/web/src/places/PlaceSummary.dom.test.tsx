@@ -56,7 +56,7 @@ describe("PlaceSummary", () => {
     const glance = screen.getByRole("region", { name: "At a glance" });
     expect(within(glance).getByText("Library")).toBeTruthy();
     expect(within(glance).getByText("496 Birchmount Road, Toronto, M1K 1N8")).toBeTruthy();
-    expect(within(glance).getByText("Mo-Th 09:00-20:30")).toBeTruthy();
+    expect(within(glance).getByText("Monday to Thursday, 9 a.m. to 8:30 p.m.")).toBeTruthy();
     const site = within(glance).getByRole("link", { name: "www.tpl.ca/albertcampbell" });
     expect(site.getAttribute("href")).toBe("https://www.tpl.ca/albertcampbell");
     expect(site.getAttribute("rel")).toBe("noopener noreferrer");
@@ -96,6 +96,18 @@ describe("PlaceSummary", () => {
     expect(placeHintFor(washroom.id)).toEqual({ cells: ["n43.5_w079.5"], tranche: "washroom" });
   });
 
+  it("keeps nearby washrooms when the transit lookup fails", async () => {
+    nearby.mockImplementation(async (_point: unknown, opts: { tranches: string[] }) => {
+      if (opts.tranches[0] === "transit") throw new Error("transit lookup failed");
+      return [{ record: washroom, distanceM: 64 }];
+    });
+    render(<MemoryRouter><PlaceSummary record={branch} sources={[library, parks, ttc]} locale="en" /></MemoryRouter>);
+    const near = screen.getByRole("region", { name: "Nearby, within 800 m" });
+    expect(await within(near).findByRole("link", { name: "Birchmount Park Washroom" })).toBeTruthy();
+    expect(within(near).getByRole("alert").textContent).toMatch(/Transit stops could not be loaded/);
+    expect(within(near).queryByText(/None recorded within 800 m/)).toBeNull();
+  });
+
   it("names an unnamed nearby washroom plainly, never by its record id", async () => {
     nearby.mockImplementation(async (_point: unknown, opts: { tranches: string[] }) =>
       opts.tranches[0] === "washroom" ? [{ record: { ...washroom, id: "osm:toilets-at:node/1", fields: { lat: p(43.7), lon: p(-79.27), facility_type: p("toilets") } }, distanceM: 130 }] : []);
@@ -109,7 +121,8 @@ describe("PlaceSummary", () => {
     expect(screen.getByRole("heading", { name: "En bref" })).toBeTruthy();
     expect(screen.getByText("Accès en fauteuil roulant").nextSibling?.textContent).toBe("Oui");
     expect(screen.getByText("Largeur de la porte").nextSibling?.textContent).toBe("0,9 m");
-    expect(screen.getByText("Library").getAttribute("lang")).toBe("en");
+    expect(screen.getByText("Bibliothèque")).toBeTruthy();
+    expect(screen.getByText("Bibliothèque").getAttribute("lang")).toBeNull();
     const near = screen.getByRole("region", { name: "À proximité, à moins de 800 m" });
     expect((await within(near).findByRole("link", { name: "Birchmount Rd at Danforth Rd" })).parentElement?.textContent).toContain("à 1,2 km");
   });

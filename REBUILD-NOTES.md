@@ -2,7 +2,7 @@
 
 Source baseline: ALENZACODES/access-main main `4bf626258eacb03f9bc89ac8d8ab73ed9594cba8`.
 
-The superseded `chatgpt/p20-r10` branch was updated with a two-parent merge commit
+The superseded working branch was updated with a two-parent merge commit
 `f4e2dd0ae320d80d603e5ba2852ea108974328fe`, using the current-main
 file tree to drop the broken first-paint gate. The update was a normal
 fast-forward ref update, with no force operation. At the moment of that merge, the branch had no file changes relative to main.

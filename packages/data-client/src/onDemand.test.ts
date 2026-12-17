@@ -79,10 +79,27 @@ describe("fetchOnDemand", () => {
     expect(p.requested.filter((path) => path !== "pack/v1/manifest.json")).toEqual([]);
   });
 
+  it("throws when the search index cannot be downloaded, instead of returning no matches", async () => {
+    const p = pack();
+    const client = createPackSource({
+      baseUrl: "/data/",
+      fetch: async (input, init) => {
+        const path = String(input);
+        if (path.includes("/search/")) return new Response(null, { status: 500 });
+        return p.fetcher(input, init);
+      },
+      db: "memory",
+      fetchOnDemand: true,
+    });
+    await expect(client.search("union", {})).rejects.toMatchObject({ code: "network" });
+  });
+
   it("searches the default region online, and a named region when asked", async () => {
     const p = pack();
     const client = createPackSource({ baseUrl: "/data/", fetch: p.fetcher, db: "memory", fetchOnDemand: true });
     expect((await client.search("union", {})).map((hit) => hit.id).sort()).toEqual([library.id, cafe.id].sort());
+    expect((await client.search("LIBRARY", {})).map((hit) => hit.id)).toContain(library.id);
+    expect((await client.search("café", {})).map((hit) => hit.id)).toContain(cafe.id);
     expect((await client.search("union", { region: "ottawa" })).map((hit) => hit.id)).toEqual([ottawa.id]);
   });
 

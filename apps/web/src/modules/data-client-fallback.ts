@@ -14,6 +14,8 @@ export type PackSource = {
   cellsFor: (area: unknown) => Promise<string[]>;
   records: (tranche: string, cell: string, signal?: AbortSignal) => AsyncGenerator<PackRecord> | AsyncIterable<PackRecord>;
   search: (text: string, opts: SearchOptions) => Promise<SearchHit[]>;
+  /** Every indexed place, with no name filter. Optional so a stub source can omit it. */
+  listIndexed?: (region?: string) => Promise<SearchHit[]>;
   get: (id: string, hint?: PlaceLookupHint) => Promise<PackRecord | null>;
   nearby?: (point: { lat: number; lon: number }, opts: { tranches: string[]; radiusM: number; limit: number }) => Promise<Array<{ record: PackRecord; distanceM: number }>>;
   sourcesFor: (record: PackRecord) => PackSourceEntry[];

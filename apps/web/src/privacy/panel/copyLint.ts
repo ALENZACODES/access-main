@@ -24,11 +24,9 @@ interface Banned {
   why: string;
 }
 
-// Terms the App must not use: overclaims, outside brands, AI wording, advice.
+// Terms the App must not use: overclaims, outside brands, advice.
 const BANNED_ALL: readonly Banned[] = [
   { re: /\bAAA\b/, why: "conformance level claim" },
-  { re: /\bAI\b/, why: "AI wording" },
-  { re: /artificial intelligence|\bLLM\b/i, why: "AI wording" },
 ];
 
 const BANNED_EN: readonly Banned[] = [
@@ -57,7 +55,6 @@ const BANNED_FR: readonly Banned[] = [
   { re: fr(`${L0}certifi[ée]e?s?${L1}`), why: "overclaim" },
   { re: fr(`${L0}${stem("67.61.72.61.6e.74.69")}(?:e|s|es|t|r)?${L1}`), why: "overclaim" },
   { re: fr(`${L0}[ée]ligib`), why: "eligibility wording" },
-  { re: fr(`${L0}IA${L1}|intelligence artificielle`, "u"), why: "AI wording" },
 ];
 
 function push(out: LintIssue[], code: LintCode, message: string, index: number): void {

@@ -179,6 +179,7 @@ export const DEFAULT_REGION = "toronto";
  * client then reads only what is stored.
  */
 export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; db?: "indexeddb" | "memory"; fetchOnDemand?: boolean }): PackSource {
+  const fetchOnDemand = opts.fetchOnDemand === true;
   const fetcher = opts.fetch ?? fetch;
   const url = opts.baseUrl.endsWith("/") ? opts.baseUrl : `${opts.baseUrl}/`;
   const db = opts.db === "memory" ? null : new PackDatabase();
@@ -459,15 +460,36 @@ export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; 
     const selected = opts.near ? await cellsFor({ ...opts.near, radiusM: 25000 }) : opts.region ? regionCells(pack, opts.region) : await storedCells(pack);
     const cells = selected.length ? selected : regionCells(pack, DEFAULT_REGION);
     const hits: SearchHit[] = [];
+    let indexFailed = false;
     for (const cell of cells) {
       const part = pack.search[cell];
       if (!part) continue;
       const cached = await readOrFetch(part, true);
-      if (!cached) continue;
+      // A failed download is not an empty list. Callers must show an error, not "0 results".
+      if (!cached) { if (fetchOnDemand) indexFailed = true; continue; }
       for (const hit of cached.search) if (hit.name && rank(norm(hit.nameNorm), query) < 3 && (!opts.tranches || opts.tranches.includes(hit.tranche))) hits.push(hit);
     }
+    if (indexFailed && hits.length === 0) throw new PackClientError("network", "search");
     const unique = new Map(hits.map((hit) => [hit.id, hit]));
     return [...unique.values()].sort((a, b) => rank(norm(a.nameNorm), query) - rank(norm(b.nameNorm), query) || (opts.near ? distance(a, opts.near) - distance(b, opts.near) : 0) || a.id.localeCompare(b.id)).slice(0, Math.max(0, opts.limit ?? 50));
+  }
+  /** Every indexed place in a region, with no name filter. A failed index download throws. */
+  async function listIndexed(region?: string): Promise<SearchHit[]> {
+    const pack = await manifest();
+    const selected = region ? regionCells(pack, region) : await storedCells(pack);
+    const cells = selected.length ? selected : regionCells(pack, DEFAULT_REGION);
+    const hits: SearchHit[] = [];
+    let indexFailed = false;
+    for (const cell of cells) {
+      const part = pack.search[cell];
+      if (!part) continue;
+      const cached = await readOrFetch(part, true);
+      if (!cached) { if (fetchOnDemand) indexFailed = true; continue; }
+      for (const hit of cached.search) if (hit.name) hits.push(hit);
+    }
+    if (indexFailed && hits.length === 0) throw new PackClientError("network", "search");
+    const unique = new Map(hits.map((hit) => [hit.id, hit]));
+    return [...unique.values()].sort((a, b) => (a.name ?? "").localeCompare(b.name ?? "") || a.id.localeCompare(b.id));
   }
   /** Records of one part that pass the device check, by id. */
   function checkedRecords(cached: CachedPart, sources: ReadonlySet<string>): Map<string, PackRecord> {
@@ -650,7 +672,7 @@ export function createPackSource(opts: { baseUrl: string; fetch?: typeof fetch; 
     }
     return (await regions()).find((value) => value.id === id)!;
   }
-  return { manifest, cellsFor, records, search, get, nearby, sourcesFor, regions, downloadRegion, downloadCell, retainCachedRegion, deleteRegion, storedRegionIntegrity, fetchRegionPartBytes, commitCheckedRegion };
+  return { manifest, cellsFor, records, search, listIndexed, get, nearby, sourcesFor, regions, downloadRegion, downloadCell, retainCachedRegion, deleteRegion, storedRegionIntegrity, fetchRegionPartBytes, commitCheckedRegion };
 }
 
 /** In-memory source for deterministic consumer tests, never used as production data. */

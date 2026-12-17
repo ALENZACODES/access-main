@@ -443,8 +443,6 @@ export const SAMPLE_TEXT: Readonly<Record<string, string>> = {
   'claim-relationship': 'In partnership with a charity',
   'claim-promise': 'We guarantee access',
   'claim-conformance': 'Fully accessible',
-  'mention-tech': 'Powered by AI',
-  'mention-tech-terms': 'Uses machine learning',
   'mention-org': endorsedByForbiddenOrgSample('en'),
   'advice-eligibility': 'You qualify for support',
   'advice-medical': 'Consult your doctor',

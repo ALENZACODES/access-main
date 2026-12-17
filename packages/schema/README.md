@@ -7,7 +7,7 @@ JSON Schema 2020-12, an Ajv validator, and the field-value counter. The package 
 From another repository:
 
 ```bash
-npm install github:ALENZACODES/access-main#cursor/schema-package-61db
+npm install github:ALENZACODES/access-main
 ```
 
 ```ts
@@ -26,7 +26,7 @@ node packages/schema/dist/cli.js validate packages/schema/fixtures/valid
 pnpm can depend on the package directory:
 
 ```bash
-pnpm add github:ALENZACODES/access-main#cursor/schema-package-61db&path:packages/schema
+pnpm add github:ALENZACODES/access-main#main&path:packages/schema
 ```
 
 ## CLI

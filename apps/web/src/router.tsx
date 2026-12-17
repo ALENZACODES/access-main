@@ -26,6 +26,9 @@ const HelpPage = routePage("/help", (module) => module.HelpPage);
 const DataStatusPage = routePage("/data-status", (module) => module.DataStatusPage);
 const BuildCardPage = routePage("/build-card", (module) => module.BuildCardPage);
 const OfflinePackPage = routePage("/offline", (module) => module.OfflinePackPage);
+const PrivacyPage = lazy(() => import("./pages/StatementPages.tsx").then((module) => ({ default: module.PrivacyPage })));
+const AccessibilityPage = lazy(() => import("./pages/StatementPages.tsx").then((module) => ({ default: module.AccessibilityPage })));
+const SourcesPage = lazy(() => import("./pages/StatementPages.tsx").then((module) => ({ default: module.SourcesPage })));
 
 function OfflineWithEvidenceWorkbench() {
   const { i18n } = useTranslation();
@@ -81,6 +84,9 @@ export const routes: RouteObject[] = [
       { path: "finders", element: <Section><ModulePage id="finders" /></Section> },
       { path: "navigator", element: <Section><ModulePage id="navigator" /></Section> },
       { path: "games", element: <Section><ModulePage id="games" /></Section> },
+      { path: "privacy", element: <Section><PrivacyPage /></Section> },
+      { path: "accessibility", element: <Section><AccessibilityPage /></Section> },
+      { path: "sources", element: <Section><SourcesPage /></Section> },
       { path: "help", element: <Section><HelpPage /></Section> },
       { path: "help/:id", element: <Section><HelpPage /></Section> },
       { path: "contribute", element: <Section><ContributionSection /></Section>, children: [
