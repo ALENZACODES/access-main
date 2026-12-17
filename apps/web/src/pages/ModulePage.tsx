@@ -229,8 +229,8 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
         />
       ) : null}
       {pending || !result ? <p className="result-count" role="status">{t("home.checking")}</p>
-        : result.availability === "ready" ? <p className="result-count" role="status">{t("modules.resultCount", { count: result.items.length })}</p>
-          : null}
+        : result.availability === "error" && asked ? null
+          : <p className="result-count" role="status">{t("modules.resultCount", { count: result.items.length })}</p>}
       {choice ? (
         <StateNotice
           lang={locale}
