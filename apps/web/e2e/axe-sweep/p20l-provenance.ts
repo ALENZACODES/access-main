@@ -45,6 +45,8 @@ const OPEN_LICENCES = [
   /\blicence du gouvernement ouvert\b/i,
   /\bopen data commons\b/i,
   /\bogl[- ](?:canada|ontario|toronto)\b/i,
+  // The help-centre draft is published under MIT. That is its real licence.
+  /\bmit\b/i,
 ] as const;
 
 const TOKEN = /[\p{L}\p{N}]+/gu;
