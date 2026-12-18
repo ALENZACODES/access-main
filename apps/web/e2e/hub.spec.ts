@@ -25,7 +25,12 @@ test("more hub links to all mounted idea packages", async ({ page }) => {
   for (const name of pages.filter(Boolean)) {
     await expect(page.locator(`a[href$="/more/${name}"]`)).toBeVisible();
   }
-  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(3);
+  // The shell heading stays with the three hub groups.
+  await expect(page.getByRole("heading", { level: 2, name: "Emergency contacts" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Everyday life" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Getting around safely" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Community" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(4);
 });
 
 test("trip safety delegates journey planning to the journey route", async ({ page }) => {

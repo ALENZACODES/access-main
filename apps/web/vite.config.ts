@@ -300,8 +300,13 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // Help article bodies are fetched when Help is opened. They stay out of the first install.
-          if (id.includes("/access-help/packages/help/") && !id.includes("emergency-contacts")) return "help-centre";
+          // Emergency numbers stay in their own small file so the shell can show them
+          // without loading the article corpus. The corpus is fetched when Help is opened
+          // and is left out of the first install.
+          if (id.includes("/access-help/packages/help/")) {
+            if (id.includes("emergency-contacts")) return "emergency-contacts";
+            return "help-centre";
+          }
           if (!id.includes("node_modules")) return;
           if (
             id.includes("/react-aria-components/") ||

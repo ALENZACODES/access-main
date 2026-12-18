@@ -76,6 +76,7 @@ export function AppShell() {
   const location = useLocation();
   const language = i18n.language.startsWith("fr") ? "fr" : "en";
   const skipRouteFocus = useRef(true);
+  const previousPath = useRef<string | null>(null);
   const [sectionsOpen, setSectionsOpen] = useState(false);
   const compactNav = useCompactNav();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -101,8 +102,18 @@ export function AppShell() {
   }, [compactNav, sectionsOpen]);
 
   useEffect(() => {
+    const from = previousPath.current;
+    previousPath.current = location.pathname;
     if (skipRouteFocus.current) {
       skipRouteFocus.current = false;
+      return;
+    }
+    // /data and /tools replace the address with /data-status and /more. That
+    // arrival is a new page: keep focus at the top so the skip link is first.
+    if (from === "/data" || from === "/tools" || from === "/data/" || from === "/tools/") {
+      window.scrollTo(0, 0);
+      const active = document.activeElement;
+      if (active instanceof HTMLElement) active.blur();
       return;
     }
     const main = document.getElementById("main");

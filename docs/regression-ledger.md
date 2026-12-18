@@ -14,7 +14,8 @@ Each line is an invariant from the safety and data pass, and the test that locks
 | Cold place search reads the search index and does not download detail files. | `apps/web/src/places/indexSearch.test.ts` |
 | Emergency numbers 911, 9-8-8, Health811, 211, ConnexOntario, and the Ontario Poison Centre are in the shell. | `@access/help` `emergency-contacts.ts`, `apps/web/src/shell/EmergencyContacts.tsx` |
 | Unreviewed safety articles stay hidden. Reviewed general articles show their text and https links. | `apps/web/src/pages/HelpArticleBody.tsx` |
-| Directory rows link to their official https page. Games link to play. | `apps/web/src/modules/ResultItems.tsx` |
+| Directory rows link to their official https page. Games link to play. Each of those links is at least 44 by 44 CSS pixels. | `apps/web/src/modules/ResultItems.tsx`, `apps/web/src/styles/target-minimums.css` |
+| `/data` opens Data status and `/tools` opens More, with the skip link as the first Tab stop and focus at the top of the page. | `apps/web/src/shell/AppShell.tsx`, `apps/web/e2e/audit.spec.ts` |
 | Each app route has a static `index.html`. `/tools` redirects to `/more` and `/data` redirects to `/data-status`. | `apps/web/src/release/staticRoutes.test.ts` |
 | The build records the git commit and the build date. | `apps/web/vite.config.ts`, `apps/web/src/buildInfo.ts` |
 | Two main places within 25 m are not treated as one venue. A venue still groups with its entrance and other named parts. | `apps/web/src/states/venueGroups.test.ts` |
