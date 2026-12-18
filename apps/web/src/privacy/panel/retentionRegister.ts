@@ -89,6 +89,22 @@ export const RETENTION_REGISTER: readonly RetentionRow[] = [
     recordedOn: REVIEWED,
   },
   {
+    key: "access.map.return",
+    holds: items("The map filters and scroll position used when you go back", "Les filtres de la carte et la position de défilement utilisés quand vous revenez"),
+    files: [`${SRC}/places/listMemory.ts`],
+    limits: [],
+    source: SOURCE,
+    recordedOn: REVIEWED,
+  },
+  {
+    key: "access.places.return",
+    holds: items("The place search and scroll position used when you go back", "La recherche de lieux et la position de défilement utilisées quand vous revenez"),
+    files: [`${SRC}/places/listMemory.ts`],
+    limits: [],
+    source: SOURCE,
+    recordedOn: REVIEWED,
+  },
+  {
     key: "access.routeReports.v1",
     holds: items("Route reports you wrote on this device", "Les signalements de parcours que vous avez rédigés sur cet appareil"),
     files: [`${SRC}/hub/RouteReportsPage.tsx`, `${PANEL}/live.ts`],

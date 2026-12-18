@@ -1,14 +1,59 @@
 {
   "version": 1,
   "packages": [
-    { "repo": "ALENZACODES/access-maps", "path": "packages/places-shell", "alias": "@access-maps/places-shell", "commit": "d75e09cab77f0550c8e02c0f94506f1d1c6b4d69" },
-    { "repo": "ALENZACODES/access-maps", "path": "packages/journey", "alias": "@access-maps/journey", "commit": "d75e09cab77f0550c8e02c0f94506f1d1c6b4d69" },
-    { "repo": "ALENZACODES/access-maps", "path": "packages/map-ui", "alias": "@access-maps/map-ui", "commit": "d75e09cab77f0550c8e02c0f94506f1d1c6b4d69" },
-    { "repo": "ALENZACODES/access-maps", "path": "packages/journey-data", "alias": "@access-maps/journey-data", "commit": "d75e09cab77f0550c8e02c0f94506f1d1c6b4d69" },
-    { "repo": "ALENZACODES/access-tools", "path": "packages/finders", "alias": "@access-tools/finders", "commit": "7e3807944b15381760e6fdcc33cb9408d2a5158e" },
-    { "repo": "ALENZACODES/access-tools", "path": "packages/place", "alias": "@access-tools/place", "commit": "7e3807944b15381760e6fdcc33cb9408d2a5158e" },
-    { "repo": "ALENZACODES/access-tools", "path": "packages/navigator", "alias": "@access-tools/navigator", "commit": "7e3807944b15381760e6fdcc33cb9408d2a5158e" },
-    { "repo": "ALENZACODES/access-tools", "path": "packages/games", "alias": "@access-tools/games", "commit": "7e3807944b15381760e6fdcc33cb9408d2a5158e" },
-    { "repo": "ALENZACODES/access-help", "path": "packages/help", "alias": "@access/help", "commit": "683558e8ad11fc2eb7441a9491c72b2ff3188f75" }
+    {
+      "repo": "ALENZACODES/access-maps",
+      "path": "packages/places-shell",
+      "alias": "@access-maps/places-shell",
+      "commit": "3908ca9ba69b65d759c24dc21171c6120a6d169d"
+    },
+    {
+      "repo": "ALENZACODES/access-maps",
+      "path": "packages/journey",
+      "alias": "@access-maps/journey",
+      "commit": "3908ca9ba69b65d759c24dc21171c6120a6d169d"
+    },
+    {
+      "repo": "ALENZACODES/access-maps",
+      "path": "packages/map-ui",
+      "alias": "@access-maps/map-ui",
+      "commit": "3908ca9ba69b65d759c24dc21171c6120a6d169d"
+    },
+    {
+      "repo": "ALENZACODES/access-maps",
+      "path": "packages/journey-data",
+      "alias": "@access-maps/journey-data",
+      "commit": "3908ca9ba69b65d759c24dc21171c6120a6d169d"
+    },
+    {
+      "repo": "ALENZACODES/access-tools",
+      "path": "packages/finders",
+      "alias": "@access-tools/finders",
+      "commit": "450eb470178748e17c8cf47d859439f76c287596"
+    },
+    {
+      "repo": "ALENZACODES/access-tools",
+      "path": "packages/place",
+      "alias": "@access-tools/place",
+      "commit": "450eb470178748e17c8cf47d859439f76c287596"
+    },
+    {
+      "repo": "ALENZACODES/access-tools",
+      "path": "packages/navigator",
+      "alias": "@access-tools/navigator",
+      "commit": "450eb470178748e17c8cf47d859439f76c287596"
+    },
+    {
+      "repo": "ALENZACODES/access-tools",
+      "path": "packages/games",
+      "alias": "@access-tools/games",
+      "commit": "450eb470178748e17c8cf47d859439f76c287596"
+    },
+    {
+      "repo": "ALENZACODES/access-help",
+      "path": "packages/help",
+      "alias": "@access/help",
+      "commit": "dee36b5a8125dc7dd40a022a116d4e3cee086c9a"
+    }
   ]
 }

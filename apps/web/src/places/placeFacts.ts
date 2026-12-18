@@ -2,6 +2,7 @@ import type { PackRecord, PackSourceEntry } from "@access/shared";
 import { categoryLabel } from "./fieldLabels.ts";
 import { formatOpeningHours } from "./hoursFormat.ts";
 import { say, type CopyKey, type Locale } from "./copy.ts";
+import { stripMarkup } from "./plainText.ts";
 
 /** One known fact for the summary: a label, a value in plain words, and the source it came from. */
 export interface SummaryFact {
@@ -125,8 +126,14 @@ function factFor(record: PackRecord, spec: Spec, locale: Locale): SummaryFact | 
   if (value === null || !sourceId) return null;
   const label = say(locale, spec.label);
   if (spec.key === "category" || spec.key === "facility_type" || spec.key === "amenity") {
+    if (PLAIN[value.toLowerCase()]) return null;
     const named = categoryLabel(value, locale);
     if (named) return { key: spec.key, label, value: named, sourceId };
+  }
+  if (spec.key === "description") {
+    const plainText = stripMarkup(value);
+    if (!plainText) return null;
+    return { key: spec.key, label, value: plainText, sourceId };
   }
   if (spec.kind === "hours") {
     const hours = formatOpeningHours(value, locale);

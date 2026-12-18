@@ -95,7 +95,7 @@ describe("handoffAsCsv", () => {
     expect(lines[0]).toBe("What it is,What opens,What the App passes on,Where in the code,Places,Recorded on");
     expect(lines).toHaveLength(HANDOFF_REGISTER.length + 2);
     expect(lines.at(-1)).toBe("");
-    expect(f).toMatchObject({ mime: "text/csv", count: 3, filename: "the-app-links-to-other-apps-2026-11-20.csv" });
+    expect(f).toMatchObject({ mime: "text/csv", count: 4, filename: "the-app-links-to-other-apps-2026-11-20.csv" });
   });
   it("uses a semicolon and French headings in French", () => {
     const f = handoffAsCsv("fr", HANDOFF_REGISTER, NOW, ";");
@@ -121,12 +121,12 @@ describe("handoffAsText", () => {
     const f = handoffAsText("en", HANDOFF_REGISTER, NOW);
     const lines = f.text.split("\n");
     expect(lines[0]).toBe("Links that open another app");
-    expect(f.text).toContain("3 links are listed, at 3 places in 3 files.");
+    expect(f.text).toContain("4 links are listed, at 4 places in 4 files.");
     expect(f.text).toContain("Email\n  What opens: Your email app");
     expect(f.text).toContain("Where in the code: apps/web/src/states/geo.ts");
     expect(f.text.endsWith("\n")).toBe(true);
     expect(f.text.includes("\r")).toBe(false);
-    expect(f).toMatchObject({ mime: "text/plain", count: 3, filename: "the-app-links-to-other-apps-2026-11-20.txt" });
+    expect(f).toMatchObject({ mime: "text/plain", count: 4, filename: "the-app-links-to-other-apps-2026-11-20.txt" });
   });
   it("puts a no-break space before each colon in French, and none in English", () => {
     expect(handoffAsText("fr", HANDOFF_REGISTER, NOW).text).toContain("Ce qui s’ouvre : Votre application de courriel");
@@ -149,7 +149,7 @@ describe("handoffAsText", () => {
 
 describe("the counts shown", () => {
   it("are the counts of the rows given", () => {
-    expect(handoffCounts(HANDOFF_REGISTER).total).toBe(3);
-    expect(renderHandoffHtml("en", HANDOFF_REGISTER)).toContain("3 links are listed, at 3 places in 3 files.");
+    expect(handoffCounts(HANDOFF_REGISTER).total).toBe(4);
+    expect(renderHandoffHtml("en", HANDOFF_REGISTER)).toContain("4 links are listed, at 4 places in 4 files.");
   });
 });

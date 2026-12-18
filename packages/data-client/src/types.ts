@@ -82,6 +82,8 @@ export interface RegionStatus {
 export interface PlaceLookupHint {
   cells?: string[];
   tranche?: Tranche;
+  /** Read only what is already stored. Does not fetch a detail file. */
+  storedOnly?: boolean;
 }
 export interface PackSource {
   manifest(): Promise<PackManifest>;
@@ -91,7 +93,9 @@ export interface PackSource {
    * Searches stored cells, or the region named in `region`. When a cell is not stored on the device the client
    * fetches and checks its search part for this session only; nothing is written to the device.
    */
-  search(text: string, opts: { near?: { lat: number; lon: number }; tranches?: Tranche[]; limit?: number; region?: string }): Promise<SearchHit[]>;
+  search(text: string, opts: { near?: { lat: number; lon: number }; tranches?: Tranche[]; limit?: number; region?: string; signal?: AbortSignal }): Promise<SearchHit[]>;
+  /** Same search, with an explicit phase. `failed` is not an empty item list. */
+  searchReport?(text: string, opts: { near?: { lat: number; lon: number }; tranches?: Tranche[]; limit?: number; region?: string; signal?: AbortSignal }): Promise<import("./loadState.ts").LoadState<SearchHit>>;
   /** Every indexed place in a region. Throws when the index cannot be read, instead of returning an empty list. */
   listIndexed?(region?: string): Promise<SearchHit[]>;
   /** One record by id. `cells` and `tranche` say where to look first when the record is not stored on the device. */

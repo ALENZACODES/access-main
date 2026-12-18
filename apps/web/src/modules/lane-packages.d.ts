@@ -40,6 +40,10 @@ declare module "@access-maps/journey-data" {
     recordIds: string[];
     unknownSurfaceCount: number;
     unknownAccessCount: number;
+    /** Straight-line metres from each requested end to the nearest mapped node, within the 50 m snap. */
+    endpointGapMetres: { origin: number; destination: number };
+    /** Present when an endpoint snap is not on the mapped path. A gap is not a confirmed step-free span. */
+    notes: string[];
     evidence: Evidence[];
   }
   export interface StopWithAccess {
@@ -121,6 +125,40 @@ declare module "@access-tools/games" {
 
 declare module "@access/help" {
   export const helpShellModule: import("@access/shared").HelpModule;
+  export function isPublicHelpArticle(article: { safetyCritical?: boolean; review_status?: string }): boolean;
+  export function publicHelpArticles<T extends { safetyCritical?: boolean; review_status?: string }>(articles: readonly T[]): T[];
+  export const ALL_HELP_ARTICLES: readonly HelpArticleRecord[];
+  export interface HelpArticleRecord {
+    id: string;
+    safetyCritical: boolean;
+    review_status: "reviewed" | "draft_unreviewed";
+    sources: ReadonlyArray<{ url?: string; title: { en: string; fr: string } }>;
+    en: { title: string; summary: string; sections: ReadonlyArray<{ heading: string; paragraphs: readonly string[] }> };
+    fr: { title: string; summary: string; sections: ReadonlyArray<{ heading: string; paragraphs: readonly string[] }> };
+  }
+}
+
+declare module "@access/help/emergency-contacts" {
+  export interface EmergencyContact {
+    id: string;
+    contact: string;
+    dial: string;
+    name: { en: string; fr: string };
+    detail: { en: string; fr: string };
+    url?: string;
+  }
+  export const EMERGENCY_CONTACTS: readonly EmergencyContact[];
+}
+
+declare module "@access-tools/place/mobility" {
+  export type AccessVerdict = "yes" | "no" | "conflict" | "unknown";
+  export function resolveStepFree(fields: Readonly<Record<string, unknown>>): AccessVerdict;
+  export function lengthToMm(raw: unknown, bareNumberIsMm?: boolean): number | null;
+  export function parseTransferSide(value: unknown): "left" | "right" | "both" | null;
+  export function compareMobilityProfile(
+    profile: { chairWidth?: unknown; transferSide?: unknown },
+    facts?: { doorWidths?: readonly unknown[]; transferSide?: unknown },
+  ): { doorWidth: AccessVerdict; transferSide: AccessVerdict };
 }
 
 declare module "@access-tools/place" {
@@ -140,6 +178,8 @@ declare module "@access-main/data-client" {
   export type PackSourceEntry = import("./data-client-fallback.ts").PackSourceEntry;
   export type PlaceLookupHint = import("./data-client-fallback.ts").PlaceLookupHint;
   export type SearchHit = import("./data-client-fallback.ts").SearchHit;
+  export type LoadPhase = import("./data-client-fallback.ts").LoadPhase;
+  export type PackManifest = import("./data-client-fallback.ts").PackManifest;
   export const fieldValue: typeof import("./data-client-fallback.ts").fieldValue;
   export const createPackSource: typeof import("./data-client-fallback.ts").createPackSource;
   export const createFixtureSource: typeof import("./data-client-fallback.ts").createFixtureSource;

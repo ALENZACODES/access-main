@@ -19,7 +19,7 @@ describe("the real register", () => {
     expect(() => assertHandoffs(HANDOFF_REGISTER)).not.toThrow();
   });
   it("lists the email, map and phone links, one place each", () => {
-    expect(HANDOFF_REGISTER.map((r) => `${r.scheme} ${r.uses}`)).toEqual(["mailto 1", "geo 1", "tel 1"]);
+    expect(HANDOFF_REGISTER.map((r) => `${r.scheme} ${r.uses}`)).toEqual(["mailto 1", "geo 1", "tel 1", "tel 1"]);
   });
   it("says in each row what opens and what is passed on, in both languages", () => {
     for (const r of HANDOFF_REGISTER) for (const t of [r.opens, r.carries]) expect(t.en.length > 8 && t.fr.length > 8).toBe(true);
@@ -89,7 +89,7 @@ describe("handoffCounts", () => {
 
 describe("rowsFor", () => {
   it("gives the rows of one kind, or none", () => {
-    expect(rowsFor(HANDOFF_REGISTER, "tel")).toHaveLength(1);
+    expect(rowsFor(HANDOFF_REGISTER, "tel")).toHaveLength(2);
     expect(rowsFor(HANDOFF_REGISTER, "sms")).toEqual([]);
   });
 });

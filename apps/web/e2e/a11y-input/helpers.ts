@@ -82,6 +82,22 @@ export async function chooseLanguage(page: Page, language: Language): Promise<vo
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
 }
 
+/** Old addresses that replace themselves with another shell page. */
+const ALIAS_TARGET: Record<string, string> = {
+  "/data": "/data-status",
+  "/tools": "/more",
+};
+
+/** Wait until an alias has landed on its destination, then audit that page. */
+export async function waitForAlias(page: Page, route: string): Promise<void> {
+  const target = ALIAS_TARGET[route];
+  if (!target) return;
+  await page.waitForURL((url) => {
+    const path = url.pathname.replace(/\/$/, "") || "/";
+    return path === target || path.endsWith(target);
+  });
+}
+
 export async function visit(
   page: Page,
   route: string,
@@ -93,6 +109,7 @@ export async function visit(
   const response = await page.goto(route, { waitUntil: "domcontentloaded" });
   expect(response, `Missing HTTP response for ${route}`).not.toBeNull();
   expect(response?.ok(), `Route ${route} did not load`).toBe(true);
+  await waitForAlias(page, route);
   if (language === "fr") {
     const lang = (await page.locator("html").getAttribute("lang")) ?? "";
     if (!lang.toLowerCase().startsWith("fr")) {

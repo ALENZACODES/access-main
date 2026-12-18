@@ -23,3 +23,12 @@
   min-inline-size: 44px;
   min-block-size: 44px;
 }
+
+/* Directory and game actions sit in a list, but each one is the whole control.
+   min-block-size is ignored while the link stays display:inline. */
+.result-items a[href] {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}

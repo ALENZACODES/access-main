@@ -16,8 +16,45 @@ import { localizeRenderedPlace } from "../places/fieldLabels.ts";
 import { PlaceSummary } from "../places/PlaceSummary.tsx";
 import { ProfileFitNote } from "../places/ProfileFitNote.tsx";
 import { toPlaceEquipmentProfile } from "../places/equipmentProfile.ts";
+import { closureNotice, stripMarkup } from "../places/plainText.ts";
+import { savePlace } from "../places/savedPlaces.ts";
 
 const PackPlaceView = lazy(() => import("@access-tools/place").then((module) => ({ default: module.PackPlaceView })));
+
+function ClosureNotice({ record, locale }: { record: { fields: Record<string, { value?: unknown } | undefined> }; locale: "en" | "fr" }) {
+  const status = record.fields.status?.value;
+  const description = typeof record.fields.description?.value === "string" ? record.fields.description.value : "";
+  const kind = status === "closed" || status === "construction" ? status : closureNotice(description);
+  if (!kind) return null;
+  const label = kind === "construction" ? (locale === "fr" ? "En travaux" : "Under construction") : (locale === "fr" ? "Fermé" : "Closed");
+  const text = stripMarkup(description);
+  return <p role="status">{text ? `${label}. ${text}` : `${label}.`}</p>;
+}
+
+function SavePlaceButton({ id, name, locale }: { id: string; name: string; locale: "en" | "fr" }) {
+  const [phase, setPhase] = useState<"idle" | "saved" | "failed">("idle");
+  const label = phase === "saved"
+    ? (locale === "fr" ? "Enregistré sur cet appareil" : "Saved on this device")
+    : phase === "failed"
+      ? (locale === "fr" ? "L’enregistrement a échoué. Réessayer." : "Saving failed. Try again.")
+      : (locale === "fr" ? "Enregistrer ce lieu sur cet appareil" : "Save this place on this device");
+  return (
+    <p>
+      <button
+        type="button"
+        style={{ minHeight: 44 }}
+        onClick={() => {
+          void savePlace({ id, name, savedAt: new Date().toISOString() }).then(
+            () => setPhase("saved"),
+            () => setPhase("failed"),
+          );
+        }}
+      >
+        {label}
+      </button>
+    </p>
+  );
+}
 
 export function PlaceDetailPage() {
   const { id = "" } = useParams();
@@ -104,6 +141,8 @@ export function PlaceDetailPage() {
         <Link to="/places">{t("placeDetail.back")}</Link>
       </p>
       <h1>{heading}</h1>
+      {detail ? <ClosureNotice record={detail.record} locale={locale} /> : null}
+      {detail ? <SavePlaceButton id={detail.id} name={heading} locale={locale} /> : null}
       {result === null ? <p role="status">{t("placeDetail.loading")}</p> : <p role="status">{t(bundled ? "placeDetail.found" : result.messageKey)}</p>}
       {banner ? (
         <p role="status">

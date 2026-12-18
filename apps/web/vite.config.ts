@@ -1,4 +1,5 @@
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
@@ -6,9 +7,22 @@ import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { SHELL_CONTRACT_VERSION } from "../../packages/shared/src/modules.ts";
 import { BUILD_MANIFEST_FILE, createBuildManifest } from "./src/release/manifest.ts";
+import { APP_ROUTES, redirectDocument } from "./src/release/staticRoutes.ts";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(root, "../..");
+
+function gitText(args: string[]): string {
+  try {
+    return execFileSync("git", args, { cwd: repoRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return "";
+  }
+}
+
+const buildCommit = process.env.VITE_BUILD_COMMIT || gitText(["rev-parse", "HEAD"]);
+const buildDate = process.env.VITE_BUILD_DATE || new Date().toISOString().slice(0, 10);
+const buildId = process.env.VITE_BUILD_ID || buildCommit.slice(0, 12) || "dev";
 
 /** "/" for a root deploy, "/access-main/" for GitHub Pages. Always starts and ends with a slash. */
 function normaliseBase(value: string | undefined): string {
@@ -92,6 +106,8 @@ const slimLaneAliases = [
   slimLaneAlias(/^@access-tools\/games\/shell$/, "access-tools", "packages/games", "src/shell.ts", path.join(root, "src/modules/games-shell-fallback.ts")),
   slimLaneAlias(/^@access-tools\/games\/library$/, "access-tools", "packages/games", "src/library.ts", path.join(root, "src/modules/games-shell-fallback.ts")),
   slimLaneAlias(/^@access-tools\/navigator\/shell$/, "access-tools", "packages/navigator", "src/shell.ts", path.join(root, "src/modules/navigator-shell-fallback.ts")),
+  slimLaneAlias(/^@access-tools\/place\/mobility$/, "access-tools", "packages/place", "src/mobility.ts", path.join(root, "src/places/mobility-fallback.ts")),
+  slimLaneAlias(/^@access\/help\/emergency-contacts$/, "access-help", "packages/help", "src/emergency-contacts.ts", path.join(root, "src/shell/emergency-fallback.ts")),
   placeLaneAlias(),
 ];
 
@@ -157,14 +173,38 @@ function packFilesAsStored(): Plugin {
   };
 }
 
+/** One index.html per route so a direct load is HTTP 200. Redirects are separate small files. */
+function staticRouteShells(): Plugin {
+  return {
+    name: "static-route-shells",
+    apply: "build",
+    closeBundle() {
+      const outDir = path.resolve(root, "dist");
+      const indexPath = path.join(outDir, "index.html");
+      if (!existsSync(indexPath)) return;
+      const index = readFileSync(indexPath);
+      for (const route of APP_ROUTES) {
+        const dir = path.join(outDir, route);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(path.join(dir, "index.html"), index);
+      }
+      for (const [from, to] of [["tools", "more"], ["data", "data-status"]] as const) {
+        const dir = path.join(outDir, from);
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(path.join(dir, "index.html"), redirectDocument(to));
+      }
+    },
+  };
+}
+
 function buildManifest(): Plugin {
   return {
     name: "access-build-manifest",
     apply: "build",
     generateBundle() {
       const manifest = createBuildManifest({
-        buildId: process.env.VITE_BUILD_ID,
-        commit: process.env.VITE_BUILD_COMMIT,
+        buildId,
+        commit: buildCommit,
         contractVersion: SHELL_CONTRACT_VERSION,
       });
       this.emitFile({ type: "asset", fileName: BUILD_MANIFEST_FILE, source: `${JSON.stringify(manifest, null, 2)}\n` });
@@ -174,6 +214,11 @@ function buildManifest(): Plugin {
 
 export default defineConfig({
   base,
+  define: {
+    "import.meta.env.VITE_BUILD_COMMIT": JSON.stringify(buildCommit),
+    "import.meta.env.VITE_BUILD_DATE": JSON.stringify(buildDate),
+    "import.meta.env.VITE_BUILD_ID": JSON.stringify(buildId),
+  },
   plugins: [
     stripVendorNotice(),
     react(),
@@ -203,7 +248,7 @@ export default defineConfig({
         // The /dev/narrow audit page is a developer tool. Map pictures, the optional offline dashboard,
         // and hub screens are fetched when opened. About, data status, the places list, and the
         // contribution checker stay in the first install so they reopen with the network off.
-        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js"],
+        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js", "**/help-centre-*.js"],
         navigateFallback: "index.html",
         navigateFallbackDenylist: [/^\/packs\//, dataPath],
         cleanupOutdatedCaches: true,
@@ -227,6 +272,7 @@ export default defineConfig({
       },
       devOptions: { enabled: false },
     }),
+    staticRouteShells(),
   ],
   resolve: {
     dedupe: ["react", "react-dom"],
@@ -254,6 +300,13 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Emergency numbers stay in their own small file so the shell can show them
+          // without loading the article corpus. The corpus is fetched when Help is opened
+          // and is left out of the first install.
+          if (id.includes("/access-help/packages/help/")) {
+            if (id.includes("emergency-contacts")) return "emergency-contacts";
+            return "help-centre";
+          }
           if (!id.includes("node_modules")) return;
           if (
             id.includes("/react-aria-components/") ||

@@ -132,6 +132,8 @@ export const fr: Messages = {
     clearConfirm: "Retirer les enregistrements",
     clearCancel: "Garder les enregistrements",
     cleared: "Les enregistrements en cache ont été retirés de cet appareil.",
+    buildRecorded: "Version {{commit}} du {{date}}.",
+    loadFailed: "Les données enregistrées n’ont pas pu être lues. Ce n’est pas une liste vide.",
     swTitle: "Interface hors ligne",
     swActive:
       "Un service worker contrôle cette page. L'interface peut se rouvrir sans réseau après un premier chargement.",
@@ -179,6 +181,9 @@ export const fr: Messages = {
     empty: "Aucune fiche n’est affichée.",
     noMatches: "Aucune fiche correspondante n’a été trouvée. La recherche a porté sur la partie liée de the App. L’inconnu reste inconnu.",
     error: "Cette partie de the App n'a pas pu se charger. Aucune fiche n'est affichée. Réessayez plus tard.",
+    partial: "Certains lieux n’ont pas pu être chargés. La liste est incomplète.",
+    play: "Jouer",
+    officialPage: "Page officielle",
     contractError: "Cette partie de the App a fourni des fiches sans source, licence, date ou niveau. Aucune n'est donc affichée.",
     itemSource: "Source",
     itemLicence: "Licence",
@@ -390,9 +395,11 @@ export const fr: Messages = {
     wifi: "Télécharger les futurs paquets en Wi-Fi seulement",
     storageLimit: "Plafond de stockage en mégaoctets",
     storageHelp: "Facultatif. Laissez vide pour ne pas fixer de plafond. Cette interface ne télécharge pas de paquets.",
-    savedPlaces: "Lieux et trajets enregistrés",
-    savedPlacesBody:
-      "Aucun n'est stocké. Ils apparaîtront ici seulement quand ces parties de the App seront branchées.",
+    savedPlaces: "Lieux enregistrés",
+    savedPlacesBody: "Les lieux que vous enregistrez sont gardés dans ce navigateur, pour les rouvrir hors ligne.",
+    savePlace: "Enregistrer ce lieu sur cet appareil",
+    savedPlace: "Enregistré sur cet appareil",
+    noSavedPlaces: "Aucun lieu n’est enregistré sur cet appareil.",
   },
   options: {
     noAnswer: "Pas de réponse",

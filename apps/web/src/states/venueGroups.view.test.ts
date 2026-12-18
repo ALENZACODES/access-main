@@ -88,9 +88,10 @@ describe("kindCounts and kindSentence", () => {
   it("says what the names list, in the order of the kinds, without main", () => {
     expect(kindSentence(groups, "en")).toBe("Of 3 venues, the names list: entrance 2, elevator 1, parking 1, washroom 1, ramp 1.");
   });
-  it("says so when no venue names a part", () => {
-    const x = buildVenueGroups([at("a", "Hall", far(0), LON), at("b", "Hall", far(0), LON)]).groups;
-    expect(kindSentence(x, "en")).toBe("No venue lists an entrance, elevator, parking, washroom or ramp by name.");
+  it("does not make one venue out of two main places that share a name", () => {
+    const x = buildVenueGroups([at("a", "Hall", far(0), LON), at("b", "Hall", far(0), LON)]);
+    expect(x.groups).toEqual([]);
+    expect(kindSentence(x.groups, "en")).toBeNull();
   });
   it("gives nothing for no venues", () => {
     expect(kindSentence([], "en")).toBeNull();

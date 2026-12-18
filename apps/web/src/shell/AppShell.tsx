@@ -11,6 +11,7 @@ import { UpdatePrompt } from "./UpdatePrompt.tsx";
 import { useApplyPreferences } from "./useApplyPreferences.ts";
 import { useOnline } from "./useOnline.ts";
 import { useCompactNav } from "./useCompactNav.ts";
+import { EmergencyContacts } from "./EmergencyContacts.tsx";
 
 const LINKS = [
   ["/", "nav.home", true],
@@ -75,6 +76,7 @@ export function AppShell() {
   const location = useLocation();
   const language = i18n.language.startsWith("fr") ? "fr" : "en";
   const skipRouteFocus = useRef(true);
+  const previousPath = useRef<string | null>(null);
   const [sectionsOpen, setSectionsOpen] = useState(false);
   const compactNav = useCompactNav();
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -100,8 +102,18 @@ export function AppShell() {
   }, [compactNav, sectionsOpen]);
 
   useEffect(() => {
+    const from = previousPath.current;
+    previousPath.current = location.pathname;
     if (skipRouteFocus.current) {
       skipRouteFocus.current = false;
+      return;
+    }
+    // /data and /tools replace the address with /data-status and /more. That
+    // arrival is a new page: keep focus at the top so the skip link is first.
+    if (from === "/data" || from === "/tools" || from === "/data/" || from === "/tools/") {
+      window.scrollTo(0, 0);
+      const active = document.activeElement;
+      if (active instanceof HTMLElement) active.blur();
       return;
     }
     const main = document.getElementById("main");
@@ -173,6 +185,7 @@ export function AppShell() {
       <main id="main" tabIndex={-1} className="site-main">
         {language === "fr" ? <p className="translation-note" role="note">{t("language.provisional")}</p> : null}
         <p className="prototype-banner" role="note">{t("prototypeBanner")}</p>
+        <EmergencyContacts language={language} />
         <UpdatePrompt />
         <Boundary resetKey={location.pathname}>
           <Outlet />

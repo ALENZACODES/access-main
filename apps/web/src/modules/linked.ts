@@ -5,6 +5,7 @@ import { createJourneyModule } from "./lane-adapters.ts";
 import { placesSearchRegion } from "../places/searchRegion.ts";
 import { placeHintFor, rememberPlace } from "../places/placeHints.ts";
 import { dedupePlaces, queryAliases } from "../places/searchFold.ts";
+import { searchPlaceIndex } from "../places/indexSearch.ts";
 import { createModules } from "./stubs.ts";
 import type { PackRecord, PlaceDetail } from "./types.ts";
 
@@ -91,7 +92,10 @@ function deferredFinders(source: PackSource): FindersModule {
   };
   return {
     id: "finders",
-    search: async (query, ctx) => (await load()).search(query, ctx),
+    search: async (query, ctx) => {
+      if (!(await packIsAvailable(source))) return emptyModuleResult("finders", "modules.unavailable");
+      return (await load()).search(query, ctx);
+    },
   };
 }
 
@@ -147,13 +151,32 @@ function placesWithPack(source: PackSource, places: PlacesModule): PlacesModule 
     ...places,
     search: async (query, ctx) => {
       if (!(await packIsAvailable(source))) return emptyModuleResult("places", "modules.unavailable");
-      const texts = queryAliases(query.text);
-      const first = await places.search({ ...query, text: texts[0] ?? query.text }, ctx);
-      if (first.availability !== "ready") return first;
-      const rest = await Promise.all(texts.slice(1).map((text) => places.search({ ...query, text }, ctx)));
-      const ready = [first, ...rest.filter((result) => result.availability === "ready")];
-      const items = dedupePlaces(ready.flatMap((result) => result.items));
-      return { ...first, items: items as typeof first.items };
+      if (ctx.signal?.aborted) throw new DOMException("aborted", "AbortError");
+      try {
+        const texts = queryAliases(query.text);
+        const ready = [];
+        let partial = false;
+        for (const text of texts) {
+          const report = await searchPlaceIndex(source, text, { signal: ctx.signal, region: placesSearchRegion() ?? undefined });
+          if (report.phase === "failed") {
+            return { moduleId: "places" as const, availability: "error" as const, items: [], messageKey: "modules.error", asOf: null, liveStatus: "unavailable" as const };
+          }
+          if (report.phase === "partial") partial = true;
+          ready.push(report.items);
+        }
+        const items = dedupePlaces(ready.flat());
+        return {
+          moduleId: "places" as const,
+          availability: "ready" as const,
+          items,
+          messageKey: partial ? "places.partial" : items.length ? "places.shellResults" : "places.shellNoResults",
+          asOf: null,
+          liveStatus: "unavailable" as const,
+        };
+      } catch (error) {
+        if (ctx.signal?.aborted || (error instanceof DOMException && error.name === "AbortError")) throw error;
+        return { moduleId: "places" as const, availability: "error" as const, items: [], messageKey: "modules.error", asOf: null, liveStatus: "unavailable" as const };
+      }
     },
     get: async (id, ctx) => (await packIsAvailable(source) ? places.get(id, ctx) : emptyModuleResult("places", "modules.unavailable")),
   };

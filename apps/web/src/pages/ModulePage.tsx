@@ -8,6 +8,7 @@ import { StubNote } from "../modules/StubNote.tsx";
 import { getModules } from "../modules/linked.ts";
 import { setPlacesSearchRegion } from "../places/searchRegion.ts";
 import { DEFAULT_SEARCH_REGION, PlaceResults, RegionPicker } from "../places/PlaceSearchParts.tsx";
+import { rememberPlacesList, takePlacesList } from "../places/listMemory.ts";
 import { say } from "../places/copy.ts";
 import { useLaneStrings } from "../modules/strings.ts";
 import { useProfileState } from "../profile/ProfileProvider.tsx";
@@ -63,14 +64,17 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
   const { t, i18n } = useLaneStrings();
   const { profile } = useProfileState();
   const online = useOnline();
-  const [text, setText] = useState("");
+  const rememberedRef = useRef<ReturnType<typeof takePlacesList> | undefined>(undefined);
+  if (rememberedRef.current === undefined) rememberedRef.current = id === "places" ? takePlacesList() : null;
+  const remembered = rememberedRef.current;
+  const [text, setText] = useState(remembered?.text ?? "");
   const [kind, setKind] = useState<FinderKind>("washroom");
-  const [region, setRegion] = useState(DEFAULT_SEARCH_REGION);
-  const [submitted, setSubmitted] = useState({ text: "", origin: "", destination: "", originId: null as string | null, destinationId: null as string | null, kind: "washroom" as FinderKind });
+  const [region, setRegion] = useState(remembered?.region ?? DEFAULT_SEARCH_REGION);
+  const [submitted, setSubmitted] = useState({ text: remembered?.text ?? "", origin: "", destination: "", originId: null as string | null, destinationId: null as string | null, kind: "washroom" as FinderKind });
   const [result, setResult] = useState<ModuleResult<unknown> | null>(null);
   const [pending, setPending] = useState(true);
   // Day 22 states: whether the person has asked for something, and a retry counter.
-  const [asked, setAsked] = useState(false);
+  const [asked, setAsked] = useState(Boolean(remembered?.asked));
   const [attempt, setAttempt] = useState(0);
   const tripForm = useRef<HTMLFormElement>(null);
   // Offline, the "no offline pack" state is shown only when this device really has none.
@@ -106,7 +110,12 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
   useDocumentTitle(t(copy.title));
 
   useEffect(() => {
+    if (!remembered || id !== "places") return;
+    window.scrollTo(0, remembered.scroll);
+  }, [remembered, id]);
+  useEffect(() => {
     if (id === "places" || id === "finders") setPlacesSearchRegion(region);
+    const controller = new AbortController();
     const modules = getModules();
     const ctx = {
       locale: i18n.language.startsWith("fr") ? "fr" as const : "en" as const,
@@ -114,6 +123,7 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
       profile,
       nowIso: new Date().toISOString(),
       query: submitted.text,
+      signal: controller.signal,
     };
     const pendingPromise =
       id === "places"
@@ -138,11 +148,11 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
     let active = true;
     setPending(true);
     void pendingPromise.then(
-      (value) => { if (active) { setResult(value as ModuleResult<unknown>); setPending(false); } },
+      (value) => { if (active && !controller.signal.aborted) { setResult(value as ModuleResult<unknown>); setPending(false); } },
       // A module that fails to load is an error state with a retry, not a silent blank or "0 results".
-      () => { if (active) { setResult({ moduleId: id, availability: "error", items: [], messageKey: "modules.error", asOf: null, liveStatus: "unavailable" }); setPending(false); } },
+      () => { if (active && !controller.signal.aborted) { setResult({ moduleId: id, availability: "error", items: [], messageKey: "modules.error", asOf: null, liveStatus: "unavailable" }); setPending(false); } },
     );
-    return () => { active = false; };
+    return () => { active = false; controller.abort(); };
   }, [id, i18n.language, online, profile, submitted, attempt, region]);
 
   const canSearch = result?.availability === "ready";
@@ -229,8 +239,9 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
         />
       ) : null}
       {pending || !result ? <p className="result-count" role="status">{t("home.checking")}</p>
-        : result.availability === "error" && asked ? null
+        : result.availability === "error" ? null
           : <p className="result-count" role="status">{t("modules.resultCount", { count: result.items.length })}</p>}
+      {result?.messageKey === "places.partial" ? <p role="status">{t("modules.partial")}</p> : null}
       {choice ? (
         <StateNotice
           lang={locale}
@@ -243,7 +254,7 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
         />
       ) : null}
       {result && id !== "places" ? <ResultItems id={id} items={result.items} /> : null}
-      {result && id === "places" ? <PlaceResults items={result.items} locale={locale} /> : null}
+      {result && id === "places" && result.availability !== "error" ? <PlaceResults items={result.items} locale={locale} onOpen={() => rememberPlacesList({ text, region, asked: true, scroll: window.scrollY })} /> : null}
       {id === "journey" && result?.availability === "ready" && result.items.length === 0 && JOURNEY_NEXT.has(result.messageKey) ? (
         <section className="stack" aria-labelledby="journey-next">
           <h2 id="journey-next">{t("journey.nextTitle")}</h2>

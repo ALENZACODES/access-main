@@ -136,7 +136,9 @@ test("demonstration PMTiles list, keyboard navigation, provenance and filters", 
   await expect(page.getByRole("complementary").getByText("demonstration").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Open place details" })).toHaveAttribute("href", /\/places\/demo-/);
   await page.getByLabel("Step-free entrance", { exact: true }).check();
-  await expect(list.getByRole("button")).toHaveCount(2); // Known no filtered; Unknown retained.
+  // Recorded yes only. A place that is not recorded is not mixed in.
+  await page.getByLabel("Include not recorded", { exact: true }).check();
+  await expect(list.getByRole("button")).toHaveCount(2); // Recorded no stays out. Unknown is included only by the toggle.
   await expect(list.getByText("Demonstration transit stop")).toBeVisible();
   await page.getByLabel("Washrooms", { exact: true }).uncheck();
   await expect(list.getByRole("button")).toHaveCount(1);

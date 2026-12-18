@@ -38,6 +38,8 @@ export const ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>> = {
   onboarding: { file: "pages/OnboardingPage.tsx", mechanism: "form", why: "Field errors with an error summary." },
   profile: { file: "pages/ProfilePage.tsx", mechanism: "shell", shellStates: ["profileSaveFailed", "storageUnavailable"], why: "Save failure uses the shell state with a link." },
   "data-status": { file: "pages/DataStatusPage.tsx", mechanism: "shell", shellStates: ["storageUnavailable"], why: "Storage failure uses the shell state with retry." },
+  data: { file: "router.tsx", mechanism: "static", why: "Redirects the old data address to data status." },
+  tools: { file: "router.tsx", mechanism: "static", why: "Redirects the old tools address to More." },
   "build-card": { file: "pages/BuildCardPage.tsx", mechanism: "static", why: "Reads build information compiled into the app." },
   offline: { file: "offline/RegionPackPage.tsx", mechanism: "states", stateRoute: "offline", why: "Pack list failure and an empty list." },
   "access-rehearsal": { file: "input/rehearsal/AccessRehearsalPage.tsx", mechanism: "form", why: "Device-local step editor reports missing bilingual fields next to the editable inputs and provides retry by editing and saving." },

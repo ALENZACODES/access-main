@@ -22,6 +22,7 @@ const SIDE: Record<string, { en: string; fr: string }> = {
 function answerWords(answer: FitAnswer, locale: Locale): string {
   if (answer === "yes") return locale === "fr" ? "Le chiffre enregistré est suffisant." : "The recorded measurement is enough.";
   if (answer === "no") return locale === "fr" ? "Le chiffre enregistré est plus petit que ce que vous avez enregistré." : "The recorded measurement is smaller than what you saved.";
+  if (answer === "conflict") return locale === "fr" ? "Les mesures enregistrées ne concordent pas. Inconnu." : "The recorded measurements do not agree. Unknown.";
   if (answer === "not-saved") return locale === "fr" ? "Rien n’est enregistré dans votre profil pour ceci." : "Nothing is saved in your profile for this.";
   return locale === "fr" ? "Ce n’est pas enregistré pour ce lieu. Inconnu." : "This is not recorded for this place. Unknown.";
 }

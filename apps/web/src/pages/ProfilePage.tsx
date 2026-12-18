@@ -12,6 +12,8 @@ import { useDocumentTitle } from "../shell/useDocumentTitle.ts";
 import { ErrorActions } from "../shell/ErrorActions.tsx";
 import { RecoveryNotice, runRecoverable, type RecoveryFailure } from "../recovery/index.ts";
 import { exportProfileJson, exportProfileText, StorageError } from "../storage/repository.ts";
+import { listSavedPlaces, type SavedPlace } from "../places/savedPlaces.ts";
+import { Link } from "react-router-dom";
 
 export function ProfilePage() {
   const { t, i18n } = useTranslation();
@@ -152,6 +154,7 @@ export function ProfilePage() {
         <p>{t("profile.dataActionsHelp")}</p>
         <h3>{t("profile.savedPlaces")}</h3>
         <p>{t("profile.savedPlacesBody")}</p>
+        <SavedPlaceList locale={i18n.language.startsWith("fr") ? "fr" : "en"} />
         <div className="button-row">
           <Button
             variant="secondary"
@@ -215,5 +218,38 @@ export function ProfilePage() {
         />
       ) : null}
     </div>
+  );
+}
+
+function SavedPlaceList({ locale }: { locale: "en" | "fr" }) {
+  const [phase, setPhase] = useState<"loading" | "ready" | "failed">("loading");
+  const [places, setPlaces] = useState<SavedPlace[]>([]);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let active = true;
+    void listSavedPlaces().then(
+      (rows) => { if (active) { setPlaces(rows); setPhase("ready"); } },
+      () => { if (active) setPhase("failed"); },
+    );
+    return () => { active = false; };
+  }, [attempt]);
+  if (phase === "loading") return <p role="status">{locale === "fr" ? "Chargement des lieux enregistrés…" : "Loading saved places…"}</p>;
+  if (phase === "failed") {
+    return (
+      <div className="stack">
+        <p role="status">{locale === "fr" ? "Les lieux enregistrés n’ont pas pu être lus." : "Saved places could not be read."}</p>
+        <button type="button" style={{ minHeight: 44 }} onClick={() => setAttempt((count) => count + 1)}>{locale === "fr" ? "Réessayer" : "Try again"}</button>
+      </div>
+    );
+  }
+  if (places.length === 0) return <p>{locale === "fr" ? "Aucun lieu n’est enregistré sur cet appareil." : "No places are saved on this device yet."}</p>;
+  return (
+    <ul>
+      {places.map((place) => (
+        <li key={place.id}>
+          <Link to={`/places/${encodeURIComponent(place.id)}`} style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>{place.name}</Link>
+        </li>
+      ))}
+    </ul>
   );
 }

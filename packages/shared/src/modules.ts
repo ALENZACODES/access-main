@@ -26,6 +26,8 @@ export interface ModuleContext {
   query?: string;
   /** For places.get: where the record probably is (its pack cell and tranche), from the link that opened it. */
   placeHint?: { cells?: string[]; tranche?: string };
+  /** Cancels a search or a trip plan when a newer request replaces it. */
+  signal?: AbortSignal;
 }
 
 export interface ModuleResult<T> {

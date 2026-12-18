@@ -1,4 +1,5 @@
 import { mkdirSync, writeFileSync } from "node:fs";
+import { waitForAlias } from "./a11y-input/helpers.ts";
 import { ROUTES } from "./shell-routes.ts";
 import { resolve } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
@@ -196,6 +197,7 @@ test("Day 17: every shell route is audited in English and French", async ({ page
     }
     for (const route of ROUTES) {
       await page.goto(route);
+      await waitForAlias(page, route);
       await expect(page.locator("html")).toHaveAttribute("lang", language);
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       const raw = await measure(page);

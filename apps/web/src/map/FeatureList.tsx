@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 export type ListFeature = {
   id: string;
   name: string;
-  statusCode: "yes" | "no" | "unknown";
+  statusCode: "yes" | "no" | "unknown" | "conflict";
+  closure?: "closed" | "construction" | null;
   status: string;
   source: string;
   licence: string;
@@ -44,6 +45,7 @@ export function FeatureList({
   const { t } = useTranslation();
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
   const [page, setPage] = useState(0);
+  const [focusPage, setFocusPage] = useState(false);
   const mark = colon(locale);
   const unknown = t("map.unknown");
   const pages = Math.max(1, Math.ceil(features.length / MAP_PAGE_SIZE));
@@ -54,6 +56,11 @@ export function FeatureList({
   useEffect(() => {
     setPage(0);
   }, [features]);
+  useEffect(() => {
+    if (!focusPage) return;
+    setFocusPage(false);
+    document.getElementById(listId)?.focus();
+  }, [page, focusPage, listId]);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -115,6 +122,7 @@ export function FeatureList({
                   }
                 }}
               >
+                {feature.closure ? <span className="feature-closure">{t(`map.closure.${feature.closure}`)}. </span> : null}
                 <span className="feature-name">{feature.name}</span>
                 <span className={`status status-${feature.statusCode}`}>{feature.status}</span>
                 <span className="feature-detail">
@@ -130,8 +138,8 @@ export function FeatureList({
       </ul>
       {pages > 1 ? (
         <div className="button-row" role="group" aria-label={t("map.pages")}>
-          <button type="button" disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>{t("map.previous")}</button>
-          <button type="button" disabled={safePage >= pages - 1} onClick={() => setPage(safePage + 1)}>{t("map.next")}</button>
+          <button type="button" disabled={safePage === 0} onClick={() => { setFocusPage(true); setPage(safePage - 1); }}>{t("map.previous")}</button>
+          <button type="button" disabled={safePage >= pages - 1} onClick={() => { setFocusPage(true); setPage(safePage + 1); }}>{t("map.next")}</button>
         </div>
       ) : null}
     </div>

@@ -19,6 +19,7 @@ import { helpTitleHints, titledItems } from "../states/hints.ts";
 import { moduleStateFor, moduleStateView, type ModuleAvailability } from "../states/moduleStates.ts";
 import { useFailureStreak } from "../states/useFailureStreak.ts";
 import { HelpNumbers } from "../states/HelpNumbers.tsx";
+import { HelpArticleBody } from "./HelpArticleBody.tsx";
 
 export function HelpPage() {
   const { t, i18n } = useTranslation();
@@ -177,7 +178,8 @@ export function HelpPage() {
         {result && result.availability !== "stub" ? (
           <p>{t(statusKey(result))}</p>
         ) : null}
-        <p role="status">{result ? t("modules.resultCount", { count: result.items.length }) : t("home.checking")}</p>
+        <p role="status">{!result ? t("home.checking") : result.availability === "error" ? null : t("modules.resultCount", { count: result.items.length })}</p>
+        <HelpArticleBody id={id} locale={locale} />
         {choice ? (
           <StateNotice
             lang={locale}

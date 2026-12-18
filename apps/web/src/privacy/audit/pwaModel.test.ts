@@ -51,7 +51,7 @@ describe("a configuration that is written out", () => {
     const w = c.workbox;
     expect(w.state).toBe("read");
     expect(listStrings(w.globPatterns)).toEqual(["**/*.{js,css,html,svg,png,webmanifest}"]);
-    expect(listStrings(w.globIgnores)).toEqual(["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js"]);
+    expect(listStrings(w.globIgnores)).toEqual(["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js", "**/help-centre-*.js"]);
     expect(setValue(w.navigateFallback)).toBe("index.html");
     expect(setValue(w.cleanupOutdatedCaches)).toBe(true);
     expect(setValue(w.clientsClaim)).toBe(true);
