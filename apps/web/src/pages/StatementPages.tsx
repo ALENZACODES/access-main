@@ -12,6 +12,8 @@ const COPY: Record<Kind, Record<Locale, { title: string; paragraphs: string[] }>
       paragraphs: [
         "Preferences, including a mobility profile, stay in this browser. the App has no account and does not upload them.",
         "You can export or delete preferences in settings. Removing cached records deletes the copies stored on this device. It does not change the published data.",
+        "Near me uses this device’s position only when you press Use my position. The list is sorted on this device. the App does not send the position and does not save it.",
+        "Links that open another service, such as street-level photos, directions and official pages, carry the position of the place you are looking at, not yours. What those services do is outside the App.",
         "the App does not give medical advice and does not decide benefits eligibility. Emergency contacts on the help page are links and phone numbers, not a diagnosis.",
         "A full privacy assessment for health information is still open. This page says what this prototype does today. It is not a legal opinion.",
       ],
@@ -21,6 +23,8 @@ const COPY: Record<Kind, Record<Locale, { title: string; paragraphs: string[] }>
       paragraphs: [
         "Les préférences, y compris un profil de mobilité, restent dans ce navigateur. the App n’a pas de compte et ne les téléverse pas.",
         "Vous pouvez exporter ou supprimer les préférences dans les réglages. Retirer les enregistrements en cache efface les copies de cet appareil. Cela ne change pas les données publiées.",
+        "Près de moi utilise la position de cet appareil seulement lorsque vous appuyez sur Utiliser ma position. La liste est triée sur cet appareil. the App n’envoie pas la position et ne l’enregistre pas.",
+        "Les liens qui ouvrent un autre service, comme les photos au niveau de la rue, les itinéraires et les pages officielles, contiennent la position du lieu que vous consultez, pas la vôtre. Ce que font ces services ne dépend pas de the App.",
         "the App ne donne pas de conseil médical et ne tranche pas l’admissibilité à une prestation. Les contacts d’urgence de la page d’aide sont des liens et des numéros, pas un diagnostic.",
         "Une évaluation complète de la confidentialité pour les renseignements de santé reste ouverte. Cette page dit ce que ce prototype fait aujourd’hui. Ce n’est pas un avis juridique.",
       ],

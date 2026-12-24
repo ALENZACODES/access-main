@@ -35,7 +35,7 @@ export const GOOD_RUNTIME = `[
 
 export const GOOD_WORKBOX = `{
   globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
-  globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js", "**/help-centre-*.js"],
+  globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js", "**/help-centre-*.js", "**/RulesPage-*.js"],
   navigateFallback: "index.html",
   navigateFallbackDenylist: [/^\\/packs\\//, dataPath],
   cleanupOutdatedCaches: true,

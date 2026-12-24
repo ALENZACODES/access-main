@@ -26,11 +26,21 @@ describe("FEATURE_REGISTER", () => {
     expect(usedFeatures(FEATURE_REGISTER).length + unusedFeatures(FEATURE_REGISTER).length).toBe(FEATURE_REGISTER.length);
   });
   it("never says the App does not use the capabilities that need the person's permission, unless it really is absent", () => {
-    for (const id of ["geolocation", "camera-microphone", "notifications", "clipboard-read"]) {
+    for (const id of ["camera-microphone", "notifications", "clipboard-read"]) {
       const r = FEATURE_REGISTER.find((x) => x.id === id);
       expect(r?.used, id).toBe(false);
       expect(r?.asks, id).toBe("yes");
     }
+  });
+  it("says the App uses a position, in one named file, only when asked, and that it is not sent or saved", () => {
+    const r = FEATURE_REGISTER.find((x) => x.id === "geolocation");
+    expect(r?.used).toBe(true);
+    expect(r?.asks).toBe("yes");
+    expect(r?.path).toBe("apps/web/src/around/position.ts");
+    expect(r?.blockedBy).toBeUndefined();
+    expect(r?.why?.en).toContain("when you press Use my position");
+    expect(r?.why?.en).toContain("It is not sent and not saved.");
+    expect(r?.why?.fr).toContain("Elle n’est ni envoyée ni enregistrée.");
   });
   it("leaves what the App has not confirmed as UNKNOWN, not yes or no", () => {
     expect(FEATURE_REGISTER.find((r) => r.id === "storage-persist")?.asks).toBe("UNKNOWN");

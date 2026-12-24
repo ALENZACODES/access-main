@@ -52,6 +52,9 @@ function OfflineWithEvidenceWorkbench() {
 // Entry files owned by other lanes. A missing file renders a "being connected" page, not a build error.
 const MapPage = optionalPage("map");
 const ContributePage = optionalPage("contribute");
+// Near a point and the rules page are small and stay usable offline once opened.
+const NearPage = lazy(() => import("./around/NearPage.tsx").then((module) => ({ default: module.NearPage })));
+const RulesPage = lazy(() => import("./around/RulesPage.tsx").then((module) => ({ default: module.RulesPage })));
 const MappingDayPage = lazy(() => import("./contribute/MappingDayPage.tsx").then(module => ({ default: module.MappingDayPage })));
 
 function ContributionSection() {
@@ -81,6 +84,8 @@ export const routes: RouteObject[] = [
       { path: "question-packet", element: <Section><Suspense fallback={<p role="status">Loading…</p>}><QuestionPacketPage /></Suspense></Section> },
       { path: "places", element: <Section><ModulePage id="places" /></Section> },
       { path: "places/:id", element: <Section><PlaceDetailPage /></Section> },
+      { path: "near", element: <Section><NearPage /></Section> },
+      { path: "rules", element: <Section><RulesPage /></Section> },
       { path: "map", element: <Section><MapPage /></Section> },
       { path: "journey", element: <Section><ModulePage id="journey" /></Section> },
       { path: "finders", element: <Section><ModulePage id="finders" /></Section> },

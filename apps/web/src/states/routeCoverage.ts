@@ -47,6 +47,8 @@ export const ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>> = {
   "question-packet": { file: "question-packet/QuestionPacketPage.tsx", mechanism: "form", why: "Device-local question form uses a shared StateNotice with correction guidance and a help link for invalid fields." },
   places: { file: "pages/ModulePage.tsx", mechanism: "states", stateRoute: "search", why: "Search, offline and load failures." },
   "places/:id": { file: "pages/PlaceDetailPage.tsx", mechanism: "states", stateRoute: "place", why: "Not found and load failures." },
+  near: { file: "around/NearPage.tsx", mechanism: "form", why: "A position or name-search problem is reported beside the control that caused it; a failed read of nearby records shows the shared notice with Try again, never an empty list." },
+  rules: { file: "around/RulesPage.tsx", mechanism: "static", why: "Static copy with a link to each official page. It does not load a record." },
   map: { file: "map/MapPage.tsx", mechanism: "states", stateRoute: "map", why: "Empty view and load failures." },
   journey: { file: "pages/ModulePage.tsx", mechanism: "states", stateRoute: "journey", why: "No route and load failures." },
   finders: { file: "pages/ModulePage.tsx", mechanism: "states", stateRoute: "finders", why: "No results and load failures." },
@@ -72,6 +74,7 @@ export const ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>> = {
  */
 export const BARE_ALERT_ALLOWLIST: Readonly<Record<string, string>> = {
   "pages/OnboardingPage.tsx": "Form error summary; each field error is next to the field.",
+  "around/NearPage.tsx": "A refused or failed position request, or a failed name search, is reported beside its control and names the next step: allow the position in the browser, name a place, or check the connection and press Find again.",
   "input/rehearsal/AccessRehearsalPage.tsx": "Missing bilingual step fields show an alert beside the editable inputs; the person can correct the fields and choose Save step again.",
   "pages/OfflinePackPage.tsx": "Legacy page, not routed; the routed page is offline/RegionPackPage.tsx.",
   "pages/ProfilePage.tsx": "Save failure; the shell state's link to data status sits beside it.",

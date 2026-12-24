@@ -23,6 +23,10 @@ const LINKS = [
   ["/games", "nav.games", false],
   ["/more", "nav.more", false],
   ["/help", "nav.help", false],
+  // Near me and Rules follow Help: the keyboard path from a page's content round to Help is held to a
+  // fixed number of Tab presses (e2e/release.spec.ts), and a link placed before Help would lengthen it.
+  ["/near", "nav.near", false],
+  ["/rules", "nav.rules", false],
   ["/settings", "nav.settings", false],
   ["/offline", "nav.offline", false],
   ["/data-status", "nav.data", false],

@@ -2,7 +2,7 @@
 
 Ontario accessibility prototype, spinal-cord-injury first. This repository holds the shell and the shared schema package. The shell is navigation, settings, language, and offline storage. `@access-main/schema` is JSON Schema, the validator, the field-value counter, and the verification-tier vocabulary. It is an independent prototype. No organisation has endorsed it.
 
-Preferences stay on the device. The shell does not upload them, does not ask for location, and does not list places. Unknown stays unknown. The device profile has no washroom interval, continuous-travel limit, or pressure-relief reminder.
+Preferences stay on the device. The shell does not upload them. It asks for the device’s position only when a person presses “Use my position” on the Near me page, uses it on the device to sort that list, and does not send or save it. Unknown stays unknown. The device profile has no washroom interval, continuous-travel limit, or pressure-relief reminder.
 
 In French the product is called l'application. Tier ids are not translated. The lists live in [`packages/schema/TIERS.md`](packages/schema/TIERS.md). The shell reads those lists from the schema package.
 

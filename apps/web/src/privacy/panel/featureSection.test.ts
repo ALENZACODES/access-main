@@ -66,7 +66,9 @@ describe("renderFeaturesHtml", () => {
   });
   it("says which features the App's header settings list as off, and that the site was not checked", () => {
     const html = renderFeaturesHtml("en", view(null));
-    expect(rowText(html, "Your location")).toContain("Listed as off");
+    expect(rowText(html, "Your camera or microphone")).toContain("Listed as off");
+    expect(rowText(html, "Your location")).not.toContain("Listed as off");
+    expect(rowText(html, "Your location")).toContain("It is not sent and not saved.");
     expect(rowText(html, "Showing notifications")).toContain("No setting");
     expect(html).toContain("Whether the site you use sends it was not checked.");
   });
