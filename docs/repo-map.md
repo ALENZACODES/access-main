@@ -33,6 +33,15 @@
 
 Every result still passes through `guardModules`. When a package is not in `.lanes/`, its route falls back to the unavailable state.
 
+### Near a point, outside links and rules (`apps/web/src/around/`, built 24 December 2026)
+
+| Route or part | File | What it does |
+| --- | --- | --- |
+| `/near` | `NearPage.tsx` | Washrooms, transit stops or places around a centre, nearest first, with distance, direction and what each record states. The centre is the device's position (asked for only on a button press, in `position.ts`, the one file that asks; used on the device, not sent, not saved) or a place found by name in the search list. Record files over 2 MB are read only after the person agrees to the size shown. A failed read is shown as a failure with a retry, never as an empty list. |
+| Place page, top | `PlaceOutside.tsx`, `placeSentence.ts`, `outsideLinks.ts` | "In short": the record in two or three sentences, with the count of access details that are unknown. "See it and get there": ordinary links to street-level photos, photos taken nearby, directions and a map on other services. No request is made until a link is followed. Each link carries the place's position to five decimal places and never the person's. |
+| `/rules` | `RulesPage.tsx`, `rules.ts` | Ontario and City of Toronto rules for getting around, each a short reading of one official page with its address and the date it was read. Not legal advice. Edit an item only after reading its page again, and set `readOn`. Fetched when opened (not in the first install), like the help articles. |
+| Home page search | `pages/HomePage.tsx`, `places/handedSearch.ts` | A place search at the top of the home page. The typed name is handed to `/places` with the navigation, never in the address. |
+
 ### Map tiles (`/map`)
 
 `apps/web/src/map/tileCache.ts` reads the tile list from the pack manifest (`manifest.tiles`, written by access-maps since ce63f18): keys `open`, `odbl`, `odbl/n43` or `odbl/n43-w080`, each with `path`, `bytes`, `sha256`, `licence` and `bbox`. An entry with an unexpected key or path, a bad digest or size, no bounds, or ODbL data outside the `odbl` family is not loaded. Only the files whose bounds cover the visible area are loaded. Each whole file is checked against its size and SHA-256 before it is used or stored in the Cache API (`map-tiles-v2`); a file that fails is fetched once more with `cache: "no-store"`, and if it fails again it is listed as unavailable (`TileBandNotice`, a status region, English and French) while the other files keep working. A stored copy is checked again before use. The last tile list read is kept (`map-tile-list-v1`) so an offline visit finds the stored files. The OpenStreetMap credit reads "© OpenStreetMap contributors" in both languages.

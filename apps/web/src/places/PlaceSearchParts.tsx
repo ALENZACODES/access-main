@@ -64,6 +64,7 @@ type Hit = {
   name: string;
   category?: string | null;
   city?: string | null;
+  tranche?: string | null;
   provenance?: { source_name?: string; licence?: string; source_date?: string; tier?: number | string };
 };
 
@@ -96,9 +97,12 @@ export function PlaceResults({ items, locale, onOpen }: { items: readonly unknow
       <h2 id="place-results">{say(locale, "resultsHeading")}</h2>
       <ul className="stack result-items">
         {hits.map((hit) => {
-          const kind = words(hit.category, locale);
+          // With no recorded category, the kind of record still tells a stop from a washroom from a place.
+          const byRecord = hit.tranche === "transit" ? say(locale, "kindTransit") : hit.tranche === "washroom" ? say(locale, "kindWashroom") : hit.tranche === "venue" ? say(locale, "kindVenue") : null;
+          const category = words(hit.category, locale);
+          const kind = category ?? byRecord;
           const city = words(hit.city, locale);
-          const kindIsTranslated = Boolean(hit.category && categoryLabel(hit.category, locale));
+          const kindIsTranslated = category === null || Boolean(hit.category && categoryLabel(hit.category, locale));
           const p = hit.provenance;
           return (
             <li key={hit.id} className="place-hit">

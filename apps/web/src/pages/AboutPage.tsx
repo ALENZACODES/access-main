@@ -35,8 +35,8 @@ const INVENTORY_PURPOSE: Record<string, { en: string; fr: string }> = {
     fr: "Conserver la langue que vous avez choisie sur cet appareil",
   },
   geolocation: {
-    en: "Show your position on maps on this device. The App does not upload it",
-    fr: "Afficher votre position sur les cartes sur cet appareil. L’App ne l’envoie pas",
+    en: "Sort the Near me list around you on this device, when you ask. The App does not upload it",
+    fr: "Trier la liste Près de moi autour de vous sur cet appareil, quand vous le demandez. L’App ne l’envoie pas",
   },
 };
 

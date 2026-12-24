@@ -64,7 +64,8 @@ describe("AppShell phone navigation", () => {
     stubWidth(false);
     await view();
     expect(screen.queryByRole("button", { name: "All sections" })).toBeNull();
-    expect(navNames()).toHaveLength(13);
+    expect(navNames()).toHaveLength(15);
+    expect(navNames()).toEqual(expect.arrayContaining(["Near me", "Rules"]));
   });
 
   it("keeps five sections and the toggle on a phone, with the rest left out of the page", async () => {
@@ -83,8 +84,11 @@ describe("AppShell phone navigation", () => {
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     const names = navNames();
-    expect(names).toHaveLength(14);
+    expect(names).toHaveLength(16);
     expect(names.indexOf("All sections")).toBe(5);
+    // The two newer sections come after Help, so the keyboard path round to Help is no longer than before.
+    expect(names.indexOf("Near me")).toBeGreaterThan(names.indexOf("Help"));
+    expect(names.indexOf("Rules")).toBeGreaterThan(names.indexOf("Help"));
     const settings = within(screen.getByRole("navigation")).getByRole("link", { name: "Settings" });
     settings.focus();
     fireEvent.keyDown(settings, { key: "Escape" });
@@ -105,6 +109,6 @@ describe("AppShell phone navigation", () => {
     expect(screen.getByRole("button", { name: "All sections" })).toBeTruthy();
     act(() => width.resize(false));
     expect(screen.queryByRole("button", { name: "All sections" })).toBeNull();
-    expect(navNames()).toHaveLength(13);
+    expect(navNames()).toHaveLength(15);
   });
 });

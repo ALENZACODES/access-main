@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FINDER_KINDS, type FinderKind, type JourneyPlan, type ModuleId, type ModuleResult } from "@access/shared";
 import { Button } from "../design/Button.tsx";
 import { ChoiceGroup, TextInput } from "../design/fields.tsx";
@@ -9,6 +9,7 @@ import { getModules } from "../modules/linked.ts";
 import { setPlacesSearchRegion } from "../places/searchRegion.ts";
 import { DEFAULT_SEARCH_REGION, PlaceResults, RegionPicker } from "../places/PlaceSearchParts.tsx";
 import { rememberPlacesList, takePlacesList } from "../places/listMemory.ts";
+import { handedSearch } from "../places/handedSearch.ts";
 import { say } from "../places/copy.ts";
 import { useLaneStrings } from "../modules/strings.ts";
 import { useProfileState } from "../profile/ProfileProvider.tsx";
@@ -67,14 +68,17 @@ export function ModulePage({ id }: { id: Exclude<ModuleId, "help"> }) {
   const rememberedRef = useRef<ReturnType<typeof takePlacesList> | undefined>(undefined);
   if (rememberedRef.current === undefined) rememberedRef.current = id === "places" ? takePlacesList() : null;
   const remembered = rememberedRef.current;
-  const [text, setText] = useState(remembered?.text ?? "");
+  // The home page search hands its text over with the navigation. A list the person came back to wins over it.
+  const arrival = useLocation();
+  const handed = id === "places" && !remembered ? handedSearch(arrival.state) : "";
+  const [text, setText] = useState(remembered?.text ?? handed);
   const [kind, setKind] = useState<FinderKind>("washroom");
   const [region, setRegion] = useState(remembered?.region ?? DEFAULT_SEARCH_REGION);
-  const [submitted, setSubmitted] = useState({ text: remembered?.text ?? "", origin: "", destination: "", originId: null as string | null, destinationId: null as string | null, kind: "washroom" as FinderKind });
+  const [submitted, setSubmitted] = useState({ text: remembered?.text ?? handed, origin: "", destination: "", originId: null as string | null, destinationId: null as string | null, kind: "washroom" as FinderKind });
   const [result, setResult] = useState<ModuleResult<unknown> | null>(null);
   const [pending, setPending] = useState(true);
   // Day 22 states: whether the person has asked for something, and a retry counter.
-  const [asked, setAsked] = useState(Boolean(remembered?.asked));
+  const [asked, setAsked] = useState(Boolean(remembered?.asked) || handed !== "");
   const [attempt, setAttempt] = useState(0);
   const tripForm = useRef<HTMLFormElement>(null);
   // Offline, the "no offline pack" state is shown only when this device really has none.

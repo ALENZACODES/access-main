@@ -14,6 +14,7 @@ import { initialConnectivity, offlineBanner } from "../states/offline.ts";
 import { placeRouteView } from "../states/placeRoute.ts";
 import { localizeRenderedPlace } from "../places/fieldLabels.ts";
 import { PlaceSummary } from "../places/PlaceSummary.tsx";
+import { PlaceOutside } from "../around/PlaceOutside.tsx";
 import { ProfileFitNote } from "../places/ProfileFitNote.tsx";
 import { toPlaceEquipmentProfile } from "../places/equipmentProfile.ts";
 import { closureNotice, stripMarkup } from "../places/plainText.ts";
@@ -172,6 +173,7 @@ export function PlaceDetailPage() {
           <p>{t("offline.osmCredit")}</p>
         </div>
       ) : null}
+      {detail ? <PlaceOutside record={detail.record} locale={locale} /> : null}
       {detail ? <PlaceSummary record={detail.record} sources={detail.sources} locale={locale} /> : null}
       {detail ? <ProfileFitNote profile={profile} record={detail.record} locale={locale} /> : null}
       {detail ? (

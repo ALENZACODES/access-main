@@ -16,8 +16,8 @@ function item(
 
 /**
  * Inventory shown on the About page. Language choice is stored in this
- * browser. Optional geolocation is used by maps on this device and is not
- * uploaded by the shell.
+ * browser. Optional geolocation sorts the Near me list on this device, only
+ * when the person asks, and is not uploaded by the shell.
  */
 export function aboutNoticeItems(): NoticeItem[] {
   return [

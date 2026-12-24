@@ -10,6 +10,8 @@ export const APP_ROUTES = [
   "access-rehearsal",
   "question-packet",
   "places",
+  "near",
+  "rules",
   "map",
   "journey",
   "finders",

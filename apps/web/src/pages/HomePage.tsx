@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useProfileState } from "../profile/ProfileProvider.tsx";
 import { useDocumentTitle } from "../shell/useDocumentTitle.ts";
 import heroImage from "../assets/home-hero.png";
+import { HANDED_SEARCH_MAX } from "../places/handedSearch.ts";
 
 /** Simple line icons, drawn here so no image or icon font is loaded. Decorative only. */
 function Icon({ children }: { children: ReactNode }) {
@@ -18,6 +19,8 @@ function Icon({ children }: { children: ReactNode }) {
 
 const ICONS: Record<string, ReactNode> = {
   places: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+  near: <><circle cx="12" cy="12" r="3" /><circle cx="12" cy="12" r="8" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></>,
+  rules: <><path d="M6 3h9l4 4v14H6Z" /><path d="M14 3v5h5M9 12h7M9 16h7" /></>,
   map: <><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" /><path d="M9 4v14M15 6v14" /></>,
   journey: <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" /></>,
   finders: <><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></>,
@@ -31,10 +34,12 @@ const ICONS: Record<string, ReactNode> = {
 };
 
 const AREAS = [
+  ["/near", "nav.near", "areas.near", "near"],
   ["/places", "nav.places", "areas.places", "places"],
   ["/map", "nav.map", "areas.map", "map"],
   ["/journey", "nav.journey", "areas.journey", "journey"],
   ["/finders", "nav.finders", "areas.finders", "finders"],
+  ["/rules", "nav.rules", "areas.rules", "rules"],
   ["/navigator", "nav.navigator", "areas.navigator", "navigator"],
   ["/help", "nav.help", "areas.help", "help"],
   ["/games", "nav.games", "areas.games", "games"],
@@ -46,7 +51,16 @@ export function HomePage() {
   const { profile, ready } = useProfileState();
   const french = i18n.language.startsWith("fr");
   useDocumentTitle(t("appName"));
-
+  const navigate = useNavigate();
+  const searchId = useId();
+  const [query, setQuery] = useState("");
+  // The typed name is handed to the Places page with the navigation itself, not in the address,
+  // so typed words are never part of a link that can be copied or kept by the browser's history list.
+  const openSearch = (event: FormEvent) => {
+    event.preventDefault();
+    const text = query.trim().slice(0, HANDED_SEARCH_MAX);
+    void navigate("/places", text ? { state: { search: text } } : undefined);
+  };
 
   return (
     <div className="stack">
@@ -56,6 +70,20 @@ export function HomePage() {
         <h1 id="home-title">{t("appName")}</h1>
         <p className="lead">{t("home.lead")}</p>
         <p className="hero-notes">{t("noEndorsement")} {t("noMedical")}</p>
+      </section>
+      <section className="panel stack" aria-labelledby="home-search-title">
+        <h2 id="home-search-title">{t("home.searchTitle")}</h2>
+        <form className="stack" role="search" aria-labelledby="home-search-title" onSubmit={openSearch}>
+          <div className="field">
+            <label htmlFor={searchId}>{t("home.searchLabel")}</label>
+            <span id={`${searchId}-help`} className="field-help">{t("home.searchHelp")}</span>
+            <input id={searchId} type="text" autoComplete="off" style={{ minHeight: 44 }} value={query} aria-describedby={`${searchId}-help`} onChange={(event) => setQuery(event.currentTarget.value)} />
+          </div>
+          <div className="button-row">
+            <button type="submit" className="btn btn-primary" style={{ minHeight: 44 }}>{t("home.searchAction")}</button>
+            <Link className="btn btn-secondary" to="/near">{t("nav.near")}</Link>
+          </div>
+        </form>
       </section>
       <section className="stack" aria-labelledby="areas-title">
         <h2 id="areas-title">{t("home.areasTitle")}</h2>

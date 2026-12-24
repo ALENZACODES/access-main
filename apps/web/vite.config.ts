@@ -248,7 +248,9 @@ export default defineConfig({
         // The /dev/narrow audit page is a developer tool. Map pictures, the optional offline dashboard,
         // and hub screens are fetched when opened. About, data status, the places list, and the
         // contribution checker stay in the first install so they reopen with the network off.
-        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js", "**/help-centre-*.js"],
+        // The rules page is reading matter, like the help articles: it is fetched when opened, and the
+        // page cache below keeps the copy for a later visit with the network off.
+        globIgnores: ["data/**", "**/*.pmtiles", "**/maplibre-*.js", "**/maplibre-*.css", "**/NarrowAuditPage-*.js", "**/offlineDashboard-*.js", "**/BuildCardPage-*.js", "**/fflate-*.js", "**/library-*.js", "**/AuditorsPage-*.js", "**/HousingPage-*.js", "**/EmploymentPage-*.js", "**/EventOrganiserPage-*.js", "**/AccessRehearsalPage-*.js", "**/QuestionPacketPage-*.js", "**/WorkbenchPage-*.js", "**/GamesPage-*.js", "**/help-centre-*.js", "**/RulesPage-*.js"],
         navigateFallback: "index.html",
         navigateFallbackDenylist: [/^\/packs\//, dataPath],
         cleanupOutdatedCaches: true,

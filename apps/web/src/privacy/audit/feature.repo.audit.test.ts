@@ -29,6 +29,11 @@ describe("browser features in the source", () => {
     expect(checkFeatureRegister(FEATURE_REGISTER)).toEqual([]);
   });
 
+  it("asks for a position in one file only, the one the register names", () => {
+    // The register has one row per feature, so on its own it would not notice a second file. This does.
+    expect(found.find((f) => f.id === "geolocation")?.paths).toEqual(["apps/web/src/around/position.ts"]);
+  });
+
   it("points every used row at a file that exists", () => {
     for (const r of FEATURE_REGISTER) if (r.path !== null) expect(existsSync(join(ROOT, r.path)), r.path).toBe(true);
   });
@@ -46,10 +51,16 @@ describe("browser features in the source", () => {
     const withFile = (path: string, text: string) => [...files, { path, text }];
     const ids = (c: ReturnType<typeof compareFeatures>): string[] => c.unexpected.map((f) => f.id);
 
-    it("fails when a feature adds a location request", () => {
-      const c = compareFeatures(scanFeatures(withFile("apps/web/src/near/useNear.ts", "navigator.geolocation.getCurrentPosition(ok);")), FEATURE_REGISTER);
+    it("fails when a second file adds a location request", () => {
+      const again = scanFeatures(withFile("apps/web/src/near/useNear.ts", "navigator.geolocation.getCurrentPosition(ok);"));
+      expect(again.find((f) => f.id === "geolocation")?.paths).toEqual(["apps/web/src/around/position.ts", "apps/web/src/near/useNear.ts"]);
+    });
+
+    it("fails when a location request appears and the register says the App uses none", () => {
+      const rows = FEATURE_REGISTER.map((r) => (r.id === "geolocation" ? { ...r, used: false, path: null, why: undefined as never } : r));
+      const c = compareFeatures(scanFeatures(withFile("apps/web/src/near/useNear.ts", "navigator.geolocation.getCurrentPosition(ok);")), rows);
       expect(ids(c)).toEqual(["geolocation"]);
-      expect(formatFeatureComparison(c)).toContain("apps/web/src/near/useNear.ts:1");
+      expect(formatFeatureComparison(c)).toContain("apps/web/src/around/position.ts:");
     });
 
     it("fails when a feature adds a camera, a notification or a background send", () => {
