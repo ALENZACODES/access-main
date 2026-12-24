@@ -41,6 +41,7 @@ Every result still passes through `guardModules`. When a package is not in `.lan
 | Place page, top | `PlaceOutside.tsx`, `placeSentence.ts`, `outsideLinks.ts` | "In short": the record in two or three sentences, with the count of access details that are unknown. "See it and get there": ordinary links to street-level photos, photos taken nearby, directions and a map on other services. No request is made until a link is followed. Each link carries the place's position to five decimal places and never the person's. |
 | `/rules` | `RulesPage.tsx`, `rules.ts` | Ontario and City of Toronto rules for getting around, each a short reading of one official page with its address and the date it was read. Not legal advice. Edit an item only after reading its page again, and set `readOn`. Fetched when opened (not in the first install), like the help articles. |
 | Home page search | `pages/HomePage.tsx`, `places/handedSearch.ts` | A place search at the top of the home page. The typed name is handed to `/places` with the navigation, never in the address. |
+| Emergency numbers | `shell/EmergencyContacts.tsx` | On every page, above the page's content: all six numbers as call links in a short row, each with its name. "What each number is for" adds the descriptions and official pages to the page only while it is open, so no link sits in the page unseen. |
 
 ### Map tiles (`/map`)
 

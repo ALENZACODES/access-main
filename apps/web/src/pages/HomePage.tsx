@@ -64,13 +64,7 @@ export function HomePage() {
 
   return (
     <div className="stack">
-      <section className="home-hero" aria-labelledby="home-title">
-        {/* The street scene shows who the app is for, so it has a text alternative in both languages. */}
-        <img className="hero-image" src={heroImage} alt={t("home.heroAlt")} width={960} height={540} decoding="async" />
-        <h1 id="home-title">{t("appName")}</h1>
-        <p className="lead">{t("home.lead")}</p>
-        <p className="hero-notes">{t("noEndorsement")} {t("noMedical")}</p>
-      </section>
+      {/* The search comes first: finding a place is what most visits are for. */}
       <section className="panel stack" aria-labelledby="home-search-title">
         <h2 id="home-search-title">{t("home.searchTitle")}</h2>
         <form className="stack" role="search" aria-labelledby="home-search-title" onSubmit={openSearch}>
@@ -84,6 +78,13 @@ export function HomePage() {
             <Link className="btn btn-secondary" to="/near">{t("nav.near")}</Link>
           </div>
         </form>
+      </section>
+      <section className="home-hero" aria-labelledby="home-title">
+        {/* The street scene shows who the app is for, so it has a text alternative in both languages. */}
+        <img className="hero-image" src={heroImage} alt={t("home.heroAlt")} width={960} height={540} decoding="async" />
+        <h1 id="home-title">{t("appName")}</h1>
+        <p className="lead">{t("home.lead")}</p>
+        <p className="hero-notes">{t("noEndorsement")} {t("noMedical")}</p>
       </section>
       <section className="stack" aria-labelledby="areas-title">
         <h2 id="areas-title">{t("home.areasTitle")}</h2>
